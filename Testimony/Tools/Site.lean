@@ -275,11 +275,13 @@ def argumentPagesUnlinked (s : Site) (a : Argument) (b : Body) : List (String ×
       (name, header ++ body)
 
 /-- One argument's pages, one or one per chapter, with the first use of each
-symbol on a page linked to the page of symbols. -/
+symbol on a page linked to the page of symbols; and, beside them, the argument as
+data a program can read (`<slug>.json`, `Testimony.Logic.Export`). -/
 def argumentPages (s : Site) (a : Argument) (b : Body) : List (String × String) :=
-  (s.argumentPagesUnlinked a b).map fun (name, text) =>
+  (s.argumentPagesUnlinked a b).map (fun (name, text) =>
     (name, Logic.Symbols.linkMarkdown
-      ((relativeLink name symbolsFile).replace ".md" ".html") text)
+      ((relativeLink name symbolsFile).replace ".md" ".html") text)) ++
+  (if b.json.isEmpty then [] else [(a.slug ++ ".json", b.json ++ "\n")])
 
 /-- Every page, as a file name under the pages directory and its contents: the
 page of symbols, then each argument's, in the catalogue's order. -/

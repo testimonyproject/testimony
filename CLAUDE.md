@@ -224,6 +224,7 @@ back to `sorryAx` — that produces a *successful build*.
 | `Testimony/Ontology/` | Articles that derive what the vocabulary's words mean — definitions with sources, each shown at work — naming no argument (`Relations`; `Time`, an occurrence lasts one length of time; `Kinds`, each concept's category, or why it has none; `Sense`, the same sense runs both ways); `Search`, the generic queries; `Shared`, the definitions every join is read under |
 | `Testimony/Logic/Page` | `Item` — what a generated page is made of, before either rendering |
 | `Testimony/Logic/Latex`, `Testimony/Logic/Markdown` | The two renderings of it: for print, and for the browser |
+| `Testimony/Logic/Export` | The same items as data a program can read: each argument as JSON (`testimony-argument/1`), written by `argdoc` beside its page |
 | `Testimony/Tools/` | What a package's generators are made of: `Docs` (`Argument`, a catalogue entry), `Pages` (the harvest, `derive_argument_bodies … under N`, `latexDocument`, `writeOrCheck`), `Site` (each argument as a page of the site), `Status` (the headline table), `Maturity` (the page of how far each argument is checked), `Bibliography` (`references.bib` and the chapter). The root does not import them: they are the library target `TestimonyTools`, built by `lake build TestimonyTools` and by kernel replay |
 | `Testimony/Checks/` | The checks a package runs over its arguments: `Refutations` (`establish` fails on every refuted package), `Ontology` (what each definition does in every argument, pinned), `Meanings`, `Postulates`, `Citations` (every bibliography entry is a tagged definition, and a key names one), `Aif`, `Fallacies` (the three charges against every line of reason), `Readers` (every reading past the text, and every line's step, cites a reader or is marked proposed), `VerseParts` (every part of a verse, however written, is read again from the Greek or Hebrew text), `Standings` (every table of positions, and how each pair stands), each `under N`; `Coverage` and `Covered`, which record where each check ran and fail the build if one misses anything under a package (`#check_coverage`); `Maturity`, what those checks reach in each argument, counted for the maturity page (`derive_maturity_table`); `FallacyCases`, what the fallacy checks must catch and must pass over, and a case the build must refuse; `StandingCases`, what the standings must find and pass over, and a table the build must refuse; `BundleCases`, what a bundle must refuse and how the page sets one; and `Fixture`, the library's own small case, which they run over in its build |
 | `scripts/` | Domain linter and its tests; `kernel-replay.sh [root targets…]`; `prose_tells.py`, an advisory count of generated-sounding habits in prose |
@@ -274,6 +275,8 @@ name as `/<skill>`.
 - `growing-the-grammar` — a construction the grammar of meanings lacks ("or",
   "no one", a purpose), added and read by the ontology, and every claim that
   waited on it given its meaning
+- `exporting-an-argument` — each argument as JSON beside its page, from the
+  same harvest: what a kind carries, its cases, and the schema's version
 - `adding-a-fallacy-check` — a fallacy or tactic the library does not yet flag:
   real instances found by hand first, cases it must catch and pass over, the
   check run over every argument, the catalogue entry

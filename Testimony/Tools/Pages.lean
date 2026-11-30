@@ -1,5 +1,6 @@
 import Testimony.Attr
 import Testimony.Logic.Line
+import Testimony.Logic.Export
 import Testimony.Logic.Dispute
 import Testimony.Logic.Because
 import Testimony.Logic.Dilemma
@@ -105,6 +106,9 @@ structure Body where
   legend : String := ""
   /-- The legend alone, as LaTeX. -/
   legendTex : String := ""
+  /-- The same items as data a program can read (`Testimony.Logic.Export`),
+  as JSON text. -/
+  json : String := ""
 deriving Inhabited
 
 /-- Raise every heading outside a fenced block by `k` levels, never above `##`,
@@ -193,7 +197,8 @@ def render [DecidableEq α] (ns : Name) (allAtoms : List α)
       | none => ""
   , legendTex := match cite with
       | some c => Logic.Latex.legend n c
-      | none => "" }
+      | none => ""
+  , json := (Logic.Export.argument ns.toString order cite all).pretty }
 
 variable {α : Type}
 

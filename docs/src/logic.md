@@ -327,6 +327,20 @@ legend's words (above), through the one function both renderers call. The
 PDFs are typeset by CI and put beside the site: the book at `pdf/arguments.pdf`,
 and each argument on its own at `pdf/arguments/<slug>.pdf`.
 
+`lake exe argdoc` also writes each argument as data a program can read,
+`docs/src/arguments/<slug>.json`, beside its page and from the same harvest, so
+the two cannot list different things (`Testimony.Logic.Export`). Its `schema`
+field names the format and its version, `testimony-argument/1`. It gives the
+claims, numbered as the page numbers them, with each claim's rating, tradition
+and citation; and every declaration of the page, with its kind, name and
+docstring. A position gives its premises and conclusion, and a line of reason
+its grounds, step and conclusion, each as a formula over the claims' numbers
+(`c3 → c5`). A truth table gives every row; a table of positions gives each
+position's tests, the rows some position allows, and how each pair stands with
+the rows where it parts. Other kinds give their kind, name and docstring, and
+their data waits on a later version. The site serves the file at
+`arguments/<slug>.json`.
+
 The practical consequence is for how you write docstrings. They are not
 commentary for the next contributor; they are the page. A module docstring that
 says what the dispute is *not* about, or which of two answers to an objection

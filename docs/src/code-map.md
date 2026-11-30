@@ -74,6 +74,7 @@ docstring is the manual; read that before the code.
 | Who defeats whom, and why? | `Testimony/Logic/Dispute.lean`, then `Testimony/Logic/Horn.lean` only if a cell fails |
 | How do I set a claim out as a truth table, every row checked? | `Testimony/Logic/TruthTable.lean` |
 | Which positions agree, which conflict, and at which row do they part? | `Testimony/Logic/Positions.lean`, run by `Testimony/Checks/Standings.lean` |
+| How does a program read an argument without reading Lean? | `Testimony/Logic/Export.lean`; the file is `docs/src/arguments/<slug>.json` |
 | Where do two positions part? | `Testimony/Logic/Because.lean` |
 | What must an opponent give up? | `Testimony/Logic/Burden.lean` |
 | How is every reading of a claim answered? | `Testimony/Logic/Dilemma.lean` |
