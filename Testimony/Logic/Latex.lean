@@ -876,6 +876,64 @@ def tableWords (t : Page.TableView) : String :=
   "\\setlength{\\itemsep}{1pt}\\setlength{\\topsep}{2pt}}\n" ++
   String.join ((t.tests ++ t.follows).map said) ++ "\\end{list}}\n"
 
+/-- **Positions set as truth tables, in words** (`Markdown.standings`): a
+column for each claim and one for each position, over the rows some position
+allows; each position's tests in words, with their sources; and how each pair
+stands, with the rows where it parts. -/
+def standingsWords (s : Page.StandingsView) : String :=
+  let yn (b : Bool) := if b then "Yes" else "No"
+  let mark (b : Bool) := if b then "\\textcolor{tablekept}{✓}" else "\\textcolor{tablebroken}{✗}"
+  let rows (ks : List Nat) : String :=
+    match ks.reverse with
+    | [] => "no row"
+    | [k] => "row " ++ toString k
+    | last :: rest =>
+      "rows " ++ ", ".intercalate (rest.reverse.map toString) ++ " and " ++ toString last
+  let said (c : Page.TableColumnView) :=
+    "\\item[" ++ escape c.label ++ "] \\textbf{" ++ inlineProse c.words ++ "} $" ++
+      c.formulaTex ++ "$" ++
+      (match c.source with
+       | some src => " " ++ source src ++ "."
+       | none => "") ++ "\n"
+  let spec := "@{}r " ++ String.join (s.claims.map fun _ => "c ") ++
+    String.join (s.positions.map fun _ => "c ") ++ "@{}"
+  let header := String.intercalate " & "
+      ("Row" :: s.claims.map (fun (h, l) => "\\shortstack{" ++ escape h ++ "\\\\$" ++
+        Page.texLetter l ++ "$}") ++ s.positions.map (escape ·.name)) ++
+    " \\\\\n\\midrule\n"
+  let body := String.join (s.rows.map fun (k, cs, oks) =>
+    String.intercalate " & " (toString k :: cs.map yn ++ oks.map mark) ++ " \\\\\n")
+  let struck := s.total - s.rows.length
+  let list (items : String) :=
+    "{\\footnotesize\\begin{list}{}{\\setlength{\\leftmargin}{2em}" ++
+    "\\setlength{\\labelwidth}{1.6em}\\setlength{\\itemsep}{1pt}" ++
+    "\\setlength{\\topsep}{2pt}}\n" ++ items ++ "\\end{list}}\n"
+  "\\par\\medskip\\noindent\\begin{center}\\small\n" ++
+  "\\resizebox{\\ifdim\\width>\\textwidth\\textwidth\\else\\width\\fi}{!}{%\n" ++
+  "\\begin{tabular}{" ++ spec ++ "}\n\\toprule\n" ++ header ++ body ++
+  "\\bottomrule\n\\end{tabular}}\n\\end{center}\n" ++
+  "\\noindent The table has " ++ toString s.total ++ " rows. " ++
+  (if struck == 0 then "Every one is allowed by some position.\n"
+   else "The " ++ toString struck ++ " that every position strikes are left out.\n") ++
+  (if s.shared.isEmpty then "" else
+    "\\par\\smallskip\\noindent Every position holds:\n" ++
+      list (String.join (s.shared.map said))) ++
+  String.join (s.positions.map fun p =>
+    "\\par\\smallskip\\noindent\\emph{" ++ escape p.name ++ "} (" ++ inlineProse p.holder ++
+      ") adds:\n" ++ list (String.join (p.tests.map said))) ++
+  "\\par\\smallskip\\noindent\\textbf{How each pair stands.} Each sentence below is " ++
+  "a theorem: the rows each position allows and how every pair stands are written out " ++
+  "in full and checked by Lean, the proof checker the library is built with, and what " ++
+  "each standing means in logic is proved once for every table.\n" ++
+  "\\begin{itemize}\n" ++
+  String.join (s.pairs.map fun pr =>
+    "\\item " ++ escape (pr.standing.words pr.first pr.second) ++
+      (if pr.onlyFirst.isEmpty then "" else
+        " " ++ escape pr.first ++ " alone allows " ++ rows pr.onlyFirst ++ ".") ++
+      (if pr.onlySecond.isEmpty then "" else
+        " " ++ escape pr.second ++ " alone allows " ++ rows pr.onlySecond ++ ".") ++ "\n") ++
+  "\\end{itemize}\n"
+
 /-- **A reading of a passage, in words**: the passage, how the reading
 construes it, the reading, and who reads it so. -/
 def interpretationWords (i : Interpretation) : String :=
@@ -1245,6 +1303,7 @@ def item [DecidableEq α] (n : Numbering α) : Page.Item α → String
       rows (row n "\\item[]" φ (loneGloss n φ)) ++ sourceWords src
   | .truthTable d doc inputs rs => declLabel d "" ++ prose doc ++ truthTableWords inputs rs
   | .table _ doc t => prose doc ++ tableWords t
+  | .standings _ doc s => prose doc ++ standingsWords s
   | .contested d doc holder denier φ => declLabel d "" ++ prose doc ++
       "\\par\\smallskip\\noindent \\emph{" ++ escape holder ++ "} holds this claim, and \\emph{" ++
         escape denier ++ "} denies it; each can be defended in the dispute:\n" ++

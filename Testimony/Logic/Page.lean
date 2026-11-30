@@ -1,5 +1,6 @@
 import Testimony.Logic.Line
 import Testimony.Logic.TruthTable
+import Testimony.Logic.Positions
 import Testimony.Argument
 
 /-!
@@ -567,6 +568,58 @@ def tableView (t : TruthTable β) : TableView :=
       , t.allowed r
       , t.follows.map (holdsB r ·.formula) ) }
 
+/-- One position, as a page sets it: its name, who holds it, and its own tests. -/
+structure PositionView where
+  /-- The position's name. -/
+  name : String
+  /-- Who holds it, in words. -/
+  holder : String
+  /-- Its own tests. -/
+  tests : List TableColumnView
+
+/-- **Positions set as truth tables, as a page sets them**: the claims' headings
+and letters; the shared tests; each position and its tests; the rows at least
+one position allows, each with its number, its claims, and whether each
+position allows it; how many rows there are in all; and how each pair stands. -/
+structure StandingsView where
+  /-- Each claim's heading and letter. -/
+  claims : List (String × String)
+  /-- The tests every position holds. -/
+  shared : List TableColumnView
+  /-- The positions, in order. -/
+  positions : List PositionView
+  /-- The rows some position allows: number, claims, allowed by each position. -/
+  rows : List (Nat × List Bool × List Bool)
+  /-- How many rows the table has in all. -/
+  total : Nat
+  /-- How each pair of positions stands. -/
+  pairs : List PairStanding
+  /-- The theorem that settles the table, by name: the kernel checked every
+  row each position allows and every pair's standing, as written there. -/
+  settledBy : String
+
+/-- **Positions set as truth tables, as a page sets them** (`StandingsView`),
+from a proof that the table settles `s`. What each position allows and how each
+pair stands are read from `s`, which the kernel checked, and not computed again
+beside it; only the claims' values in each numbered row are worked out here. -/
+def standingsView {t : PositionTable β} {s : Settlement} (_ : t.Settles s)
+    (settledBy : String) : StandingsView :=
+  let col (c : TableColumn β) : TableColumnView :=
+    (tableView { claims := t.claims, tests := [c], follows := [] }).tests.headD
+      { label := c.label, words := c.words, formula := "", formulaTex := "", source := c.source
+      , proposed := false }
+  let rows := TruthTable.rowsOf (t.claims.map (·.claim))
+  let numbered := rows.zipIdx.map fun (r, k) =>
+    (k + 1, t.claims.map (r ·.claim), s.allows.map fun (_, ks) => ks.contains (k + 1))
+  { claims := t.claims.map fun c => (c.heading, c.letter)
+  , shared := t.shared.map col
+  , positions := t.positions.map fun p =>
+      { name := p.name, holder := p.holder, tests := p.tests.map col }
+  , rows := numbered.filter fun (_, _, oks) => oks.any id
+  , total := rows.length
+  , pairs := s.pairs
+  , settledBy := settledBy }
+
 end tableView
 
 /-- One element of a generated page.
@@ -638,6 +691,9 @@ inductive Item (α : Type)
   /-- A truth table over claims, with its tests and what follows from them:
   every row evaluated (`TableView`). -/
   | table (decl doc : String) (t : TableView)
+  /-- Positions set as truth tables, and how each pair stands
+  (`StandingsView`). -/
+  | standings (decl doc : String) (s : StandingsView)
   /-- A claim one position holds and another denies, both defensible: the names
   of the two positions, and the claim. -/
   | contested (decl doc holder denier : String) (φ : Formula α)

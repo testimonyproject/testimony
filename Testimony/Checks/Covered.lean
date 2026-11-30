@@ -8,6 +8,7 @@ import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
 import Testimony.Checks.Readings
 import Testimony.Checks.Refutations
+import Testimony.Checks.Standings
 import Testimony.Checks.VerseParts
 
 /-!
@@ -22,13 +23,14 @@ its checks so). This module makes forgetting a build failure.
 check examines: every argument's claim type, for the meanings and the shared
 ontology; every claim type with a line of reason, for the fallacies; every
 package, for its postulates and for its readers; every non-entailment, for the
-postulates again; every refutation, for `establish`; every dispute's defeat table,
-for AIF and for the premises its lines leave unstated; every definition, for
-the citations; and every declaration that builds a part of a verse, for the
-reading of each part against the Greek corpus. It fails if any of them lies
-under no namespace that check has been run under, here or in a module imported
-here, and names each one. Its report states no count, so adding an argument, a package or
-a line to one never changes it.
+postulates again; every refutation, for `establish`; every dispute's defeat
+table, for AIF and for the premises its lines leave unstated; every definition,
+for the citations; every declaration that builds a part of a verse, for the
+reading of each part against the Greek corpus; and every table of positions, for
+how each pair stands. It fails if any of them lies under no namespace that check
+has been run under, here or in a module imported here, and names each one. Its
+report states no count, so adding an argument, a package or a line to one never
+changes it.
 -/
 
 namespace Testimony.Checks
@@ -54,6 +56,7 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
   let mut tables : Array Name := #[]
   let mut defs : Array Name := #[]
   let mut parts : Array Name := #[]
+  let mut standings : Array Name := #[]
   for (name, info) in env.constants.toList do
     if !name.isInternal then
       if let some c := lineClaimType? info.type then
@@ -64,6 +67,7 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
     if !versePartMachinery name && buildsVersePart info then parts := parts.push name
     match info with
     | .defnInfo d =>
+      if isPositionTable d.type then standings := standings.push name
       unless Testimony.Bib.bibEntryAttr.hasTag env name || bibMachinery name do
         defs := defs.push name
       if (packageAtoms? d.type).isSome then packages := packages.push name
@@ -75,7 +79,7 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
          , (`postulates, packages), (`readers, packages), (`readings, packages)
          , (`refutationsPostulates, nonEntailments)
          , (`refutations, refutations), (`aif, tables), (`conditions, tables)
-         , (`citations, defs), (`verseParts, parts) ]
+         , (`citations, defs), (`verseParts, parts), (`standings, standings) ]
 
 /-- Check that every check has been run under a namespace holding each thing it
 examines under `root`; see the module docstring. -/

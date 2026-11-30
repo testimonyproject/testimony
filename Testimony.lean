@@ -21,6 +21,7 @@ import Testimony.Logic.Line
 import Testimony.Logic.Compose
 import Testimony.Logic.ModelCheck
 import Testimony.Logic.TruthTable
+import Testimony.Logic.Positions
 import Testimony.Logic.Tactic
 import Testimony.Logic.Framework
 import Testimony.Logic.Dispute
@@ -72,4 +73,6 @@ import Testimony.Checks.Readers
 import Testimony.Checks.Readings
 import Testimony.Variants.Units
 import Testimony.Checks.Refutations
+import Testimony.Checks.Standings
+import Testimony.Checks.StandingCases
 import Testimony.Checks.VerseParts

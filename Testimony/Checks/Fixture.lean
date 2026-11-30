@@ -7,6 +7,7 @@ import Testimony.Logic.Solver
 import Testimony.Semantics.Meaning
 import Testimony.Logic.Certificate
 import Testimony.Logic.Compose
+import Testimony.Logic.Positions
 
 /-!
 # Testimony.Checks.Fixture — the library's own case, for its checks
@@ -294,3 +295,63 @@ theorem grounded_eq :
   Solver.grounded_eq (F := finite) _ (by decide +kernel)
 
 end Testimony.Checks.TwoMeetings
+
+namespace Testimony.Checks.Fixture
+
+open Testimony.Logic
+
+/-- **The two readings of the meeting, as a table of positions.** Every reading
+holds that the meeting did not last both an hour and two hours. The minutes'
+reading adds that the minutes say an hour and that it lasted what they say; the
+clock's adds the same of the clock; an undecided reader adds nothing. So the
+minutes and the clock are apart, and each is narrower than the undecided
+reader. -/
+def readings : PositionTable Claim where
+  claims :=
+    [ ⟨.minutesSayAnHour, "Minutes say an hour", "M"⟩, ⟨.clockSaysTwoHours, "Clock says two", "C"⟩
+    , ⟨.lastedAnHour, "An hour", "H"⟩, ⟨.lastedTwoHours, "Two hours", "T"⟩ ]
+  shared :=
+    [ { label := "①", words := "It did not last both an hour and two hours."
+      , formula := ∼(p .lastedAnHour ⋏ p .lastedTwoHours), source := some (fixture .consensus) } ]
+  positions :=
+    [ { name := "The minutes", holder := "the fixture's first reading"
+      , tests :=
+          [ { label := "②", words := "The minutes say an hour, and it lasted what they say."
+            , formula := p .minutesSayAnHour ⋏ (p .minutesSayAnHour ➝ p .lastedAnHour)
+            , source := some (fixture .plausible) } ] }
+    , { name := "The clock", holder := "the fixture's second reading"
+      , tests :=
+          [ { label := "③", words := "The clock says two hours, and it lasted what it says."
+            , formula := p .clockSaysTwoHours ⋏ (p .clockSaysTwoHours ➝ p .lastedTwoHours)
+            , source := some (fixture .plausible) } ] }
+    , { name := "Undecided", holder := "a reader who adds nothing", tests := [] } ]
+
+/-- **How the readings stand, checked by the kernel.** The minutes allow rows 2
+and 6 and the clock rows 3 and 11, so the two are apart: no row passes both.
+Each is narrower than the undecided reader, who allows every row either allows
+and ten more. -/
+theorem readings_settled : readings.Settles
+    { allows :=
+        [ ("The minutes", [2, 6]), ("The clock", [3, 11])
+        , ("Undecided", [2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16]) ]
+      pairs :=
+        [ ⟨"The minutes", "The clock", .apart, [], [2, 6], [3, 11]⟩
+        , ⟨"The minutes", "Undecided", .narrower, [2, 6], [], [3, 4, 7, 8, 10, 11, 12, 14, 15, 16]⟩
+        , ⟨"The clock", "Undecided", .narrower, [3, 11], [], [2, 4, 6, 7, 8, 10, 12, 14, 15, 16]⟩
+        ] } := by
+  decide +kernel
+
+/-- **The minutes and the clock (the first two readings) have no common
+ground**: no row passes both,
+because the meeting cannot have lasted both an hour and two hours. -/
+theorem minutes_and_clock_no_common_ground :
+    readings.NoCommonGround (readings.positions.take 2) := by
+  decide +kernel
+
+/-- **The minutes and the undecided reader share ground**, at row 2: the minutes
+say an hour, the clock says two, and it lasted an hour. -/
+theorem minutes_and_undecided_share_ground :
+    readings.CommonGround (readings.positions.eraseIdx 1) 2 := by
+  decide +kernel
+
+end Testimony.Checks.Fixture

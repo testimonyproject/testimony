@@ -1,6 +1,6 @@
 ---
 name: building-a-core-feature
-description: Use when the Testimony library itself needs something new that every argument can use — a new kind of result, table, record, check or rendering in Testimony/, such as positions set as truth tables with an agreement matrix, a machine-readable export, a grammar construction, checked rebuttals or a fallacy check — rather than one argument's encoding. Covers designing it once from the reader's question, showing it first on one argument (sola fide is the showcase), giving it a case in the library's own fixture and cases it must catch and pass over, running it over every argument with coverage, rendering it on the page and in the PDF, documenting it, and benchmarking it.
+description: Use when the Testimony library itself needs something new that every argument can use — a new kind of result, table, record, check or rendering in Testimony/, such as positions set as truth tables with an agreement matrix checked by the kernel, a grammar construction, checked rebuttals or a fallacy check — rather than one argument's encoding. Covers designing it once from the reader's question, showing it first on one argument (sola fide is the showcase), giving it a case in the library's own fixture and cases it must catch and pass over, running it over every argument with coverage, rendering it on the page and in the PDF, documenting it, and benchmarking it.
 ---
 
 # Building a core feature
@@ -91,11 +91,15 @@ both `Testimony/Logic/Markdown.lean` and `Testimony/Logic/Latex.lean`, and teach
 - Every Greek or Hebrew word glossed (L13), every row or cell a reader is pointed to numbered.
 - Read the generated page and the PDF, not only the docstring, and have `reader-review` read it.
 
-## 7 — Make it readable by a program too
+## 7 — Make every result a theorem Lean checks
 
-What the page states, a program should be able to read without parsing prose. Until the export
-format exists (`exporting-an-argument`, written with it), keep the feature's result a plain
-Lean value an exporter can walk: a structure with named fields, not a string.
+"Machine-checkable" here means checked by Lean's kernel, not computed by a program beside it.
+Whatever the page states as a result (a standing, a verdict, a row where two sides part) is the
+statement of a theorem proved by `decide +kernel` or by a proof, and the page is set from that
+statement, never from a value the generator computes again. A table of positions shows the
+pattern: `PositionTable.Settles` writes out every row and every pair's standing, the kernel
+checks it, `settles_sound` makes each standing the fact of logic it names, and both the build
+report and the page read the settled statement. The build refuses a table no theorem settles.
 
 ## 8 — Document it, and measure it
 
@@ -123,6 +127,6 @@ on the way.
 - [ ] Must-catch, must-pass and must-refuse cases pinned.
 - [ ] Coverage recorded; fixture case; each argument's report pinned.
 - [ ] `Item` rendered in Markdown and LaTeX; page and PDF read; no Lean code shown.
-- [ ] Result is a structured value an exporter can walk.
+- [ ] Every result the page states is a theorem's statement, checked by the kernel.
 - [ ] Docs page, code map, `CLAUDE.md`; benchmark if it scales with parties, pairs or rows.
 - [ ] All four gates and `scripts/generate-docs.sh` (`checking-the-build`).

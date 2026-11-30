@@ -218,6 +218,33 @@ row, and get the entailment from `entails_of_checked`; name an allowed row
 the chapter's prose, rows numbered from 1, so the prose after it can say "row 5".
 A test marked `.proposal` is shaded as proposed.
 
+**Set rival positions over the same claims as one table of positions.** When
+two or more sides answer the same few questions with different rules (Trent's
+"no one is justified without the water or the desire for it", Westminster's
+"whoever believes is justified"), write a `PositionTable`
+(`Testimony.Logic.Positions`): the claims, the tests every side holds, and each
+position with its own tests, each test with its `Source`. Write every test as
+its holder's sentence first, in its holder's direction. Then prove what the
+table settles (`PositionTable.Settles`) with `decide +kernel`: the rows each
+position allows and, for each pair, how they stand (the same, narrower, wider,
+overlapping or apart) and the rows where they part, all written out, so the
+kernel checks every entry. `PositionTable.settles_sound` says what each
+standing is in logic: an entailment, a countermodel, a shared model or none.
+Run `#check_standings` over the argument and pin its report; it refuses a table
+no theorem settles. The page, set from that theorem, shows the rows some
+position allows, a column for each position, and a sentence for each pair.
+
+**State common ground as a theorem.** When the prose says two positions, or a
+group, can agree, or cannot, on some case, prove it:
+`t.CommonGround [p, q] k given` names the row `k` that passes every test of the
+group and the question `given` (columns with a label and words, such as "he
+confesses Christ, has no water, and is saved"), and
+`t.NoCommonGround [p, q, r] given` says no row does. Both are proved by
+`decide +kernel`; `commonGround_sound` makes the row a model of all the tests
+together, and `noCommonGround_sound` proves they have none. The theorem's
+docstring gives the reason in the holders' words, so the page states the claim
+and the build checks it.
+
 **Prefer `Independent` to a pair of refutations.** When a reply is recorded as
 "it blocks the objection" and "it establishes nothing" over the *same* premise
 set, those are the two halves of one independence claim and should be stated as
