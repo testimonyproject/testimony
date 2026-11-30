@@ -11,6 +11,11 @@ its steps delivers. The attack is a **defeat** unless what it attacks is strictl
 position is as strong as its weakest link, premises and steps alike. So ratings decide disputes,
 and the whole discipline of this skill is that ratings, readings and verdicts are never tuned.
 
+A reader's narrower question, "which of these positions can be held together, and where do they
+part?", is answered by setting the positions as truth tables over shared terms
+(`extracting-a-truth-table`); a comparison every argument needs belongs in the library, built
+with `building-a-core-feature`.
+
 `docs/src/logic.md` ("Disputes") is the reference for the API. This skill is the order of work
 and the rules that keep the result honest.
 

@@ -160,6 +160,10 @@ translations. Then:
    for that missing construction, opening one if none is open. Search the issues first: the same
    lack recurs. Never leave a claim only in a group: a group is an index, not a task.
 
+When the lack is a construction rather than a word ("or", "no one", a purpose, "leads to"), the
+grammar is what must grow: `growing-the-grammar` adds it, and gives every claim waiting on it its
+meaning in the same pull request.
+
 An opaque claim may never be the hinge of a dispute or a dilemma. If it is, the meaning is the
 work, and it is done before the dispute is declared.
 

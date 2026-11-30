@@ -124,6 +124,10 @@ Tables can be drawn from existing work, and should be:
   out, beside the horns;
 - **from a `Because`**: the crux and the core of the rival are columns; the rows where the core
   holds are struck by the crux.
+- **from several positions over the same terms**: each position is its own set of tests. Which
+  positions can hold together, and at which row they part, is a question for every argument, so
+  it is answered by a library feature, built with `building-a-core-feature`, not by a table
+  drawn by hand in one argument.
 
 When the terms are claims of an argument, give each term its meaning first (`encoding-meanings`),
 so the table's columns are the claims the rest of the library reads.
