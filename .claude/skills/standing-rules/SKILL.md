@@ -50,11 +50,13 @@ checklist at the end before the pull request.
    argument (`encoding-meanings`). *Enforced in part*: `#check_meanings` requires an instance;
    `coverage_now` pins how many are analysed, and a fall is visible in review. A claim left
    `opaque` gets an issue of its own, naming the lines it keeps unread and the construction the
-   grammar lacks. *Review only*, for the issue.
+   grammar lacks; a missing construction is added with `growing-the-grammar`. *Review only*,
+   for the issue.
 10. **Sameness of sense is argued, not assumed.** A line that sets two texts against each other
     and needs a word to keep its sense states that as a premise, and it counts as argued only
     when the primary citation's work argues both places. *Enforced*: `#check_fallacies`,
-    `#check_conditions`.
+    `#check_conditions`. A fallacy the checks do not yet flag is added with
+    `adding-a-fallacy-check`, and its discipline is listed here when it lands.
 11. **A doctrine's structure is kept as its holders state it.** If a position is an implication
     ("whoever believes is justified, with works or without"), encode the implication, not a
     Boolean filter over rows. A truth table sets out the rows; the rules are the texts' and the

@@ -268,6 +268,15 @@ name as `/<skill>`.
   translations, glossary renderings and variants
 - `extracting-a-truth-table` — a claim's terms, its constructions, the texts
   as tests and every row checked, with prose that names the rows
+- `building-a-core-feature` — something new in the library itself that every
+  argument can use: designed from the reader's question, shown first on sola
+  fide, cased, run over every argument with coverage, rendered, documented
+- `growing-the-grammar` — a construction the grammar of meanings lacks ("or",
+  "no one", a purpose), added and read by the ontology, and every claim that
+  waited on it given its meaning
+- `adding-a-fallacy-check` — a fallacy or tactic the library does not yet flag:
+  real instances found by hand first, cases it must catch and pass over, the
+  check run over every argument, the catalogue entry
 - `fast-lean-loop` — checking Lean quickly: the lean-lsp MCP tools,
   `scripts/quick-check.sh`, reading only what failed
 - `optimising-the-engine` — making the engine faster or lighter: the benchmark
@@ -287,6 +296,9 @@ by the main session.
 - `argument-intake` — turns a contributor's plain-English notes into the
   conclusion, passages, claims, steps and rival the encoding needs, and lists
   what is missing, before any Lean is written
+- `rhetoric-auditor` — lists candidate instances of named fallacies and
+  rhetorical tactics in one argument, quoted, each with a near miss; a person
+  judges which are real
 - `reader-review` — reads a generated page as a lay reader and as a theologian
   would, and flags what either could not follow or would dispute
 
