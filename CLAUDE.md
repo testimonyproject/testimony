@@ -42,8 +42,9 @@ session does the rest. If the person has not said, ask once whether they write
 Lean; if they do not, load the `working-with-a-contributor` skill and follow
 it. In short: talk about claims, not code; read the claims back as numbered
 sentences with sources and ratings, and wait for a yes before writing any Lean,
-because a wrong claim is the one failure no gate catches; then do the
-mechanics yourself and report the verdict in plain words.
+because the checks compare claims with each other, not a claim with the page
+it came from, so a claim that misreads its source is the one failure no gate
+catches; then do the mechanics yourself and report the verdict in plain words.
 `docs/src/getting-started.md` is the guide they may have read, and its
 promises are yours to keep. `docs/src/hello-world.md`, with its code in
 `examples/HelloWorld.lean`, is the smallest complete argument, explained

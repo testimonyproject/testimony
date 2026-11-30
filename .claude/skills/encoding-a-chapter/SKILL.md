@@ -39,11 +39,12 @@ those fields out of the encoding.
 
 ## 3 — Read the claims back, and wait for a yes
 
-This is the one step that blocks. A wrong claim is the failure no gate catches, so the person who
-asked for the chapter confirms the numbered claims before they are encoded. Ask once, with the
-plan attached and a short list of the choices that change the chapter (include or leave out a
-voice, a narrower scope). While waiting, prepare what does not depend on the answer: bibliography
-entries, glossary words, the vocabulary the meanings will need.
+This is the one step that blocks. The checks compare claims with each other, not a claim with the
+page it came from, so a claim that misreads its source is the failure no gate catches; the person
+who asked for the chapter confirms the numbered claims before they are encoded. Ask once, with the
+plan attached and a short list of the choices that change the chapter (include or leave out a voice,
+a narrower scope). While waiting, prepare what does not depend on the answer: bibliography entries,
+glossary words, the vocabulary the meanings will need.
 
 ## 4 — Encode
 

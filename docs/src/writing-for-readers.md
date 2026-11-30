@@ -47,8 +47,10 @@ of them can follow an argument about those words.
 library does not quote the King James Version, whose New Testament rests on the
 late Greek text of its day. Quote, in this order of preference, the NET Bible
 (NET), the Legacy Standard Bible (LSB) or the New Revised Standard Version
-(NRSV or NRSVue); otherwise the English Standard Version (ESV); otherwise the
-New International Version (NIV). Pick one per argument and say so once, in the
+(NRSV or NRSVue); otherwise the New International Version (NIV). The English
+Standard Version (ESV) is not quoted: Crossway's terms forbid it in any
+publication made available under a Creative Commons licence, and the library's
+prose is under CC BY 4.0 (#394). Pick one per argument and say so once, in the
 argument's opening prose; mark any quotation from another translation with its
 abbreviation, "(Genesis 3:15, LSB)". Quote the translation word for word,
 capitals included, from the publisher's own text.
@@ -79,7 +81,7 @@ happens, give the Greek or Hebrew in brackets and say how the translations part,
 rather than choosing the wording that helps.
 
 Every translation but the NET limits how much may be quoted without written
-permission: the ESV and the NIV 500 verses, the LSB 1,000, the NRSV 500, the
+permission: the NIV 500 verses, the LSB 1,000, the NRSV 500, the
 NABRE 5,000 words, none of them a whole book. Each also asks for a notice, which
 the translation's bibliography entry carries in its note and the printed
 editions repeat in "How this edition was made". A translation the library has

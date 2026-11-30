@@ -60,9 +60,9 @@ conversation that starts from this page goes quickly. One that starts from
    faith apart from works." Not a topic; a sentence someone could deny.
 2. **The passages, quoted.** Chapter and verse, and the words in the English
    translation you read, with its name. The library quotes modern translations
-   made from the earliest texts (the NET, LSB or NRSV first, then the ESV or
-   NIV) and not the King James Version, so if yours is the KJV, Claude will
-   find the same verse in one of those and check that it says what you need.
+   made from the earliest texts (the NET, LSB or NRSV first, then the NIV) and
+   not the King James Version, so if yours is the KJV, Claude will find the
+   same verse in one of those and check that it says what you need.
    If a Greek or Hebrew word carries the argument, name it if you know it;
    Claude can help find it if you do not.
 3. **The steps.** "Because Paul says X in Romans 3:28, and X means Y, it follows
@@ -219,8 +219,9 @@ and `reader-review` on every page you generate, before the pull request.
   [Hello world](./hello-world.md) does.
 - **Read the claims back before encoding.** A numbered list, one sentence each,
   with source and rating, and the disputed claim marked. Wait for a yes. This is
-  the one confirmation that should block the work, because a wrong claim is the
-  failure no gate can catch.
+  the one confirmation that should block the work. The checks compare claims
+  with each other, not a claim with the page it came from, so a claim that
+  misreads its source is the failure no gate can catch.
 - **Ask for what is missing, in one message.** Missing sources, an unnamed
   rival, a step the notes skip: list them together, say what you will assume
   for each if they do not know, and carry on with the rest.
