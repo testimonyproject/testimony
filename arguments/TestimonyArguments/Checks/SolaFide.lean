@@ -177,7 +177,7 @@ trentAnswersDispute.finite:
 
 /--
 info: every table of positions, and how each pair stands:
-faithAndCharity:
+faithAndCharity, settled by faith_and_charity_settled:
 Trent allows:
   1, 2, 3, 4, 6, 8, 10, 12, 14, 16
 Calvin allows:
@@ -187,7 +187,7 @@ only Trent:
   2, 3, 4, 6, 8
 only Calvin:
   5
-thiefAndBaptism:
+thiefAndBaptism, settled by thief_and_baptism_settled:
 Trent allows:
   1, 3, 4, 5, 7, 8, 9, 11, 12, 15, 16, 33
   35, 36, 37, 39, 40, 41, 43, 44, 47, 48, 51, 52

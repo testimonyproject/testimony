@@ -326,7 +326,19 @@ def readings : PositionTable Claim where
             , source := some (fixture .plausible) } ] }
     , { name := "Undecided", holder := "a reader who adds nothing", tests := [] } ]
 
-/-- Every test of the readings is about the table's own claims. -/
-theorem readings_checked : readings.Checked := by decide +kernel
+/-- **How the readings stand, checked by the kernel.** The minutes allow rows 2
+and 6 and the clock rows 3 and 11, so the two are apart: no row passes both.
+Each is narrower than the undecided reader, who allows every row either allows
+and ten more. -/
+theorem readings_settled : readings.Settles
+    { allows :=
+        [ ("The minutes", [2, 6]), ("The clock", [3, 11])
+        , ("Undecided", [2, 3, 4, 6, 7, 8, 10, 11, 12, 14, 15, 16]) ]
+      pairs :=
+        [ ⟨"The minutes", "The clock", .apart, [], [2, 6], [3, 11]⟩
+        , ⟨"The minutes", "Undecided", .narrower, [2, 6], [], [3, 4, 7, 8, 10, 11, 12, 14, 15, 16]⟩
+        , ⟨"The clock", "Undecided", .narrower, [3, 11], [], [2, 4, 6, 7, 8, 10, 12, 14, 15, 16]⟩
+        ] } := by
+  decide +kernel
 
 end Testimony.Checks.Fixture

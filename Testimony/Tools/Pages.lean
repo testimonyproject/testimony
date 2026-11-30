@@ -734,7 +734,10 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
         let term ←
           if info matches .thmInfo _ then do
             let st ← liftTermElabM (symOf claimTy info.type)
-            if headIs ``Logic.OpponentsBurden then
+            if headIs ``Logic.PositionTable.Settles then
+              -- What a table of positions settles is set out with the table.
+              `(Logic.Page.Item.helper $(quote dname) $(quote doc))
+            else if headIs ``Logic.OpponentsBurden then
               `(Logic.Page.Item.burden $(quote dname) $(quote doc) $st
                   (Logic.OpponentsBurden.view $(mkIdent n)))
             else
@@ -803,9 +806,19 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
             -- One side of a table of positions, or one of its tests: set out in
             -- the table that uses it, so said here by its docstring alone.
             `(Logic.Page.Item.helper $(quote dname) $(quote doc))
-          else if headIs ``Logic.PositionTable then
+          else if headIs ``Logic.PositionTable then do
+            -- A table of positions is set from the theorem that settles it, so
+            -- the page shows only what the kernel checked.
+            let settles? := (declsOf.getD ns #[]).find? fun m =>
+              match env.find? m with
+              | some (.thmInfo ti) =>
+                ti.type.isAppOfArity ``Logic.PositionTable.Settles 4 &&
+                  ti.type.getAppArgs[2]!.constName? == some n
+              | _ => false
+            let some thm := settles? |
+              throwError m!"the table of positions {n} has no theorem that settles it"
             `(Logic.Page.Item.standings $(quote dname) $(quote doc)
-                (Logic.Page.standingsView $(mkIdent n)))
+                (Logic.Page.standingsView $(mkIdent thm) $(quote thm.getString!)))
           else if headIs ``Logic.Dilemma then
             `(Logic.Page.Item.dilemma $(quote dname) $(quote doc)
                 (Logic.Dilemma.view $(mkIdent n)))

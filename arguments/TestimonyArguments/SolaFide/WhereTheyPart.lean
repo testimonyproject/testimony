@@ -190,8 +190,55 @@ def thiefAndBaptism : PositionTable ThiefQuestion where
       , formula := p .justified ➝ p .saved, source := some justifiedAndSaved } ]
   positions := [baptismPerTrent, baptismPerRome, baptismPerFeeney, baptismPerWestminster]
 
-/-- Every test of the table of the thief and baptism is about its six claims. -/
-theorem thief_and_baptism_checked : thiefAndBaptism.Checked := by decide +kernel
+/-- **How the four positions stand, checked by Lean.** This writes out the rows
+each position allows and, for each of the six pairs, how they stand, the rows
+both allow, and the rows each alone allows; the kernel reads every row of the
+table against every test to check each entry. Trent is wider than Rome today
+and than Feeney, and each pair with Westminster overlaps, as does Rome today
+with Feeney. What each standing means in logic (an entailment one way and a
+countermodel the other, or a shared model and a countermodel each way) follows
+from the library's general theorem (`PositionTable.settles_sound`). -/
+theorem thief_and_baptism_settled : thiefAndBaptism.Settles
+    { allows :=
+        [ ("Trent",
+            [1, 3, 4, 5, 7, 8, 9, 11, 12, 15, 16, 33, 35, 36, 37, 39, 40, 41, 43, 44, 47, 48, 51,
+             52, 55, 56, 59, 60, 63, 64])
+        , ("Rome today",
+            [1, 3, 5, 7, 9, 11, 12, 15, 16, 33, 35, 37, 39, 41, 43, 44, 47, 48, 51, 52, 55, 56, 59,
+             60, 63, 64])
+        , ("Feeney",
+            [1, 3, 4, 8, 9, 11, 12, 16, 33, 35, 36, 40, 41, 43, 44, 48, 51, 52, 56, 59, 60, 64])
+        , ("Westminster",
+            [1, 5, 9, 13, 33, 37, 41, 45, 51, 52, 55, 56, 59, 60, 63, 64])
+        ]
+      pairs :=
+        [ ⟨"Trent", "Rome today", .wider,
+            [1, 3, 5, 7, 9, 11, 12, 15, 16, 33, 35, 37, 39, 41, 43, 44, 47, 48, 51, 52, 55, 56, 59,
+             60, 63, 64],
+            [4, 8, 36, 40],
+            []⟩
+        , ⟨"Trent", "Feeney", .wider,
+            [1, 3, 4, 8, 9, 11, 12, 16, 33, 35, 36, 40, 41, 43, 44, 48, 51, 52, 56, 59, 60, 64],
+            [5, 7, 15, 37, 39, 47, 55, 63],
+            []⟩
+        , ⟨"Trent", "Westminster", .overlapping,
+            [1, 5, 9, 33, 37, 41, 51, 52, 55, 56, 59, 60, 63, 64],
+            [3, 4, 7, 8, 11, 12, 15, 16, 35, 36, 39, 40, 43, 44, 47, 48],
+            [13, 45]⟩
+        , ⟨"Rome today", "Feeney", .overlapping,
+            [1, 3, 9, 11, 12, 16, 33, 35, 41, 43, 44, 48, 51, 52, 56, 59, 60, 64],
+            [5, 7, 15, 37, 39, 47, 55, 63],
+            [4, 8, 36, 40]⟩
+        , ⟨"Rome today", "Westminster", .overlapping,
+            [1, 5, 9, 33, 37, 41, 51, 52, 55, 56, 59, 60, 63, 64],
+            [3, 7, 11, 12, 15, 16, 35, 39, 43, 44, 47, 48],
+            [13, 45]⟩
+        , ⟨"Feeney", "Westminster", .overlapping,
+            [1, 9, 33, 41, 51, 52, 56, 59, 60, 64],
+            [3, 4, 8, 11, 12, 16, 35, 36, 40, 43, 44, 48],
+            [5, 13, 37, 45, 55, 63]⟩
+        ] } := by
+  decide +kernel
 
 /-- **Only Westminster allows the thief justified with no desire for
 baptism.** Of the rows Westminster allows, Trent strikes exactly two: rows 13
@@ -220,7 +267,7 @@ theorem trent_and_westminster_neither_entails :
         Entails (thiefAndBaptism.premisesOf baptismPerWestminster) c.formula) ∧
     Satisfiable (thiefAndBaptism.premisesOf baptismPerTrent ++
       thiefAndBaptism.premisesOf baptismPerWestminster) := by
-  have h := PositionTable.standing_sound thief_and_baptism_checked
+  have h := PositionTable.standing_sound thief_and_baptism_settled.1
     (p := baptismPerTrent) (q := baptismPerWestminster)
     (by simp [thiefAndBaptism]) (by simp [thiefAndBaptism])
   rw [trent_and_westminster_overlap] at h
@@ -303,8 +350,24 @@ def faithAndCharity : PositionTable CharityQuestion where
       , formula := p .justified ➝ p .believes, source := some noOneJustifiedWithoutFaith } ]
   positions := [charityPerTrent, charityPerCalvin]
 
-/-- Every test of the table of faith and charity is about its four claims. -/
-theorem faith_and_charity_checked : faithAndCharity.Checked := by decide +kernel
+/-- **How Trent and Calvin stand, checked by Lean.** Trent allows ten rows and
+Calvin six; they overlap, both allowing rows 1, 10, 12, 14 and 16, with Trent
+alone allowing rows 2, 3, 4, 6 and 8 and Calvin alone row 5. The kernel checks
+every entry against every row of the table. -/
+theorem faith_and_charity_settled : faithAndCharity.Settles
+    { allows :=
+        [ ("Trent",
+            [1, 2, 3, 4, 6, 8, 10, 12, 14, 16])
+        , ("Calvin",
+            [1, 5, 10, 12, 14, 16])
+        ]
+      pairs :=
+        [ ⟨"Trent", "Calvin", .overlapping,
+            [1, 10, 12, 14, 16],
+            [2, 3, 4, 6, 8],
+            [5]⟩
+        ] } := by
+  decide +kernel
 
 /-- **Calvin alone allows row 5**, the believer with no charity at first,
 justified, whose love comes after; and Trent alone allows rows 2, 3, 4, 6 and 8. -/

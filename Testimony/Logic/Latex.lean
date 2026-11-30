@@ -922,7 +922,9 @@ def standingsWords (s : Page.StandingsView) : String :=
     "\\par\\smallskip\\noindent\\emph{" ++ escape p.name ++ "} (" ++ inlineProse p.holder ++
       ") adds:\n" ++ list (String.join (p.tests.map said))) ++
   "\\par\\smallskip\\noindent\\textbf{How each pair stands.} Each sentence below is " ++
-  "computed from the rows and checked by the computer when the library is built.\n" ++
+  "a theorem: the rows each position allows and how every pair stands are written out " ++
+  "in full and checked by Lean, the proof checker the library is built with, and what " ++
+  "each standing means in logic is proved once for every table.\n" ++
   "\\begin{itemize}\n" ++
   String.join (s.pairs.map fun pr =>
     "\\item " ++ escape (pr.standing.words pr.first pr.second) ++

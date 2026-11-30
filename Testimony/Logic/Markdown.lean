@@ -562,8 +562,10 @@ def standings (d : String) (s : Page.StandingsView) : String :=
     "- Every position holds:\n" ++ String.join (s.shared.map said)) ++
   String.join (s.positions.map fun p =>
     "- *" ++ escape p.name ++ "* (" ++ p.holder ++ ") adds:\n" ++ String.join (p.tests.map said)) ++
-  "\n**How each pair stands.** Each sentence below is computed from the rows and checked " ++
-  "by the computer when the library is built.\n\n" ++
+  "\n**How each pair stands.** Each sentence below is a theorem: the rows each position " ++
+  "allows and how every pair stands are written out in full and checked by Lean, the " ++
+  "proof checker the library is built with (`" ++ s.settledBy ++ "`), and what each " ++
+  "standing means in logic is proved once for every table.\n\n" ++
   String.join (s.pairs.map fun pr =>
     "- " ++ pr.standing.words pr.first pr.second ++
       (if pr.onlyFirst.isEmpty then "" else

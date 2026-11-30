@@ -224,13 +224,15 @@ two or more sides answer the same few questions with different rules (Trent's
 "whoever believes is justified"), write a `PositionTable`
 (`Testimony.Logic.Positions`): the claims, the tests every side holds, and each
 position with its own tests, each test with its `Source`. Write every test as
-its holder's sentence first, in its holder's direction. Prove `Checked` with
-`decide +kernel`. The library then computes how each pair of positions stands
-(the same, narrower, wider, overlapping or apart) and the rows where they part,
-and `PositionTable.standing_sound` says what each standing is in logic: an
-entailment, a countermodel, a shared model or none. Run `#check_standings`
-over the argument and pin its report. The page sets the rows some position
-allows, a column for each position, and a sentence for each pair.
+its holder's sentence first, in its holder's direction. Then prove what the
+table settles (`PositionTable.Settles`) with `decide +kernel`: the rows each
+position allows and, for each pair, how they stand (the same, narrower, wider,
+overlapping or apart) and the rows where they part, all written out, so the
+kernel checks every entry. `PositionTable.settles_sound` says what each
+standing is in logic: an entailment, a countermodel, a shared model or none.
+Run `#check_standings` over the argument and pin its report; it refuses a table
+no theorem settles. The page, set from that theorem, shows the rows some
+position allows, a column for each position, and a sentence for each pair.
 
 **Prefer `Independent` to a pair of refutations.** When a reply is recorded as
 "it blocks the objection" and "it establishes nothing" over the *same* premise

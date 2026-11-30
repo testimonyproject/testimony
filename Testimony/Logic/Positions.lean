@@ -35,10 +35,13 @@ The tests are written by hand from each side's cited words, so the matrix is as
 true as those tests; whether a test says what its holder says is a reader's
 check, made when the claims are read back, and not one the matrix can make.
 
-An argument declares the table, proves it covers its own claims by
-`decide +kernel`, and pins its report (`PositionTable.report`) in its checks
-module. Sola fide's tables of the thief and baptism and of faith and charity
-are the first.
+An argument declares the table and proves what it settles (`Settles`) by
+`decide +kernel`: the rows each position allows and every pair's standing,
+written out in the theorem's statement, so the kernel checks each entry and
+`settles_sound` makes each standing the fact of logic it names. The page and the
+pinned report (`Settlement.report`) are read from that statement, not computed
+again beside it. Sola fide's tables of the thief and baptism and of faith and
+charity are the first.
 -/
 
 namespace Testimony.Logic
@@ -109,7 +112,18 @@ structure PairStanding where
   onlyFirst : List Nat
   /-- The rows the second allows and the first strikes. -/
   onlySecond : List Nat
-  deriving Repr
+  deriving DecidableEq, Repr
+
+/-- **What a table of positions settles**: the rows each position allows, by
+its name, and how each pair stands. An argument writes it out in full, and a
+theorem that the table settles it (`PositionTable.Settles`) has the kernel check
+every entry. -/
+structure Settlement where
+  /-- Each position's name and the rows it allows, numbered from 1. -/
+  allows : List (String × List Nat)
+  /-- How each pair of positions stands, each pair once, in the table's order. -/
+  pairs : List PairStanding
+  deriving DecidableEq, Repr
 
 namespace PositionTable
 
@@ -203,15 +217,38 @@ def rowLines (ks : List Nat) : List String :=
   if ks.isEmpty then ["  none"]
   else (ks.toChunks 12).map fun c => "  " ++ ", ".intercalate (c.map toString)
 
+/-- **What the table settles**, computed: the rows each position allows, and
+every pair. -/
+def settlement (t : PositionTable α) : Settlement :=
+  { allows := t.positions.map fun p => (p.name, t.allowedRows p), pairs := t.pairs }
+
+/-- **The table settles `s`**: it is checked, and `s` is exactly the rows each
+position allows and how each pair stands. Decidable; an argument proves it by
+`decide +kernel`, so every row number and every standing it writes out is
+checked by the kernel, and `settles_sound` makes each standing the fact of logic
+it names. -/
+def Settles (t : PositionTable α) (s : Settlement) : Prop := t.Checked ∧ t.settlement = s
+
+instance (t : PositionTable α) (s : Settlement) : Decidable (t.Settles s) := by
+  unfold Settles; infer_instance
+
+/-- The settlement a proof of `Settles` is about: what a page and a report read,
+so that they set out only what the kernel checked. -/
+def Settles.settlement {t : PositionTable α} {s : Settlement} (_ : t.Settles s) : Settlement := s
+
+end PositionTable
+
 /-- The report a checks module pins: the rows each position allows, then each
 pair's standing and the rows where it parts, every line short enough to pin. -/
-def report (t : PositionTable α) : String :=
+def Settlement.report (s : Settlement) : String :=
   "\n".intercalate <|
-    t.positions.flatMap (fun p => (p.name ++ " allows:") :: rowLines (t.allowedRows p)) ++
-    t.pairs.flatMap fun s =>
-      (s.first ++ " is " ++ s.standing.short ++ " " ++ s.second ++ ".") ::
-        ("only " ++ s.first ++ ":") :: rowLines s.onlyFirst ++
-        ("only " ++ s.second ++ ":") :: rowLines s.onlySecond
+    s.allows.flatMap (fun (n, ks) => (n ++ " allows:") :: PositionTable.rowLines ks) ++
+    s.pairs.flatMap fun pr =>
+      (pr.first ++ " is " ++ pr.standing.short ++ " " ++ pr.second ++ ".") ::
+        ("only " ++ pr.first ++ ":") :: PositionTable.rowLines pr.onlyFirst ++
+        ("only " ++ pr.second ++ ":") :: PositionTable.rowLines pr.onlySecond
+
+namespace PositionTable
 
 section Sound
 
@@ -289,22 +326,26 @@ theorem satisfiable_of_not_apart (ha : t.apart p q = false) :
   have := entails_of_unsatisfiable hs c.formula
   simpa [TruthTable.premises, joint, premisesOf, List.map_append] using this
 
-/-- **The standing is sound.** For two positions of a checked table: the same,
-when each entails every test of the other; narrower, when the first entails the
-second's tests and not the reverse; overlapping, when neither entails the other
-and they can be held together; apart, when they cannot. -/
+/-- **What a standing says in logic**, of `p` and `q`: the same, when each
+entails every test of the other; narrower, when the first entails the second's
+tests and not the reverse; wider, the converse; overlapping, when neither
+entails the other and they can be held together; apart, when they cannot. -/
+def Means (t : PositionTable α) (p q : Position α) : Standing → Prop
+  | .same => (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
+      (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula)
+  | .narrower => (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
+      ¬ (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula)
+  | .wider => ¬ (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
+      (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula)
+  | .overlapping => ¬ (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
+      ¬ (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula) ∧
+      Satisfiable (t.premisesOf p ++ t.premisesOf q)
+  | .apart => ¬ Satisfiable (t.premisesOf p ++ t.premisesOf q)
+
+/-- **The standing is sound.** For two positions of a checked table, the
+standing computed from the rows is the fact of logic it names (`Means`). -/
 theorem standing_sound (h : t.Checked) (hp : p ∈ t.positions) (hq : q ∈ t.positions) :
-    match t.standing p q with
-    | .same => (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
-        (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula)
-    | .narrower => (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
-        ¬ (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula)
-    | .wider => ¬ (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
-        (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula)
-    | .overlapping => ¬ (∀ c ∈ t.testsOf q, Entails (t.premisesOf p) c.formula) ∧
-        ¬ (∀ c ∈ t.testsOf p, Entails (t.premisesOf q) c.formula) ∧
-        Satisfiable (t.premisesOf p ++ t.premisesOf q)
-    | .apart => ¬ Satisfiable (t.premisesOf p ++ t.premisesOf q) := by
+    t.Means p q (t.standing p q) := by
   unfold standing
   by_cases ha : t.apart p q = true
   · simp only [ha, if_true]
@@ -317,6 +358,30 @@ theorem standing_sound (h : t.Checked) (hp : p ∈ t.positions) (hq : q ∈ t.po
     · exact ⟨not_entails_of_not_within hpq, entails_of_within h hq hp hqp⟩
     · exact ⟨entails_of_within h hp hq hpq, not_entails_of_not_within hqp⟩
     · exact ⟨entails_of_within h hp hq hpq, entails_of_within h hq hp hqp⟩
+
+/-- Every pair a list of positions gives is the pair of two of them. -/
+theorem mem_pairsOf : ∀ {ps : List (Position α)} {pr : PairStanding},
+    pr ∈ t.pairsOf ps → ∃ a ∈ ps, ∃ b ∈ ps, t.pair a b = pr
+  | [], _, h => by simp [pairsOf] at h
+  | a :: ps, pr, h => by
+    simp only [pairsOf, List.mem_append, List.mem_map] at h
+    rcases h with ⟨b, hb, rfl⟩ | h
+    · exact ⟨a, by simp, b, by simp [hb], rfl⟩
+    · obtain ⟨c, hc, d, hd, e⟩ := mem_pairsOf h
+      exact ⟨c, by simp [hc], d, by simp [hd], e⟩
+
+/-- **Every standing a settled table writes out is a fact of logic.** If a
+table settles `s`, then for each pair `s` lists there are two positions of the
+table, with those names, that stand to each other as the pair says, in the
+sense of `Means`: an entailment for "narrower", two countermodels and a shared
+model for "overlapping", no model for "apart". -/
+theorem settles_sound {s : Settlement} (h : t.Settles s) :
+    ∀ pr ∈ s.pairs, ∃ a ∈ t.positions, ∃ b ∈ t.positions,
+      a.name = pr.first ∧ b.name = pr.second ∧ t.Means a b pr.standing := by
+  obtain ⟨hc, rfl⟩ := h
+  intro pr hpr
+  obtain ⟨a, ha, b, hb, rfl⟩ := mem_pairsOf hpr
+  exact ⟨a, ha, b, hb, rfl, rfl, standing_sound hc ha hb⟩
 
 end Sound
 

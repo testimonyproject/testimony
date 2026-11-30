@@ -594,24 +594,31 @@ structure StandingsView where
   total : Nat
   /-- How each pair of positions stands. -/
   pairs : List PairStanding
+  /-- The theorem that settles the table, by name: the kernel checked every
+  row each position allows and every pair's standing, as written there. -/
+  settledBy : String
 
-/-- **Positions set as truth tables, as a page sets them** (`StandingsView`). -/
-def standingsView (t : PositionTable β) : StandingsView :=
+/-- **Positions set as truth tables, as a page sets them** (`StandingsView`),
+from a proof that the table settles `s`. What each position allows and how each
+pair stands are read from `s`, which the kernel checked, and not computed again
+beside it; only the claims' values in each numbered row are worked out here. -/
+def standingsView {t : PositionTable β} {s : Settlement} (_ : t.Settles s)
+    (settledBy : String) : StandingsView :=
   let col (c : TableColumn β) : TableColumnView :=
     (tableView { claims := t.claims, tests := [c], follows := [] }).tests.headD
       { label := c.label, words := c.words, formula := "", formulaTex := "", source := c.source
       , proposed := false }
   let rows := TruthTable.rowsOf (t.claims.map (·.claim))
   let numbered := rows.zipIdx.map fun (r, k) =>
-    (k + 1, t.claims.map (r ·.claim),
-      t.positions.map fun p => (t.tableOf p).allowed r)
+    (k + 1, t.claims.map (r ·.claim), s.allows.map fun (_, ks) => ks.contains (k + 1))
   { claims := t.claims.map fun c => (c.heading, c.letter)
   , shared := t.shared.map col
   , positions := t.positions.map fun p =>
       { name := p.name, holder := p.holder, tests := p.tests.map col }
   , rows := numbered.filter fun (_, _, oks) => oks.any id
   , total := rows.length
-  , pairs := t.pairs }
+  , pairs := s.pairs
+  , settledBy := settledBy }
 
 end tableView
 

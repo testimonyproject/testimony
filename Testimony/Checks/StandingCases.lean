@@ -14,9 +14,10 @@ baptised (W), is he justified (J)?
   says no one is justified without the water. They can be held together, and
   each allows a row the other strikes; the believer who is not baptised parts
   them (`faithAgainstWater`).
-* **The input the build must refuse**: a table whose test is about a claim it
-  has no column for (`untabled`). `#check_standings` fails on it, with a
-  message that says what to fix.
+* **The inputs the build must refuse**: a table whose test is about a claim it
+  has no column for (`untabled`), and a table no theorem settles
+  (`Unsettled.leftOpen`), whose standings the kernel has therefore not checked.
+  `#check_standings` fails on each, with a message that says what to fix.
 
 Each case is a theorem the kernel decides, so a change to how standings are
 computed that moves any of them fails the build.
@@ -76,6 +77,24 @@ def sameInOtherWords : PositionTable Q :=
 def faithAgainstWater : PositionTable Q :=
   { claims := columns, shared := [], positions := [faithEnough, waterNeeded] }
 
+/-- **The near miss, settled**: each reading allows rows 1, 3, 5, 6, 7 and 8, so
+they stand as the same, and neither allows a row the other strikes. -/
+theorem same_in_other_words_settled : sameInOtherWords.Settles
+    { allows :=
+        [("Faith enough", [1, 3, 5, 6, 7, 8]), ("Faith enough, backwards", [1, 3, 5, 6, 7, 8])]
+      pairs :=
+        [⟨"Faith enough", "Faith enough, backwards", .same, [1, 3, 5, 6, 7, 8], [], []⟩] } := by
+  decide +kernel
+
+/-- **The case to find, settled**: faith enough allows rows 1, 3, 5, 6, 7 and 8,
+the water needed rows 1, 2, 4, 5, 6 and 8; they overlap, and part at rows 3 and
+7 on one side and 2 and 4 on the other. -/
+theorem faith_against_water_settled : faithAgainstWater.Settles
+    { allows := [("Faith enough", [1, 3, 5, 6, 7, 8]), ("Water needed", [1, 2, 4, 5, 6, 8])]
+      pairs :=
+        [⟨"Faith enough", "Water needed", .overlapping, [1, 5, 6, 8], [3, 7], [2, 4]⟩] } := by
+  decide +kernel
+
 /-- The near miss stands as the same, not as a conflict. -/
 theorem same_in_other_words :
     sameInOtherWords.standing faithEnough faithEnoughBackwards = .same := by decide +kernel
@@ -113,6 +132,17 @@ def untabled : PositionTable Q :=
 
 end Testimony.Checks.StandingCases
 
+namespace Testimony.Checks.StandingCases.Unsettled
+
+open Testimony Testimony.Logic
+
+/-- **The other input to refuse**: a table about its own claims that no theorem
+settles, so nothing the kernel checked says how its positions stand. -/
+def leftOpen : PositionTable Q :=
+  { claims := columns, shared := [], positions := [faithEnough, waterNeeded] }
+
+end Testimony.Checks.StandingCases.Unsettled
+
 namespace Testimony.Checks
 
 /--
@@ -122,5 +152,13 @@ Testimony.Checks.StandingCases.untabled
 -/
 #guard_msgs in
 #check_standings under Testimony.Checks.StandingCases
+
+/--
+error: tables of positions with no theorem that settles them;
+write out what each settles and prove it by `decide +kernel`:
+Testimony.Checks.StandingCases.Unsettled.leftOpen
+-/
+#guard_msgs in
+#check_standings under Testimony.Checks.StandingCases.Unsettled
 
 end Testimony.Checks
