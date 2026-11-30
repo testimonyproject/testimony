@@ -353,7 +353,7 @@ def means : Claim → Statement
   | .gen15_17GodAlonePasses =>
     .opaque "Abram asleep, a fire pot and a torch pass between the pieces (Gen 15:12, 17)"
   | .romans4_10BeforeCircumcision =>
-    .opaque "Righteousness was counted to Abraham before he was circumcised (Rom 4:10)"
+    .says (vs .romans 4 10) (rl .precedes (wd .logizomai (vs .romans 4 10)) (cn .circumcision))
   | .gen15CovenantIsGodsOathAlone =>
     .opaque "The covenant of Genesis 15 binds God alone, by an oath on himself"
   | .abrahamCountedRighteousWithoutWorks =>
@@ -414,7 +414,8 @@ def means : Claim → Statement
   | .galatians2_4_5 => .opaque "Galatians 2:4-5: that the truth of the gospel would remain"
   | .galatians5_6 => .opaque "Galatians 5:6: faith working through love"
   | .justifyingFaithIsFormedByCharity =>
-    .opaque "the faith that justifies is faith formed by love"
+    .holds <| .both (rl .formOf (cn .charity) (cn .faith))
+      (rl .necessaryFor (cn .charity) (cn .justification))
   | .titus2_14 => .opaque "Titus 2:14: a people zealous for good works"
   | .philippians3_8_9 => .opaque "Philippians 3:8-9: not a righteousness of my own"
   | .restsOnChristsImputedRighteousness =>
@@ -430,8 +431,8 @@ def means : Claim → Statement
   | .secondPeter1_4 => .opaque "2 Peter 1:4: participants of the divine nature"
   | .romans6_17_18 => .opaque "Romans 6:17-18: enslaved to righteousness"
   | .firstCorinthians7_22 => .opaque "1 Corinthians 7:22: a slave belonging to Christ"
-  | .firstTimothy1_5 => .opaque "1 Timothy 1:5: love that comes from sincere faith"
-  | .galatians5_22 => .opaque "Galatians 5:22: the fruit of the Spirit is love"
+  | .firstTimothy1_5 => .says (vs .firstTimothy 1 5) (rl .saidBy (cn .faith) (cn .charity))
+  | .galatians5_22 => .says (vs .galatians 5 22) (rl .fruitOf (cn .charity) (cn .spirit))
   | .romans3_10 => .opaque "Romans 3:10: no one is righteous, not even one"
   | .psalm143_2 => .opaque "Psalm 143:2: no one living is righteous before you"
   | .fathersWroteFaithAlone =>
@@ -602,7 +603,7 @@ of the obedience it requires, Galatians 1:6–9, Christ's command to baptise, Tr
 reward, and 1 Peter 2:5 on sacrifices acceptable through Christ. Each needs a word
 the vocabulary lacks — a command, a curse, a disjunction, a story's outcome, a
 reward, acceptance, an opposite. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (141, 195) := by decide +kernel
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (145, 195) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the

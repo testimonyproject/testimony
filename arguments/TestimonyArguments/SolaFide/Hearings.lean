@@ -150,7 +150,7 @@ taken as a claim about Paul's word. Augustine's explanation of "justify" goes
 with the second, since that is what it rests on. -/
 declare_hearing withoutTrent := solaFideDispute except [Party.trent, .trentOnPaulsWord]
 
-/-- What is settled without Trent. Nothing now defeats Paul's gospel or either
+/-- What is settled without Trent. Nothing defeats Paul's gospel or either
 argument about Paul's word, so those three are accepted first, and nothing joins
 them. Luke's case is defeated by Chrysostom, and Chrysostom by Luke's case. Paul's
 case is defeated by the apocalyptic reading, Peter's by Jervell, John's by

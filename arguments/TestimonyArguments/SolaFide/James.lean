@@ -165,17 +165,16 @@ Trent's reading of the reward texts (chapter 16) can also be defended. No other
 text was weighed here, and these pages cannot choose between the readings that
 remain.
 
-## A rating that was lowered, against the Reformed side
+## Why "fruit, not ground" is rated disputed
 
 The premise that works are the fruit of faith and not its ground
-(`worksAreFruitNotGround`) was rated `wellSupported` while no position here
-denied it. In this debate Trent's reading of what works do denies it, and the
-rating decides who prevails. So the rating was re-examined. Canon 24 condemns
-exactly that claim. As a premise it is now `disputed`. Left at `wellSupported`,
-it would have made Trent's reading impossible to defend, and that verdict would
-have come from the rating and not from the evidence.
+(`worksAreFruitNotGround`) is rated `disputed`, because canon 24 condemns
+exactly that claim, and in this debate Trent's reading of what works do denies
+it. The rating decides who prevails here. At `wellSupported` it would make
+Trent's reading impossible to defend, and that verdict would come from the
+rating, not from the evidence.
 
-As a step (`fruitLine`), its rating is now worked out and not simply assigned
+As a step (`fruitLine`), its rating is worked out, not simply assigned
 (the chapter "Why each step is rated as it is"). Its support is `wellSupported`: the
 *Joint Declaration* confesses works to be fruits (§37) and not the basis of
 justification (§25). On whether works contribute anything further, it records
@@ -222,17 +221,17 @@ disagreement is whether the fruit is also merit. Trent's own answer, that the
 reward the texts promise is given to merits, is a claim it makes on its own word
 ("we must believe", chapter 16).
 
-So the Reformed reconciliation now rests on Scripture and not on the
-Confession's word. In this debate, at the ratings the sources were given,
+So the Reformed reconciliation rests on Scripture, not on the Confession's
+word. In this debate, at the ratings the sources were given,
 whether works are only fruit is still contested (`worksContested`). When only
 checkable evidence counts, it is not (the chapter "Why each step is rated as it is").
 
-## What has been re-examined, and what has not
+## How the steps about James's word and faith are rated
 
 The steps in the argument from James's word and the argument about James's faith
 are cited at `wellSupported`.
 
-The rating of the step about the word is now worked out as well
+The rating of the step about the word is worked out too
 (the chapter "Why each step is rated as it is"). The strongest known objection to it is
 the reading that takes James's word as Paul's and Paul's as renewal
 (`renewalWordLine`). That reading accepts the step's starting points and argues
@@ -245,8 +244,8 @@ make that objection stand either way, and the step `disputed` either way.
 
 The step about James's faith has no objection written down here beyond Howell's,
 which states the opposite without arguing it
-(`TestimonyArguments.Articles.Howell2003`). A fuller search across the Catholic
-commentaries on James is still to be done.
+(`TestimonyArguments.Articles.Howell2003`), so its rating rests on the Catholic
+commentaries on James searched so far.
 -/
 
 namespace TestimonyArguments.SolaFide
@@ -259,7 +258,8 @@ open Testimony Testimony.Bib Testimony.Logic Testimony.Logic.Framework Testimony
 
 /-- The step from three things to "James's 'justified' does not mean the increase of
 justice": how the word (δικαιόω, "justify") is used outside Paul, how James himself uses
-it, and the rule of least meaning. Its rating has yet to be re-examined. -/
+it, and the rule of least meaning. Rated `wellSupported`; the chapter "Why each
+step is rated as it is" works out how that rating holds under each standard. -/
 def jamesLexicalSource : Source :=
   { primary := .work mooJames (.adLoc ⟨.james, 2, 21⟩)
   , supporting := [.work silvaBiblicalWords .whole, .work barrSemantics .whole]
@@ -267,8 +267,9 @@ def jamesLexicalSource : Source :=
   , confidence := .wellSupported }
 
 /-- The step from James 2:14–26, the dead faith it names, and what the Reformers'
-formula means, to "the faith James 2:24 denies is not the Reformers' faith". Its
-rating has yet to be re-examined. -/
+formula means, to "the faith James 2:24 denies is not the Reformers' faith".
+Rated `wellSupported`, because the one objection found, Howell's, states the
+opposite without arguing it. -/
 def jamesFaithSource : Source :=
   { primary := .work mooJames (.adLoc ⟨.james, 2, 24⟩)
   , supporting := [.work westminsterConfession (.sectionRef "XI.2")]
@@ -1055,7 +1056,7 @@ def worksContested : Contested jamesDispute (p .worksAreFruitNotGround) where
 
 /-! ### The exchange, told in order -/
 
-/-- **The exchange over James 2:24, in the order the replies come.** Two
+/-- **The exchange over James 2:24, in the order its voices wrote.** Two
 questions run through it: what James's word "justified" (δικαιόω) means, and
 what the works it is "by" do. Each reply is set beside the position it meets, and
 the sentence after it, saying who defeats whom, is computed from the two
@@ -1068,37 +1069,36 @@ one reading rated `disputed` (contested by a cited reader), and each turn says
 which. The Reformed harmony meets one more of Trent's readings, of the texts that
 promise a reward for works (Session VI, ch. 16), weighed later in the chapter. -/
 declare_bundle jamesExchange in jamesDispute.finite where
-  /-- Outside Paul, "justify" declares or vindicates: "wisdom is justified by her
-  deeds" (Matthew 11:19, ESV). Scholars of word meaning hold that a word should
-  be given the smallest sense its context allows. Calvin reads James's word as
-  Matthew uses it: by it James means "the manifestation of righteousness by the
-  conduct" (on James 2:21). So James's "justified" is not the increase of justice
-  (Trent's word for righteousness, Latin *iustitia*). -/
-  turn JamesParty.lexical
-  /-- Trent reads the same passage the other way. The justified "are still
-  further justified", and James 2:24 is one of its three texts for it (Session
-  VI, ch. 10). So "justified" in James is the increase of the justice already
-  received. Each side needs a premise about how James uses the word, and each
-  premise is rated `disputed`. -/
-  turn JamesParty.trentOnTheWord meets JamesParty.lexical
-  /-- This reading comes at the word from Paul. Paul's "justify" means the renewal
-  of the inward person, as Augustine explained it and as VanLandingham argues from
-  the lexicon. James uses the word as Paul does. Abraham was already counted
-  righteous at Genesis 15:6 (James 2:23), so a further making righteous at
-  Genesis 22 is an increase. -/
+  /-- The council's decree of 1547 reads James's "justified" as the increase of
+  the justice already received. The justified "are still further justified", and
+  James 2:24 is one of its three texts for it (Session VI, ch. 10). -/
+  turn JamesParty.trentOnTheWord
+  /-- In the same decree, canon 24 condemns anyone who says good works "are
+  merely the fruits and signs of Justification obtained, but not a cause of the
+  increase thereof". -/
+  turn JamesParty.trentOnWorks
+  /-- Calvin answered from how the word is used outside Paul, where "justify"
+  declares or vindicates: "wisdom is justified by her deeds" (Matthew 11:19,
+  ESV). By it James means "the manifestation of righteousness by the conduct" (on
+  James 2:21). Scholars of word meaning hold that a word should be given the
+  smallest sense its context allows. So James's "justified" is not the increase
+  of justice (Trent's word for righteousness, Latin *iustitia*). Each side needs a
+  premise about how James uses the word, and each premise is rated `disputed`. -/
+  turn JamesParty.lexical meets JamesParty.trentOnTheWord
+  /-- The Westminster Assembly answered canon 24 a century after the council.
+  Works are "the fruits and evidences of a true and lively faith" (XVI.2), and
+  not, on the Reformed reading, the ground of justification. So James 2:24 does
+  not contradict Paul. Here Westminster and Trent's decree stand against each
+  other on what works do, each resting on its own confession. -/
+  turn JamesParty.harmony meets JamesParty.trentOnWorks
+  /-- A modern reading comes at the word from Paul. Paul's "justify" means the
+  renewal of the inward person, as Augustine explained it and as VanLandingham
+  argues from the lexicon. James uses the word as Paul does. Abraham was already
+  counted righteous at Genesis 15:6 (James 2:23), so a further making righteous at
+  Genesis 22 is an increase. The Reformed harmony denies that James uses the word
+  as Paul does: if James 2:24 does not contradict Paul, James's "justified" does
+  not carry Paul's sense. -/
   turn JamesParty.renewalOnTheWord meets JamesParty.lexical
-  /-- The Reformed harmony answers the second question. Works are "the fruits and
-  evidences of a true and lively faith" (Westminster XVI.2), and not, on the
-  Reformed reading, the ground of justification. So James 2:24 does not
-  contradict Paul. If it does not, James's "justified" does not carry Paul's
-  sense, and that denies the renewal reading's claim that James uses the word as
-  Paul does. -/
-  turn JamesParty.harmony meets JamesParty.renewalOnTheWord
-  /-- Trent's canon 24 condemns anyone who says good works "are merely the fruits
-  and signs of Justification obtained, but not a cause of the increase thereof".
-  Here Westminster and Trent's decree stand against each other on what works do,
-  each resting on its own confession. -/
-  turn JamesParty.trentOnWorks meets JamesParty.harmony
 
 /-! ### What each position rests on -/
 

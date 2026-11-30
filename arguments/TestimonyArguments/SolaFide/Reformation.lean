@@ -1,7 +1,7 @@
 import TestimonyArguments.SolaFide.Dispute
 
 /-!
-# TestimonyArguments.SolaFide.Reformation — the Reformation's case, 1521–1546
+# TestimonyArguments.SolaFide.Reformation — the Reformation's case, 1521–1541
 
 Luther did not argue alone. In the twenty-five years between his first quarrel
 with Rome and the Council of Trent's decree on justification in January 1547,
@@ -1464,22 +1464,6 @@ prophesy in your name, and cast out demons in your name, and do many mighty work
 in your name?" "I never knew you; go away from me." The verse before it says
 that only "the one who does the will of my Father in heaven" enters the kingdom
 (7:21); the table does not decide what that will includes.
-
-Trent reads James's chapter the other way. It cites James 2:24, "a person is
-justified by works and not by faith alone", for the increase of justification by
-works (Session VI, ch. 10), and denies ① as Paul's texts are read here: its
-canon 9 condemns the teaching that the ungodly is justified by faith alone. It
-grants ②: faith is "the beginning of human salvation … without which it is
-impossible to please God" (ch. 8, quoting Hebrews 11:6). The Latin is not the
-cause of the difference: the Vulgate renders both verses of James word for word,
-*fides cooperabatur operibus illius, et ex operibus fides consummata est* and *ex
-operibus iustificatur homo, et non ex fide tantum*. The two readings part at what
-"justify" means, to declare righteous or to make righteous. Nor do they part at
-who justifies. James's verb is passive, δικαιοῦται, "is justified", and his "by
-works" is ἐξ ἔργων, "out of works", which marks where the verdict comes from,
-not who gives it, for Greek names the doer of a passive with ὑπό ("by"). Paul names Him:
-"It is God who justifies" (Romans 8:33). Trent says the same, naming "a merciful
-God" the efficient cause of justification (Session VI, ch. 7).
 -/
 
 /-- **The table derives what follows.** Every test and statement is about the

@@ -182,7 +182,7 @@ inductive Claim
   Reformed answer to Chrysostom.** -/
   | obedienceIsSanctification
   /-- The believing of John 6:29 is trust in Christ, which brings nothing to God and
-  receives righteousness from him. Calvin calls it a "passive work". **The
+  receives righteousness from Him. Calvin calls it a "passive work". **The
   disputed reading in John's strand.** -/
   | johannineBelievingIsTrust
   /-- The believing of John 6:29, believing *in* him as the goal one moves toward,

@@ -92,19 +92,22 @@ His argument runs: love is what the law commands, and "the law is not of faith"
 (Galatians 3:12), so a faith that justifies because love forms it would justify
 by the law after all.
 
-Aquinas accepts both of Luther's starting points: the text of Galatians 3:11–12,
+Aquinas, writing two and a half centuries before Luther, already held both of
+Luther's starting points: the text of Galatians 3:11–12,
 and that love of God and neighbour is what the law commands (Deuteronomy 6:5).
 The step from them is Luther's own (`lutherLine`). Grant the step, and Aquinas's
 reading of John 6:29 falls (`luther_answers_aquinas_from_galatians`). Without
 the step the texts do not exclude his reading
 (`luther_answer_rests_on_his_step`). The step is rated `disputed`, because
-Aquinas accepts both starting points and rejects the conclusion. His reason for
+Aquinas holds both starting points and the formed faith the step's conclusion
+rules out. His reason for
 rejecting it is not yet cited here.
 
 Two limits. Removing Aquinas's reading does not establish Calvin's: "not formed
 by charity" is a weaker claim than "trust". And the Catholic reply rests on
 Galatians 5:6, "faith working through love", which Trent cites (Session VI,
-ch. 7). How Luther and Calvin read that verse is not yet encoded.
+ch. 7). How Luther and Calvin read that verse, and how Bellarmine and the Rheims
+New Testament answer them, is the chapter "Faith working through love".
 
 Calvin makes a neighbouring argument in the *Institutes* (III.xi.19), against
 those who "pretend that the works excluded are ceremonial, not moral works". He
