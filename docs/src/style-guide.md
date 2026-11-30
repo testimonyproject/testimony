@@ -234,6 +234,17 @@ Run `#check_standings` over the argument and pin its report; it refuses a table
 no theorem settles. The page, set from that theorem, shows the rows some
 position allows, a column for each position, and a sentence for each pair.
 
+**State common ground as a theorem.** When the prose says two positions, or a
+group, can agree, or cannot, on some case, prove it:
+`t.CommonGround [p, q] k given` names the row `k` that passes every test of the
+group and the question `given` (columns with a label and words, such as "he
+confesses Christ, has no water, and is saved"), and
+`t.NoCommonGround [p, q, r] given` says no row does. Both are proved by
+`decide +kernel`; `commonGround_sound` makes the row a model of all the tests
+together, and `noCommonGround_sound` proves they have none. The theorem's
+docstring gives the reason in the holders' words, so the page states the claim
+and the build checks it.
+
 **Prefer `Independent` to a pair of refutations.** When a reply is recorded as
 "it blocks the objection" and "it establishes nothing" over the *same* premise
 set, those are the two halves of one independence claim and should be stated as

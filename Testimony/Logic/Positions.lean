@@ -385,6 +385,80 @@ theorem settles_sound {s : Settlement} (h : t.Settles s) :
 
 end Sound
 
+/-! ### Common ground
+
+A reader often asks less than how two positions stand: can these sides agree on
+anything at all, and can they agree about this case? A group of positions has
+*common ground* when some row passes every test any of them holds, and *none*
+when no row does. A question narrows it: given the thief confessed, had no water
+and was saved, is there a row the group all allows? The question is written as
+columns (`given`), each with a label and its words, so the prose can say what was
+asked. For two positions and no question, no common ground is the standing
+"apart".
+
+Each claim is stated as a theorem an argument proves by `decide +kernel`, with a
+docstring that gives the rationale, so the page states it and cites it. Common
+ground names its row, which `commonGround_sound` makes a model of every test
+together; no common ground is proved, by `noCommonGround_sound`, to leave the
+tests together with no model at all, over every valuation, not only the rows. -/
+
+/-- **A group of positions heard together on a question**: the shared tests,
+every test of each position in `ps`, and the columns of `given`, with nothing to
+follow but a contradiction. -/
+def groupOf (t : PositionTable α) (ps : List (Position α)) (given : List (TableColumn α)) :
+    TruthTable α :=
+  { claims := t.claims, tests := t.shared ++ ps.flatMap (·.tests) ++ given
+  , follows := [nothing] }
+
+/-- Every test the group holds, and the question, as one premise list. -/
+def premisesOfAll (t : PositionTable α) (ps : List (Position α))
+    (given : List (TableColumn α)) : List (Formula α) :=
+  (t.groupOf ps given).premises
+
+/-- **No common ground**: every test is about the table's claims, and no row
+passes every test of every position in `ps` together with the question `given`.
+Decidable; proved by `decide +kernel`, so the kernel reads every row. -/
+def NoCommonGround (t : PositionTable α) (ps : List (Position α))
+    (given : List (TableColumn α) := []) : Prop :=
+  (t.groupOf ps given).Checked
+
+instance (t : PositionTable α) (ps : List (Position α)) (given : List (TableColumn α)) :
+    Decidable (t.NoCommonGround ps given) := by
+  unfold NoCommonGround; infer_instance
+
+/-- **Common ground, at row `k`**: row `k` (numbered from 1) passes every test of
+every position in `ps`, and the question `given`. Decidable; proved by
+`decide +kernel`. -/
+def CommonGround (t : PositionTable α) (ps : List (Position α)) (k : Nat)
+    (given : List (TableColumn α) := []) : Prop :=
+  (t.groupOf ps given).allowedRow k = true
+
+instance (t : PositionTable α) (ps : List (Position α)) (k : Nat)
+    (given : List (TableColumn α)) : Decidable (t.CommonGround ps k given) := by
+  unfold CommonGround; infer_instance
+
+/-- **Common ground is a model.** If row `k` passes the group's tests and the
+question, the tests and the question can all be true at once: the row is a
+reading on which every position in the group holds. -/
+theorem commonGround_sound {t : PositionTable α} {ps : List (Position α)} {k : Nat}
+    {given : List (TableColumn α)} (h : t.CommonGround ps k given) :
+    Satisfiable (t.premisesOfAll ps given) :=
+  TruthTable.satisfiable_of_allowedRow h
+
+/-- **No common ground means no model.** If no row passes the group's tests and
+the question, then no valuation at all makes them true together: the positions
+cannot all be held on that question, whatever else is true. -/
+theorem noCommonGround_sound {t : PositionTable α} {ps : List (Position α)}
+    {given : List (TableColumn α)} (h : t.NoCommonGround ps given) :
+    ¬ Satisfiable (t.premisesOfAll ps given) := by
+  classical
+  intro hs
+  have hent := TruthTable.entails_of_checked h nothing (List.mem_singleton_self _)
+  obtain ⟨w, hw⟩ := satisfiable_iff.mp hs
+  have hb : ∀ a, w a ↔ decide (w a) = true := fun a => by simp
+  have := (models_iff_holdsB hb nothing.formula).mp (entails_iff.mp hent w hw)
+  simp [nothing, holdsB] at this
+
 end PositionTable
 
 end Testimony.Logic

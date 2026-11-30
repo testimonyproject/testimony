@@ -341,4 +341,17 @@ theorem readings_settled : readings.Settles
         ] } := by
   decide +kernel
 
+/-- **The minutes and the clock (the first two readings) have no common
+ground**: no row passes both,
+because the meeting cannot have lasted both an hour and two hours. -/
+theorem minutes_and_clock_no_common_ground :
+    readings.NoCommonGround (readings.positions.take 2) := by
+  decide +kernel
+
+/-- **The minutes and the undecided reader share ground**, at row 2: the minutes
+say an hour, the clock says two, and it lasted an hour. -/
+theorem minutes_and_undecided_share_ground :
+    readings.CommonGround (readings.positions.eraseIdx 1) 2 := by
+  decide +kernel
+
 end Testimony.Checks.Fixture

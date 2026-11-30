@@ -123,6 +123,34 @@ theorem where_faith_and_water_part :
     (faithAgainstWater.pair faithEnough waterNeeded).onlyFirst = [3, 7] ∧
     (faithAgainstWater.pair faithEnough waterNeeded).onlySecond = [2, 4] := by decide +kernel
 
+/-- **Common ground, found**: faith enough and the water needed both allow row
+1, the believer baptised and justified. -/
+theorem faith_and_water_share_ground :
+    faithAgainstWater.CommonGround [faithEnough, waterNeeded] 1 := by decide +kernel
+
+/-- The question that parts them: a believer, not baptised, justified. -/
+def believerWithoutWater : TableColumn Q :=
+  { label := "Ⓠ", words := "He believes, is not baptised, and is justified."
+  , formula := p .believes ⋏ notP .baptised ⋏ p .justified }
+
+/-- **No common ground, found**: on the believer justified without the water,
+no row passes both, because the water needed strikes it. -/
+theorem faith_and_water_part_on_the_unbaptised :
+    faithAgainstWater.NoCommonGround [faithEnough, waterNeeded] [believerWithoutWater] := by
+  decide +kernel
+
+/-- So, on that question, the two cannot both be held under any valuation. -/
+theorem faith_and_water_cannot_both_hold :
+    ¬ Satisfiable (faithAgainstWater.premisesOfAll [faithEnough, waterNeeded]
+      [believerWithoutWater]) :=
+  PositionTable.noCommonGround_sound faith_and_water_part_on_the_unbaptised
+
+/-- **The near miss for common ground**: the same rule said backwards does not
+lose ground with itself on the same question; row 3 passes both. -/
+theorem same_words_share_the_unbaptised :
+    sameInOtherWords.CommonGround [faithEnough, faithEnoughBackwards] 3
+      [believerWithoutWater] := by decide +kernel
+
 /-- **The input to refuse**: a test about salvation, which has no column. -/
 def untabled : PositionTable Q :=
   { claims := columns, shared := []

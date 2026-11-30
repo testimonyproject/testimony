@@ -273,6 +273,73 @@ theorem trent_and_westminster_neither_entails :
   rw [trent_and_westminster_overlap] at h
   exact h
 
+/-! ### Where they can stand together
+
+How each pair stands says how much two positions share. A reader may ask
+something plainer: is there any case all four would accept, and is there any
+case about the thief himself that all of them would accept? Each answer below is
+a row of the table, or the proof that there is none.
+-/
+
+/-- **All four share common ground.** Row 1 passes every position's tests: a
+man who confesses Christ and believes, desires baptism and receives it, and is
+justified and saved. Trent, Rome today, Feeney and Westminster all allow him, so
+the four are not simply opposed. They agree about the ordinary believer who is
+baptised, and part only over someone who lacks the water. -/
+theorem all_four_share_ground :
+    thiefAndBaptism.CommonGround
+      [baptismPerTrent, baptismPerRome, baptismPerFeeney, baptismPerWestminster] 1 := by
+  decide +kernel
+
+/-- The question of the thief saved: he confesses, he has no water, and he is
+saved. -/
+def theThiefSaved : TableColumn ThiefQuestion :=
+  { label := "Ⓐ", words := "He confesses Christ, has no water, and is saved."
+  , formula := p .confesses ⋏ notP .baptised ⋏ p .saved }
+
+/-- The question of the thief with no desire recorded: he confesses, he neither
+desired baptism nor received it, and he is justified. -/
+def theThiefWithoutTheDesire : TableColumn ThiefQuestion :=
+  { label := "Ⓑ", words := "He confesses Christ, neither desired nor received baptism, and \
+      is justified."
+  , formula := p .confesses ⋏ notP .desires ⋏ notP .baptised ⋏ p .justified }
+
+/-- **On the thief saved, the four have no common ground.** No row lets a man
+who confesses Christ and has no water be saved under all four positions at once,
+because Feeney holds that whoever is saved was baptised with water ("It is now:
+Baptism of Water, or damnation!"), and the thief had none. Whatever else is
+true, the four positions and Jesus's promise to the thief, read as his
+salvation (Luke 23:43), cannot all be held. -/
+theorem no_common_ground_on_the_thief_saved :
+    thiefAndBaptism.NoCommonGround
+      [baptismPerTrent, baptismPerRome, baptismPerFeeney, baptismPerWestminster]
+      [theThiefSaved] := by
+  decide +kernel
+
+/-- **Without Feeney, three share the thief saved.** Row 5 is the thief who
+confesses and believes, desired baptism without receiving it, and is justified
+and saved. Trent, Rome today and Westminster all allow it: Trent because "the
+laver of regeneration, or the desire thereof" suffices, Rome today because it
+adds that such a believer is saved, and Westminster because whoever believes is
+justified. So the three can agree that the thief was saved, provided he is
+granted a desire for baptism. -/
+theorem three_share_the_thief_saved :
+    thiefAndBaptism.CommonGround [baptismPerTrent, baptismPerRome, baptismPerWestminster] 5
+      [theThiefSaved] := by
+  decide +kernel
+
+/-- **On the thief with no desire, Trent and Westminster have no common
+ground.** No row lets a man who confesses, neither desired nor received baptism,
+and is justified pass both Trent's tests and Westminster's, because Trent holds
+that no one is justified without the laver or the desire for it, and this man
+had neither. Luke records no desire either way, so this is where the two part
+over the thief: Westminster can hold him justified whatever he desired, and Trent
+only if he desired baptism. -/
+theorem trent_and_westminster_part_on_the_thief_without_desire :
+    thiefAndBaptism.NoCommonGround [baptismPerTrent, baptismPerWestminster]
+      [theThiefWithoutTheDesire] := by
+  decide +kernel
+
 /-! ## Faith and charity
 
 The second table is the question of the chapter on faith working through love.
@@ -374,6 +441,30 @@ justified, whose love comes after; and Trent alone allows rows 2, 3, 4, 6 and 8.
 theorem where_trent_and_calvin_part :
     (faithAndCharity.pair charityPerTrent charityPerCalvin).onlySecond = [5] ∧
     (faithAndCharity.pair charityPerTrent charityPerCalvin).onlyFirst = [2, 3, 4, 6, 8] := by
+  decide +kernel
+
+/-- **Trent and Calvin share common ground.** Row 1 passes both positions'
+tests: a believer with charity from the first and charity after, justified.
+Both allow him, so they agree about the believer whose faith works through love
+from the start. -/
+theorem trent_and_calvin_share_ground :
+    faithAndCharity.CommonGround [charityPerTrent, charityPerCalvin] 1 := by
+  decide +kernel
+
+/-- The question of faith before love: he believes, has no charity at first,
+and is justified. -/
+def faithBeforeCharity : TableColumn CharityQuestion :=
+  { label := "Ⓒ", words := "He believes, has no charity at first, and is justified."
+  , formula := p .believes ⋏ notP .charityAtFirst ⋏ p .justified }
+
+/-- **On faith before love, Trent and Calvin have no common ground.** No row
+lets a believer with no charity at first be justified under both positions,
+because Trent holds that the justified have faith and charity together ("faith,
+unless hope and charity be added thereto, neither unites man perfectly with
+Christ"), and Calvin holds that faith alone justifies and love follows. This is
+the question the chapter on faith working through love turns on. -/
+theorem trent_and_calvin_part_on_faith_before_charity :
+    faithAndCharity.NoCommonGround [charityPerTrent, charityPerCalvin] [faithBeforeCharity] := by
   decide +kernel
 
 end TestimonyArguments.SolaFide
