@@ -21,11 +21,12 @@ first. In brief, version `testimony-argument/1` holds:
 - `claims`, numbered as the page numbers them, each with its `label`, `kind`
   and `source` (`rating`, `tradition`, `cites`);
 - `items`, every declaration on the page in order, each with `kind`, `name` and
-  `doc`. A pair's `standing` reads first to second: `wider` means the first
-  allows every row the second allows, and more. A `package` and a `line` give their formulas over the claims' numbers
+  `doc`. A `package` and a `line` give their formulas over the claims' numbers
   (`c3 → c5`). A `table` gives every row. A `standings` item gives each
   position's tests, the rows some position allows, and each pair's `standing`
-  with the rows where it parts. A `dispute` gives its parties.
+  with the rows where it parts; a standing reads first to second, so `wider`
+  means the first allows every row the second allows, and more. A `dispute`
+  gives its parties.
 
 Other kinds give only `kind`, `name` and `doc`. Meanings, verdicts with their
 witnesses, and the remaining kinds are the next versions' work.
