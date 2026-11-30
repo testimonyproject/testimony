@@ -19,8 +19,9 @@ For each work or quotation you are given:
 2. **Quotations.** Find the passage in a public text and quote it back with its
    location (chapter, section, the edition's own numbering). Say which
    translation you read. For a Bible verse, read it in the translation the
-   argument quotes (the NET at netbible.org, the LSB at read.lsbible.org, the
-   ESV at esv.org), never the King James Version unless the source being
+   argument quotes (the NET at netbible.org, or verse by verse from its API,
+   `https://labs.bible.org/api/?passage=Luke+23:42&type=json`; the LSB at
+   read.lsbible.org), never the King James Version unless the source being
    checked quotes the KJV itself. If the text is not public, say so.
 3. **Locations.** A page or section number is verified only if you saw it. If
    you could not, say "cite the work whole".

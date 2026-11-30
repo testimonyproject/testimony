@@ -43,7 +43,7 @@ readers on both sides, not a correction of the data.
 
 ## 3 — Quote the English from a preferred translation
 
-Quote the NET first, else the LSB or the NRSV, else the ESV, else the NIV, verbatim from the
+Quote the NET first, else the LSB or the NRSV, else the NIV, never the ESV, verbatim from the
 publisher's own text (netbible.org, read.lsbible.org), and name the translation. The KJV appears
 only where a cited source quotes it and reasons from it; then the page says it is the KJV's, and
 the library answers from the Greek or Hebrew and context.
