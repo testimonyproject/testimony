@@ -218,6 +218,20 @@ row, and get the entailment from `entails_of_checked`; name an allowed row
 the chapter's prose, rows numbered from 1, so the prose after it can say "row 5".
 A test marked `.proposal` is shaded as proposed.
 
+**Set rival positions over the same claims as one table of positions.** When
+two or more sides answer the same few questions with different rules (Trent's
+"no one is justified without the water or the desire for it", Westminster's
+"whoever believes is justified"), write a `PositionTable`
+(`Testimony.Logic.Positions`): the claims, the tests every side holds, and each
+position with its own tests, each test with its `Source`. Write every test as
+its holder's sentence first, in its holder's direction. Prove `Checked` with
+`decide +kernel`. The library then computes how each pair of positions stands
+(the same, narrower, wider, overlapping or apart) and the rows where they part,
+and `PositionTable.standing_sound` says what each standing is in logic: an
+entailment, a countermodel, a shared model or none. Run `#check_standings`
+over the argument and pin its report. The page sets the rows some position
+allows, a column for each position, and a sentence for each pair.
+
 **Prefer `Independent` to a pair of refutations.** When a reply is recorded as
 "it blocks the objection" and "it establishes nothing" over the *same* premise
 set, those are the two halves of one independence claim and should be stated as

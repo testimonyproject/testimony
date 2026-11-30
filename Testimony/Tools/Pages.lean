@@ -161,6 +161,7 @@ def render [DecidableEq α] (ns : Name) (allAtoms : List α)
     let isProse : Logic.Page.Item α → Bool
       | .prose md => !headingOnly md && !md.startsWith "####"
       | .table .. => true
+      | .standings .. => true
       | _ => false
     let opening := mine.find? isProse
     let (subtitle, _) := match opening with
@@ -798,6 +799,13 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
           else if headIs ``Logic.TruthTable then
             `(Logic.Page.Item.table $(quote dname) $(quote doc)
                 (Logic.Page.tableView $(mkIdent n)))
+          else if headIs ``Logic.Position || headIs ``Logic.TableColumn then
+            -- One side of a table of positions, or one of its tests: set out in
+            -- the table that uses it, so said here by its docstring alone.
+            `(Logic.Page.Item.helper $(quote dname) $(quote doc))
+          else if headIs ``Logic.PositionTable then
+            `(Logic.Page.Item.standings $(quote dname) $(quote doc)
+                (Logic.Page.standingsView $(mkIdent n)))
           else if headIs ``Logic.Dilemma then
             `(Logic.Page.Item.dilemma $(quote dname) $(quote doc)
                 (Logic.Dilemma.view $(mkIdent n)))

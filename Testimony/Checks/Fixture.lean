@@ -7,6 +7,7 @@ import Testimony.Logic.Solver
 import Testimony.Semantics.Meaning
 import Testimony.Logic.Certificate
 import Testimony.Logic.Compose
+import Testimony.Logic.Positions
 
 /-!
 # Testimony.Checks.Fixture — the library's own case, for its checks
@@ -294,3 +295,38 @@ theorem grounded_eq :
   Solver.grounded_eq (F := finite) _ (by decide +kernel)
 
 end Testimony.Checks.TwoMeetings
+
+namespace Testimony.Checks.Fixture
+
+open Testimony.Logic
+
+/-- **The two readings of the meeting, as a table of positions.** Every reading
+holds that the meeting did not last both an hour and two hours. The minutes'
+reading adds that the minutes say an hour and that it lasted what they say; the
+clock's adds the same of the clock; an undecided reader adds nothing. So the
+minutes and the clock are apart, and each is narrower than the undecided
+reader. -/
+def readings : PositionTable Claim where
+  claims :=
+    [ ⟨.minutesSayAnHour, "Minutes say an hour", "M"⟩, ⟨.clockSaysTwoHours, "Clock says two", "C"⟩
+    , ⟨.lastedAnHour, "An hour", "H"⟩, ⟨.lastedTwoHours, "Two hours", "T"⟩ ]
+  shared :=
+    [ { label := "①", words := "It did not last both an hour and two hours."
+      , formula := ∼(p .lastedAnHour ⋏ p .lastedTwoHours), source := some (fixture .consensus) } ]
+  positions :=
+    [ { name := "The minutes", holder := "the fixture's first reading"
+      , tests :=
+          [ { label := "②", words := "The minutes say an hour, and it lasted what they say."
+            , formula := p .minutesSayAnHour ⋏ (p .minutesSayAnHour ➝ p .lastedAnHour)
+            , source := some (fixture .plausible) } ] }
+    , { name := "The clock", holder := "the fixture's second reading"
+      , tests :=
+          [ { label := "③", words := "The clock says two hours, and it lasted what it says."
+            , formula := p .clockSaysTwoHours ⋏ (p .clockSaysTwoHours ➝ p .lastedTwoHours)
+            , source := some (fixture .plausible) } ] }
+    , { name := "Undecided", holder := "a reader who adds nothing", tests := [] } ]
+
+/-- Every test of the readings is about the table's own claims. -/
+theorem readings_checked : readings.Checked := by decide +kernel
+
+end Testimony.Checks.Fixture

@@ -519,6 +519,59 @@ def table (d : String) (t : Page.TableView) : String :=
        | none => "") ++ "\n") ++
   "\n"
 
+/-- A list of row numbers in words, each linked to its row: "rows 3, 5 and 7". -/
+def rowList (d : String) (ks : List Nat) : String :=
+  let link (k : Nat) := "[" ++ toString k ++ "](#" ++ d ++ "-row-" ++ toString k ++ ")"
+  match ks.reverse with
+  | [] => "no row"
+  | [k] => "row " ++ link k
+  | last :: rest => "rows " ++ ", ".intercalate (rest.reverse.map link) ++ " and " ++ link last
+
+/-- **Positions set as truth tables, and how each pair stands**
+(`Latex.standingsWords`): a column for each claim and one for each position,
+saying whether it allows the row, over the rows some position allows; then
+each position's tests in words, with their sources; then, for each pair, how it
+stands and the rows where it parts. Each row has an anchor, `decl-row-k`.
+
+The table is a raw HTML block, which Markdown passes through only up to the
+first blank line; it therefore contains none. -/
+def standings (d : String) (s : Page.StandingsView) : String :=
+  let yn (b : Bool) := if b then "Yes" else "No"
+  let mark (b : Bool) :=
+    if b then "<span class=\"kept\">✓</span>" else "<span class=\"broken\">✗</span>"
+  let said (c : Page.TableColumnView) :=
+    "  - " ++ escape c.label ++ " **" ++ c.words ++ "** <span class=\"formula\">" ++
+      html c.formula ++ "</span>" ++
+      (match c.source with
+       | some src => " " ++ source src ++ "."
+       | none => "") ++ "\n"
+  let struck := s.total - s.rows.length
+  "<div class=\"testimony-table\">\n<table>\n<thead>\n<tr><th>Row</th>" ++
+  String.join (s.claims.map fun (h, l) => "<th>" ++ html h ++ "<br><i>" ++ html l ++ "</i></th>") ++
+  String.join (s.positions.map fun p => "<th class=\"group\">" ++ html p.name ++ "</th>") ++
+  "</tr>\n</thead>\n<tbody>\n" ++
+  String.join (s.rows.map fun (k, cs, oks) =>
+    "<tr id=\"" ++ d ++ "-row-" ++ toString k ++ "\"><td>" ++ toString k ++ "</td>" ++
+      String.join (cs.map fun b => "<td>" ++ yn b ++ "</td>") ++
+      String.join (oks.map fun b => "<td>" ++ mark b ++ "</td>") ++ "</tr>\n") ++
+  "</tbody>\n</table>\n</div>\n\n" ++
+  "The table has " ++ toString s.total ++ " rows. " ++
+  (if struck == 0 then "Every one is allowed by some position.\n\n"
+   else "The " ++ toString struck ++ " that every position strikes are left out.\n\n") ++
+  (if s.shared.isEmpty then "" else
+    "- Every position holds:\n" ++ String.join (s.shared.map said)) ++
+  String.join (s.positions.map fun p =>
+    "- *" ++ escape p.name ++ "* (" ++ p.holder ++ ") adds:\n" ++ String.join (p.tests.map said)) ++
+  "\n**How each pair stands.** Each sentence below is computed from the rows and checked " ++
+  "by the computer when the library is built.\n\n" ++
+  String.join (s.pairs.map fun pr =>
+    "- " ++ pr.standing.words pr.first pr.second ++
+      (if pr.onlyFirst.isEmpty then "" else
+        " " ++ pr.first ++ " alone allows " ++ rowList d pr.onlyFirst ++ ".") ++
+      (if pr.onlySecond.isEmpty then "" else
+        " " ++ pr.second ++ " alone allows " ++ rowList d pr.onlySecond ++ ".") ++ "\n") ++
+  "\n"
+
 /-- A dispute's graph drawn as an inline SVG: the parties numbered on a circle,
 defeats as solid arrows, supports as dashed ones. Each edge bends a little to
 its left, so a mutual defeat is two arrows rather than one line.
@@ -844,6 +897,7 @@ def item [DecidableEq α] (order : List α) (cite : Option (α → AtomMeta)) :
           "| " ++ " | ".intercalate (ins.map yn ++ [if out then "yes" else "no"]) ++ " |\n") ++
         "\n"
   | .table d doc t => "<a id=\"" ++ d ++ "\"></a>\n\n" ++ doc ++ "\n\n" ++ table d t
+  | .standings d doc s => "<a id=\"" ++ d ++ "\"></a>\n\n" ++ doc ++ "\n\n" ++ standings d s
   | .contested d doc holder denier φ =>
       declLabel d "" ++ "\n" ++ doc ++ "\n\n*" ++ escape holder ++ "* holds this claim, and *" ++
         escape denier ++ "* denies it; each can be defended in the dispute:\n\n" ++

@@ -182,6 +182,26 @@ theorem entails_of_checked {t : TruthTable α} (h : t.Checked) : t.EntailsWhatFo
   rw [same c (List.mem_append_right _ hc)] at hc'
   exact (models_iff_holdsB hb c.formula).mpr hc'
 
+/-- **A table that does not derive what it says follows has a countermodel**: if
+some allowed row makes a statement that follows false, the tests do not entail
+every statement that follows. The row itself is the reading on which they fail,
+so a page can name it. -/
+theorem not_entails_of_not_derives {t : TruthTable α} (h : t.derives = false) :
+    ¬ t.EntailsWhatFollows := by
+  classical
+  intro hent
+  obtain ⟨r, -, hr⟩ := List.all_eq_false.mp h
+  simp only [Bool.not_eq_true, Bool.or_eq_false_iff, Bool.not_eq_false'] at hr
+  obtain ⟨hallowed, hfail⟩ := hr
+  obtain ⟨c, hc, hcf⟩ := List.all_eq_false.mp hfail
+  have hb : ∀ a, (fun a => r a = true) a ↔ r a = true := fun _ => Iff.rfl
+  have hprem : ∀ φ ∈ t.premises, (fun a => r a = true : Valuation α) ⊧ φ := by
+    intro φ hφ
+    obtain ⟨d, hd, rfl⟩ := List.mem_map.mp hφ
+    exact (models_iff_holdsB hb d.formula).mpr (List.all_eq_true.mp hallowed d hd)
+  have := (models_iff_holdsB hb c.formula).mp (entails_iff.mp (hent c hc) _ hprem)
+  exact hcf this
+
 omit [DecidableEq α] in
 /-- **An allowed row is a model of the tests**, so they are satisfiable and what
 they entail is not entailed vacuously. -/
