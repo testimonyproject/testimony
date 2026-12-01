@@ -3,8 +3,8 @@ import TestimonyArguments.SolaGratia.Dispute
 /-!
 # TestimonyArguments.SolaGratia.Perseverance — the perseverance of the saints
 
-"My sheep hear my voice, and I know them, and they follow me. I give them eternal
-life, and they will never perish, and no one will snatch them out of my hand"
+"My sheep listen to my voice, and I know them, and they follow me. I give them
+eternal life, and they will never perish; no one will snatch them from my hand"
 (John 10:27–28). If the grace that saves brings a person to believe, can the one
 it saves lose it again? The Westminster Confession of 1647 answers that those
 "whom God hath accepted in his Beloved, effectually called and sanctified by his
@@ -38,9 +38,13 @@ Christ — to whom He has given faith, hope, and love, God does not give
 perseverance also" (ch. 18). The Reformed hold the contrary. Everyone truly
 justified, that is, put right with God by faith, is among the elect, and those
 who fall away never had justifying faith. Among the texts they cite is 1 John
-2:19: "They went out from us, but they were not of us; for if they had been of
-us, they would have continued with us." Calvin puts it so on Hebrews 6: "God
-indeed favours none but the elect alone with the Spirit of regeneration".
+2:19: "They went out from us, but they did not really belong to us because if
+they had belonged to us, they would have remained with us." The NET's "really"
+is its translators' word, with none beside it in the Greek, and the English
+translations of Calvin and Augustine give the phrase as "they were not of us":
+that is the phrase the two sides read in different ways. Calvin puts it so on
+Hebrews 6: "God indeed favours none but the elect alone with the Spirit of
+regeneration".
 
 So the Reformed conclusion is written as two claims: the elect persevere, and no
 one truly justified can finally fall away. A third claim joins them, that the
@@ -75,34 +79,34 @@ those who left "were in goodness", "in the faith of children", and still were no
 elect (ch. 20). So the reading is rated *disputed*, and the question it turns on
 is whether one who leaves the faith never had it, or had it and gave it up.
 
-**Philippians 1.** "He who began a good work in you will bring it to completion
-at the day of Jesus Christ" (Philippians 1:6). Trent's chapter on perseverance
+**Philippians 1.** "The one who began a good work in you will perfect it until
+the day of Christ Jesus" (Philippians 1:6). Trent's chapter on perseverance
 first says that "all ought to place and repose a most firm hope in God's help",
 and then quotes the verse with a condition: "For God, unless men be themselves
 wanting to His grace, as he has begun the good work, so will he perfect it"
 (Session VI, ch. 13). So the step from the verse to "no one truly justified can
 finally fall away" is rated *disputed*.
 
-**Romans 8.** "And those whom he predestined he also called, and those whom he
-called he also justified, and those whom he justified he also glorified"
-(Romans 8:29–30). Dort reads it as a chain from which no link drops anyone, so
-that every one justified is glorified: God decreed to give the elect "true faith,
-justification, and sanctification; and having powerfully preserved them … finally
-to glorify them" (I, article 7). Augustine could say as much of the elect. What
-is Dort's own is that the chain holds every one justified: its Rejection of
-Errors condemns those who teach that God chooses some to justifying faith whom he
-does not choose to salvation, "dissolving this golden chain of salvation" (I.2,
-in Latin, *auream hanc salutis catenam dissolvens*; the translation is this
-page's). Dort's reading is the doctrine itself found in the verse, so everything
-turns on whether the verse says it, and the step from it is rated *well
-supported*: no cited reader grants the reading and denies what follows. Wesley's
-quarrel is with the reading, and he gives his reason. He takes the verse as the
-order in which God brings to glory those who are glorified, not as a promise of
-glory to every one justified: "This proves no more than that all who are
-glorified, are pardoned and sanctified first" (*Predestination Calmly
+**Romans 8.** "And those he predestined, he also called; and those he called, he
+also justified; and those he justified, he also glorified" (Romans 8:29–30).
+Dort reads it as a chain from which no link drops anyone, so that every one
+justified is glorified: God decreed to give the elect "true faith,
+justification, and sanctification; and having powerfully preserved them …
+finally to glorify them" (I, article 7). Augustine could say as much of the
+elect. What is Dort's own is that the chain holds every one justified: its
+Rejection of Errors condemns those who teach that God chooses some to justifying
+faith whom he does not choose to salvation, "dissolving this golden chain of
+salvation" (I.2, in Latin, *auream hanc salutis catenam dissolvens*; the
+translation is this page's). Dort's reading is the doctrine itself found in the
+verse, so everything turns on whether the verse says it, and the step from it is
+rated *well supported*: no cited reader grants the reading and denies what
+follows. Wesley's quarrel is with the reading, and he gives his reason. He takes
+the verse as the order in which God brings to glory those who are glorified, not
+as a promise of glory to every one justified: "This proves no more than that all
+who are glorified, are pardoned and sanctified first" (*Predestination Calmly
 Considered*, §76), and Paul "does not affirm … that precisely the same number of
-men are called, justified, and glorified" (*Notes*, on the verse). So the reading
-is rated *disputed*, and it is where Wesley parts from the Romans route
+men are called, justified, and glorified" (*Notes*, on the verse). So the
+reading is rated *disputed*, and it is where Wesley parts from the Romans route
 (`whereWesleyPartsOverRomans8`). Augustine reads the chain as being about those
 "called according to His purpose", the elect, and still holds that others who
 are truly justified fall away.
@@ -136,32 +140,32 @@ Four positions hold that one truly justified can finally fall away.
   are true, those who are holy or righteous in the judgment of God himself …
   may nevertheless so fall from God, as to perish everlastingly" (*Serious
   Thoughts upon the Perseverance of the Saints*, §30).
-  - Hebrews 6:4–6: "it is impossible, in the case of those who have once been
-    enlightened, who have tasted the heavenly gift, and have shared in the Holy
-    Spirit, and have tasted the goodness of the word of God and the powers of
-    the age to come, and then have fallen away, to restore them again to
-    repentance". Calvin takes "tasted" at its word: God grants "the reprobate
-    also some taste of his grace", a knowledge "which afterwards vanishes away",
-    while "God indeed favours none but the elect alone with the Spirit of
-    regeneration".
-  - Hebrews 10:29: the one "who has trampled underfoot the Son of God, and has
-    profaned the blood of the covenant by which he was sanctified, and has
-    outraged the Spirit of grace". Wesley: "It is undeniably plain, 1. That the
-    person mentioned here, was once sanctified by the blood of the covenant"
-    (§27). John Owen, the Puritan, gives two answers. If "he" is the apostate,
-    "It is not real or internal sanctification that is here intended, but it is
-    a separation and dedication unto God", the outward setting apart of those who
-    "by baptism, and confession of faith in the church of Christ, were separated
-    from all others". But he holds that "the design of the apostle in the context
-    leads plainly to another application": "It is Christ himself that is spoken
-    of, who was sanctified and dedicated unto God to be an eternal high priest".
+  - Hebrews 6:4–6: "it is impossible in the case of those who have once been
+    enlightened, tasted the heavenly gift, become partakers of the Holy Spirit,
+    tasted the good word of God and the miracles of the coming age, and then
+    have committed apostasy, to renew them again to repentance". Calvin takes
+    "tasted" at its word: God grants "the reprobate also some taste of his
+    grace", a knowledge "which afterwards vanishes away", while "God indeed
+    favours none but the elect alone with the Spirit of regeneration".
+  - Hebrews 10:29: the one "who has contempt for the Son of God, and profanes
+    the blood of the covenant that made him holy, and insults the Spirit of
+    grace". Wesley: "It is undeniably plain, 1. That the person mentioned here,
+    was once sanctified by the blood of the covenant" (§27). John Owen, the
+    Puritan, gives two answers. If "he" is the apostate, "It is not real or
+    internal sanctification that is here intended, but it is a separation and
+    dedication unto God", the outward setting apart of those who "by baptism,
+    and confession of faith in the church of Christ, were separated from all
+    others". But he holds that "the design of the apostle in the context leads
+    plainly to another application": "It is Christ himself that is spoken of,
+    who was sanctified and dedicated unto God to be an eternal high priest".
     Either way the verse does not say the apostate was inwardly made holy.
-  - 2 Peter 2:20–22, those who "escaped the defilements of the world through the
-    knowledge of our Lord" and returned, as "the dog returns to its own vomit".
-    Wesley calls their knowledge "an inward, experimental knowledge" (§21), that
-    is, known by experience. Calvin holds that "The faithful also do indeed sin;
-    but as they allow not dominion to sin, they do not fall away from the grace
-    of God", so those who return to the mire were not among the faithful.
+  - 2 Peter 2:20–22, those who "escaped the filthy things of the world through
+    the rich knowledge of our Lord" and returned, as "a dog returns to its own
+    vomit". Wesley calls their knowledge "an inward, experimental knowledge"
+    (§21), that is, known by experience. Calvin holds that "The faithful also do
+    indeed sin; but as they allow not dominion to sin, they do not fall away
+    from the grace of God", so those who return to the mire were not among the
+    faithful.
 
   If Hebrews 6, Hebrews 10 or 2 Peter 2 does describe true believers who were
   lost, it follows that a true believer can be lost, and no one cited here grants
@@ -269,23 +273,23 @@ of Justification is lost, not only by infidelity", that is, by losing faith, "bu
 also by any other mortal sin whatever" (Session VI, ch. 15); a mortal sin, in
 Catholic teaching, is a grave sin that destroys the life of grace.
 
-The text the Reformed answer from is David's own prayer after his sin: "Cast me
-not away from your presence, and take not your Holy Spirit from me" (Psalm
-51:11). Calvin took the prayer itself as evidence: the words "imply that the
-Spirit had not altogether been taken away from him, however much his gifts had
-been temporarily obscured", and grace is "the incorruptible seed of God, which
-never can perish in any heart where it has been deposited". So the Reformed and
-the Lutherans part over what happened to David. The point on which they divide,
-the *crux*, is Calvin's reading, that David still had the Spirit when he prayed.
-The Smalcald Articles deny it, and each reading is rated *disputed*, so neither
-side wins here (`whereTheyPartOverDavid`). This is the Reformed answer on falling
-for a time; the case that no one truly justified finally falls away does not rest
-on it. The encoding carries the Lutheran claim as "justifying grace can be
-lost", without the words "for a time".
+The text the Reformed answer from is David's own prayer after his sin: "Do not
+reject me. Do not take your Holy Spirit away from me" (Psalm 51:11). Calvin took
+the prayer itself as evidence: the words "imply that the Spirit had not
+altogether been taken away from him, however much his gifts had been temporarily
+obscured", and grace is "the incorruptible seed of God, which never can perish
+in any heart where it has been deposited". So the Reformed and the Lutherans
+part over what happened to David. The point on which they divide, the *crux*, is
+Calvin's reading, that David still had the Spirit when he prayed. The Smalcald
+Articles deny it, and each reading is rated *disputed*, so neither side wins
+here (`whereTheyPartOverDavid`). This is the Reformed answer on falling for a
+time; the case that no one truly justified finally falls away does not rest on
+it. The encoding carries the Lutheran claim as "justifying grace can be lost",
+without the words "for a time".
 
 ## Knowing that one will persevere
 
-"The Spirit himself bears witness with our spirit that we are children of God"
+"The Spirit himself bears witness to our spirit that we are God's children"
 (Romans 8:16). Dort says that "true believers for themselves may and do obtain
 assurance" of their perseverance, "according to the measure of their faith" (V,
 article 9), and that it springs "from the testimony of the Holy Spirit,
@@ -351,14 +355,14 @@ moves one of those ratings.
 
 ## What is not encoded
 
-"No one born of God makes a practice of sinning, for God's seed abides in him"
-(1 John 3:9). Calvin cites it against the opinion that the elect may lose the
-Spirit altogether; the Smalcald Articles cite it for the opposite, that where
-sin has its way "the Holy Ghost and faith are [certainly] not present". No step
-from it is encoded yet. Nor are the readings that take Hebrews 6 and 10 to
-describe true believers but deny that they are lost forever, reading the
-warnings as warnings or as hypothetical; no one holding them has yet been
-checked at a verified page.
+"Everyone who has been fathered by God does not practice sin because God's seed
+resides in them" (1 John 3:9). Calvin cites it against the opinion that the
+elect may lose the Spirit altogether; the Smalcald Articles cite it for the
+opposite, that where sin has its way "the Holy Ghost and faith are [certainly]
+not present". No step from it is encoded yet. Nor are the readings that take
+Hebrews 6 and 10 to describe true believers but deny that they are lost forever,
+reading the warnings as warnings or as hypothetical; no one holding them has yet
+been checked at a verified page.
 
 Dort itself grants that believers, left to themselves, "could not persevere in a
 state of grace" (V, article 3), and that their falling "with respect to
@@ -437,7 +441,7 @@ outside snatches believers out of it. Rated `consensus`. -/
 def remonstranceStep : Formula Claim :=
   p .john10_27to29 ➝ p .noneSnatchedByForce
 
-/-- Romans 8:30, "those whom he justified he also glorified", read with Dort as a
+/-- Romans 8:30, "those he justified, he also glorified", read with Dort as a
 chain from which no one drops: so no one truly justified can finally fall away.
 Rated `wellSupported`; the dissent is from the reading, which Wesley denies. -/
 @[solaGratiaDefs]
@@ -480,17 +484,17 @@ lost the Spirit: so justifying grace, once given, is never lost. Rated
 def psalmStep : Formula Claim :=
   ⋀ [p .psalm51_11, notP .davidLostTheSpirit] ➝ notP .justifyingGraceCanBeLost
 
-/-- Romans 8:16: the Spirit "bears witness with our spirit that we are children of
-God". So a believer can know, without a special revelation, that he will
+/-- Romans 8:16: the Spirit "bears witness to our spirit that we are God's
+children". So a believer can know, without a special revelation, that he will
 persevere. Rated `wellSupported`. -/
 @[solaGratiaDefs]
 def assuranceStep : Formula Claim :=
   p .romans8_16 ➝ p .believersCanBeSureOfPersevering
 
-/-- 1 Corinthians 10:12: "let anyone who thinks that he stands take heed lest he
-fall". So no believer can know, without a special revelation, that he will
-persevere. Rated `disputed`: Calvin grants the verse and denies that it means
-doubt. -/
+/-- 1 Corinthians 10:12: "let the one who thinks he is standing be careful that
+he does not fall". So no believer can know, without a special revelation, that
+he will persevere. Rated `disputed`: Calvin grants the verse and denies that it
+means doubt. -/
 @[solaGratiaDefs]
 def cautionStep : Formula Claim :=
   p .firstCorinthians10_12 ➝ notP .believersCanBeSureOfPersevering
@@ -500,7 +504,7 @@ def cautionStep : Formula Claim :=
 /-- **John 10:27–29**: the elect persevere. -/
 @[solaGratiaDefs]
 def john10Line : Line Claim :=
-  { name := "John 10:27–29 (\"no one will snatch them out of my hand\")"
+  { name := "John 10:27–29 (\"no one will snatch them from my hand\")"
   , grounds := [p .john10_27to29]
   , step := john10Step
   , delivers := p .electPersevere
@@ -509,7 +513,7 @@ def john10Line : Line Claim :=
 /-- **1 John 2:19**, read of every apostate: the truly justified are elect. -/
 @[solaGratiaDefs]
 def bridgeLine : Line Claim :=
-  { name := "1 John 2:19 (\"they went out from us, but they were not of us\")"
+  { name := "1 John 2:19 (\"they went out from us, but they did not really belong to us\")"
   , grounds := [p .firstJohn2_19, p .apostatesNeverHadTrueFaith]
   , step := bridgeStep
   , delivers := p .justifiedAreElect
@@ -518,7 +522,7 @@ def bridgeLine : Line Claim :=
 /-- **Philippians 1:6**: no one truly justified can finally fall away. -/
 @[solaGratiaDefs]
 def philippiansLine : Line Claim :=
-  { name := "Philippians 1:6 (\"he who began a good work in you will bring it to completion\")"
+  { name := "Philippians 1:6 (\"the one who began a good work in you will perfect it\")"
   , grounds := [p .philippians1_6]
   , step := philippiansStep
   , delivers := notP .justifiedCanFinallyFallAway
@@ -565,7 +569,7 @@ def remonstranceLine : Line Claim :=
 finally fall away. -/
 @[solaGratiaDefs]
 def romans8Line : Line Claim :=
-  { name := "Romans 8:29–30 (\"those whom he justified he also glorified\")"
+  { name := "Romans 8:29–30 (\"those he justified, he also glorified\")"
   , grounds := [p .romans8_29to30, p .romans8ChainIsUnbroken]
   , step := romans8Step
   , delivers := notP .justifiedCanFinallyFallAway
@@ -601,7 +605,7 @@ def davidLine : Line Claim :=
 /-- **Psalm 51:11**, read with Calvin: David had not lost the Spirit. -/
 @[solaGratiaDefs]
 def psalmLine : Line Claim :=
-  { name := "Psalm 51:11 (\"take not your Holy Spirit from me\"), as Calvin reads it"
+  { name := "Psalm 51:11 (\"do not take your Holy Spirit away from me\"), as Calvin reads it"
   , grounds := [p .psalm51_11, notP .davidLostTheSpirit]
   , step := psalmStep
   , delivers := notP .justifyingGraceCanBeLost
@@ -610,7 +614,7 @@ def psalmLine : Line Claim :=
 /-- **Romans 8:16**: a believer can know that he will persevere. -/
 @[solaGratiaDefs]
 def assuranceLine : Line Claim :=
-  { name := "Romans 8:16 (\"the Spirit himself bears witness with our spirit\")"
+  { name := "Romans 8:16 (\"the Spirit himself bears witness to our spirit\")"
   , grounds := [p .romans8_16]
   , step := assuranceStep
   , delivers := p .believersCanBeSureOfPersevering
@@ -619,7 +623,7 @@ def assuranceLine : Line Claim :=
 /-- **1 Corinthians 10:12**: no believer can know that he will persevere. -/
 @[solaGratiaDefs]
 def cautionLine : Line Claim :=
-  { name := "1 Corinthians 10:12 (\"let anyone who thinks that he stands take heed\")"
+  { name := "1 Corinthians 10:12 (\"let the one who thinks he is standing be careful\")"
   , grounds := [p .firstCorinthians10_12]
   , step := cautionStep
   , delivers := notP .believersCanBeSureOfPersevering
@@ -1062,14 +1066,14 @@ theorem from_eternity_with_owens_reading_settles_it :
 
 /-! ### Falling for a time, and knowing that one will persevere -/
 
-/-- **Where the Smalcald Articles and Calvin part over David.** The Lutherans read
-David's fall as losing the Spirit and his faith, and so hold that justifying
-grace can be lost. The Reformed answer, in Calvin's words, is his reading of
-David's own prayer, "take not your Holy Spirit from me" (Psalm 51:11):
-the words "imply that the Spirit had not altogether been taken away from him".
-That reading is the crux, and it is rated `disputed`. It is not part of the case
-for the conclusion; it is Westminster's answer to the Lutherans on falling for a
-time. -/
+/-- **Where the Smalcald Articles and Calvin part over David.** The Lutherans
+read David's fall as losing the Spirit and his faith, and so hold that
+justifying grace can be lost. The Reformed answer, in Calvin's words, is his
+reading of David's own prayer, "do not take your Holy Spirit away from me"
+(Psalm 51:11): the words "imply that the Spirit had not altogether been taken
+away from him". That reading is the crux, and it is rated `disputed`. It is not
+part of the case for the conclusion; it is Westminster's answer to the Lutherans
+on falling for a time. -/
 def whereTheyPartOverDavid : Because perseveranceReformed lutheranOnPerseverance :=
   Because.ofChecks (notP .davidLostTheSpirit)
     [ p .john10_27to29, p .firstJohn2_19, p .apostatesNeverHadTrueFaith, p .philippians1_6

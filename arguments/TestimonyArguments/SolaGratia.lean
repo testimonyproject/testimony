@@ -11,11 +11,11 @@ import TestimonyArguments.SolaGratia.Perseverance
 /-!
 # TestimonyArguments.SolaGratia — salvation by grace alone
 
-"For by grace you have been saved through faith. And this is not your own
-doing; it is the gift of God, not a result of works, so that no one may boast"
-(Ephesians 2:8–9). Every party to this dispute reads the verse and agrees with
-it. So *sola gratia*, "by grace alone", has to be stated more sharply than the
-slogan if it is to separate anyone.
+"For by grace you are saved through faith, and this is not from yourselves, it
+is the gift of God; it is not from works, so that no one can boast" (Ephesians
+2:8–9). Every party to this dispute reads the verse and agrees with it. So *sola
+gratia*, "by grace alone", has to be stated more sharply than the slogan if it
+is to separate anyone.
 
 ## Everyone says "by grace"
 
@@ -62,21 +62,21 @@ The Reformed case has two routes, called *strands* below, each from a different
 text. Each begins from a reading of its text and takes one or two steps from
 that reading to the conclusion.
 
-**Ephesians 2.** Paul has just said that his readers "were dead in the trespasses
-and sins", and that God "made us alive together with Christ" (2:1, 5). Then:
-"by grace you have been saved through faith. And this is not your own doing".
-The Greek word for "this" (τοῦτο) is neuter, while "faith" (πίστις) and "grace"
-(χάρις) are both feminine, so the pronoun does not point to either word on its
-own. Hoehner and Robertson read it as pointing to the whole of being saved by
-grace through faith. The strand then takes two steps: since faith is part of
-that whole, faith is God's gift; and since it is given to people who were dead
-until God made them alive, the turning is his work alone.
+**Ephesians 2.** Paul has just told his readers, "you were dead in your offenses
+and sins", and that God "made us alive together with Christ" (2:1, 5). Then: "by
+grace you are saved through faith, and this is not from yourselves". The Greek
+word for "this" (τοῦτο) is neuter, while "faith" (πίστις) and "grace" (χάρις)
+are both feminine, so the pronoun does not point to either word on its own.
+Hoehner and Robertson read it as pointing to the whole of being saved by grace
+through faith. The strand then takes two steps: since faith is part of that
+whole, faith is God's gift; and since it is given to people who were dead until
+God made them alive, the turning is his work alone.
 
-**Romans 9.** "So then it depends not on human will or exertion, but on God, who
-has mercy" (Romans 9:16). Read as being about God's mercy in saving, and not
-only about his choice of a people for a part in history, the verse says that
-receiving mercy does not hang on anyone's willing. The Romans strand does not
-use the Ephesians grammar at all.
+**Romans 9.** "So then, it does not depend on human desire or exertion, but on
+God who shows mercy" (Romans 9:16). Read as being about God's mercy in saving,
+and not only about his choice of a people for a part in history, the verse says
+that receiving mercy does not hang on anyone's willing. The Romans strand does
+not use the Ephesians grammar at all.
 
 ## What follows from each position
 
