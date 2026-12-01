@@ -2402,6 +2402,54 @@ def baseCite : Claim → AtomMeta
         { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, pp. 232–234")
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
+  | .stateAtDeathIsTheStateAtJudgment =>
+    { label := "In whatever state a person leaves this life, so is he presented in judgment"
+    , kind := .theological
+    , source :=
+        -- Gregory: "in such state as a man departeth out of this life, in the same
+        -- he is presented in judgment before God" (IV.39, p. 233), from John
+        -- 12:35, Isaiah 49:8 with 2 Corinthians 6:2, and Ecclesiastes 9:10.
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, p. 233")
+        , supporting :=
+            [ .scripture
+                [ { ref := .verse ⟨.john, 12, 35⟩ }, { ref := .verse ⟨.isaiah, 49, 8⟩ }
+                , { ref := .verse ⟨.secondCorinthians, 6, 2⟩ }
+                , { ref := .verse ⟨.ecclesiastes, 9, 10⟩ } ] ]
+        , tradition := .romanCatholic
+        , confidence := .wellSupported } }
+  | .onlyLightSinsArePurgedAfterDeath =>
+    { label := "Only little and very small sins are cleansed after death"
+    , kind := .theological
+    , source :=
+        -- "we have not to believe but only concerning little and very small sins",
+        -- and 1 Corinthians 3 names "wood, hay, stubble, that is, little and very
+        -- light sins" (IV.39, pp. 233–234). `disputed`: Calvin denies any
+        -- cleansing after death (Institutes III.5.6).
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, pp. 233–234")
+        , supporting := [.scripture [{ ref := .range ⟨.firstCorinthians, 3, 11, 3, 15⟩ }]]
+        , tradition := .romanCatholic
+        , confidence := .disputed } }
+  | .purgingAfterDeathWasMeritedInLife =>
+    { label := "None is cleansed after death who did not merit it by good works in life"
+    , kind := .theological
+    , source :=
+        -- "none can be there purged, no, not for the least sins that be, unless in
+        -- his lifetime he deserved by virtuous works to find such favour in that
+        -- place" (IV.39, p. 234). `disputed`, as the cleansing it conditions.
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, p. 234")
+        , tradition := .romanCatholic
+        , confidence := .disputed } }
+  | .gregoryHeldAFireBeforeJudgment =>
+    { label := "Gregory held that a cleansing fire before the judgment must be believed"
+    , kind := .historical
+    , source :=
+        -- Gregory's own words: "we must believe that before the day of judgment
+        -- there is a Purgatory fire for certain small sins" (IV.39, p. 233); the
+        -- Latin, "de quibusdam levibus culpis esse ante judicium purgatorius ignis
+        -- credendus est" (PL 77, IV.39).
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, p. 233")
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
   | .purgatoryIsAncientTeaching =>
     { label := "Purgatory belongs to the faith from the beginning, stated more fully " ++
         "over time"

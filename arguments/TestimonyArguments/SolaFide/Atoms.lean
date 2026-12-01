@@ -792,6 +792,22 @@ inductive Claim
   judgment "must be believed", and he set it among accounts of souls seen and
   heard after death. -/
   | gregoryTaughtItFromVisions
+  /-- In whatever state a person leaves this life, in that state he is presented in
+  judgment before God, as the texts on the day of salvation and the grave say
+  (John 12:35; Isaiah 49:8 with 2 Corinthians 6:2; Ecclesiastes 9:10). The rule
+  Gregory states before his exception. -/
+  | stateAtDeathIsTheStateAtJudgment
+  /-- Only little and very small sins are cleansed after death, such as daily idle
+  talk and immoderate laughter, and not the greater sins. Gregory's limit. -/
+  | onlyLightSinsArePurgedAfterDeath
+  /-- None is cleansed after death, even of the least sins, unless in his lifetime
+  he deserved by good works to find that favour there. Gregory's condition. -/
+  | purgingAfterDeathWasMeritedInLife
+  /-- Gregory the Great held that "before the day of judgment there is a Purgatory
+  fire for certain small sins" (*Dialogues* IV.39): what Gregory held, in his own
+  words, so that a line which attributes the view to him can be checked against
+  it. -/
+  | gregoryHeldAFireBeforeJudgment
   /-- The doctrine of purgatory belongs to the church's faith from the beginning,
   held at first in vaguer forms and stated more fully as time went on. -/
   | purgatoryIsAncientTeaching

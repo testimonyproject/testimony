@@ -484,6 +484,13 @@ def means : Claim → Statement
   | .augustineLeftTheFireOpen =>
     .also (.denied (.heldBy .augustine purgatory)) (.denied (.heldBy .augustine (.not purgatory)))
   | .gregoryTaughtItFromVisions => .heldBy .gregoryTheGreat purgatory
+  | .stateAtDeathIsTheStateAtJudgment =>
+    .opaque "in whatever state a person leaves this life, so is he presented in judgment"
+  | .onlyLightSinsArePurgedAfterDeath =>
+    .opaque "only little and very small sins are cleansed after death"
+  | .purgingAfterDeathWasMeritedInLife =>
+    .opaque "none is cleansed after death who did not merit it by good works in life"
+  | .gregoryHeldAFireBeforeJudgment => .heldBy .gregoryTheGreat purgatory
   | .purgatoryIsAncientTeaching => .heldBy .earlyChurch purgatory
 
 /-- Every sola fide atom, in declaration order. -/
@@ -562,6 +569,8 @@ def all : List Claim :=
   , .treasuryIsMeritsOfChristAndSaints, .christsMeritsWorkGraceWithoutThePope
   , .matthew4_17Repent, .metanoiaIsAChangeOfHeart, .matthew4_17MeansSacramentalPenance
   , .earlyChurchPrayedForTheDead, .augustineLeftTheFireOpen, .gregoryTaughtItFromVisions
+  , .stateAtDeathIsTheStateAtJudgment, .onlyLightSinsArePurgedAfterDeath
+  , .purgingAfterDeathWasMeritedInLife, .gregoryHeldAFireBeforeJudgment
   , .purgatoryIsAncientTeaching ]
 
 /-- `all` has every atom. -/
@@ -601,8 +610,12 @@ of the obedience it requires, Galatians 1:6–9, Christ's command to baptise, Tr
 "laver, or the desire thereof", Luke's law-observance, the texts that promise a
 reward, and 1 Peter 2:5 on sacrifices acceptable through Christ. Each needs a word
 the vocabulary lacks — a command, a curse, a disjunction, a story's outcome, a
-reward, acceptance, an opposite. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (141, 195) := by decide +kernel
+reward, acceptance, an opposite. Gregory the Great's argument for a fire after
+death adds four claims: the record that he held purgatory, which has a meaning,
+and three of his premises that need words the vocabulary lacks: a person judged
+in the state he dies in (a time and a state), light sins as against grave ones
+(a measure), and a favour earned in life (merit). -/
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (142, 199) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
@@ -638,8 +651,19 @@ def exclusionList : List (Claim × Claim) :=
 theorem exclusionList_eq : exclusionList = HasMeanings.exclusions (α := Claim) := by
   decide +kernel
 
-/-- No sola fide meaning entails another's. -/
-theorem no_entailments : ([] : List (Claim × Claim)) = HasMeanings.entailments (α := Claim) := by
+/-- The sola fide entailments, as the joins below list them. -/
+def entailmentList : List (Claim × Claim) :=
+    [ (.gregoryTaughtItFromVisions, .gregoryHeldAFireBeforeJudgment)
+    , (.gregoryHeldAFireBeforeJudgment, .gregoryTaughtItFromVisions) ]
+
+/-- **One entailment, both ways: two records that Gregory held purgatory.**
+Chemnitz's claim that Gregory taught purgatory from visions, and the record of
+what Gregory wrote in *Dialogues* IV.39, both mean that Gregory held it. So each
+entails the other. They stay two claims because they rest on different sources:
+the first on Chemnitz's report of Gregory, the second on Gregory's own words, and
+the fallacy checks need the second to bear out the first. The entailments are
+exactly what the meanings contain. -/
+theorem entailmentList_eq : entailmentList = HasMeanings.entailments (α := Claim) := by
   decide +kernel
 
 /-- **The sola fide joins**: each pair of claims whose meanings exclude each
@@ -664,8 +688,9 @@ credibility check holds `a → ¬b` for each, as background
   not moved by it (`Testimony.Ontology.Relations.meansIsMoved`,
   `movingRunsOneWay`).
 
-No claim's meaning entails another's: none asserts all another does. The atom
-type keeps these claims apart; their meanings join them. The lists are proved to
+One pair of claims entail each other: the two records that Gregory the Great
+held purgatory, Chemnitz's and Gregory's own. No other claim's meaning entails
+another's. The atom type keeps these claims apart; their meanings join them. The lists are proved to
 be exactly what the meanings contain.
 
 Disputes hold them too, so every named reading a dispute is checked against
@@ -677,11 +702,12 @@ other. -/
 instance joins : HasJoins Claim where
   exclusions := exclusionList
   exclusions_pinned := exclusionList_eq
-  entailments := []
-  entailments_pinned := no_entailments
+  entailments := entailmentList
+  entailments_pinned := entailmentList_eq
 
 open Testimony.Logic in
-/-- **The postulates, written out**: `a → ¬b` for each exclusion. Proofs over the
+/-- **The postulates, written out**: `a → ¬b` for each exclusion, `a → b` for
+each entailment. Proofs over the
 argument's packages unfold to this list, so a named reading must satisfy it. -/
 @[solaFideDefs] theorem postulates_eq :
     (HasPostulates.postulates : List (Formula Claim)) =
@@ -691,7 +717,9 @@ argument's packages unfold to this list, so a named reading must satisfy it. -/
       , p .rev22_11BeJustifiedStill ➝ notP .rev22_11GreekDoRighteousness
       , p .sir18_22BeJustifiedToDeath ➝ notP .sir18_22GreekIsAVow
       , p .energoumeneIsPassive ➝ notP .energoumeneIsMiddle
-      , p .loveMovesFaith ➝ notP .faithWorksThroughLove ] :=
+      , p .loveMovesFaith ➝ notP .faithWorksThroughLove
+      , p .gregoryTaughtItFromVisions ➝ p .gregoryHeldAFireBeforeJudgment
+      , p .gregoryHeldAFireBeforeJudgment ➝ p .gregoryTaughtItFromVisions ] :=
   rfl
 
 attribute [solaFideDefs] Testimony.Logic.ArgumentPackage.held
