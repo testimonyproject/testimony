@@ -21,3 +21,9 @@ benchmark = "checks: refutations survive their postulates"
 metric = "time"
 up_to = 0.09
 reason = "The same two postulates, carried into every refuted sola fide package the check rereads; CI measured +5.3%"
+
+[[accept]]
+benchmark = "checks: postulates, every package"
+metric = "time"
+up_to = 0.09
+reason = "The same two postulates, checked against every sola fide package that holds either name; CI measured +5.0%"
