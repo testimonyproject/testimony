@@ -118,6 +118,16 @@ death is how the penitent who die owing temporal punishment have it remitted. -/
 abbrev purgatory : Content :=
   rl .instrumentOf (cn .cleansingAfterDeath) (cn .remissionOfTemporalPunishment)
 
+/-- **What Galatians 5:6 says, in its own words**: faith (πίστις), love (ἀγάπη) and
+the verb of working (ἐνεργέω, "work") all stand in the verse. Nothing more, because what
+the verse means is what the chapter on faith and charity disputes: whether the
+participle ἐνεργουμένη ("working") is passive or middle, and whether love moves
+faith or faith works through love, are claims of their own. Two atoms cite the
+verse, and both are given this meaning, so they are one statement under two
+names (`HasJoins.sameStatements`). -/
+def galatiansFiveSixSays : Statement :=
+  .also (.occurs .pistis gal5_6) (.also (.occurs .agape gal5_6) (.occurs .energeo gal5_6))
+
 /-- **What each sola fide atom asserts.** Total, so no atom is left without a
 meaning; `opaque` where the vocabulary cannot yet say it. -/
 def means : Claim → Statement
@@ -412,7 +422,7 @@ def means : Claim → Statement
   | .acts13_39 => .says acts13_39 (rl .instrumentOf (wd .pisteuo acts13_39) (wd .dikaioo acts13_39))
   | .firstCorinthians13_2 => .opaque "1 Corinthians 13:2: all faith without love is nothing"
   | .galatians2_4_5 => .opaque "Galatians 2:4-5: that the truth of the gospel would remain"
-  | .galatians5_6 => .opaque "Galatians 5:6: faith working through love"
+  | .galatians5_6 => galatiansFiveSixSays
   | .justifyingFaithIsFormedByCharity =>
     .holds <| .both (rl .formOf (cn .charity) (cn .faith))
       (rl .necessaryFor (cn .charity) (cn .justification))
@@ -439,7 +449,7 @@ def means : Claim → Statement
     .opaque "Hilary, Basil, Ambrosiaster, Chrysostom, Origen, Bernard, Aquinas: faith alone"
   | .justifiedByFaithWithoutPriorWorks =>
     .opaque "the ungodly are justified by faith alone, as a gift, no prior work earning it"
-  | .galatians5_6FaithWorkingThroughLove => .occurs .pistis gal5_6
+  | .galatians5_6FaithWorkingThroughLove => galatiansFiveSixSays
   | .romans11_6NoLongerOfWorks =>
     .says rom11_6 (rl .excludedFrom (wd .erga rom11_6) (cn .grace))
   | .james2_17FaithWithoutWorksIsDead => .occurs .pistis (vs .james 2 17)
@@ -578,8 +588,8 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and forty-six of the hundred and ninety-five are analysed.** The
-forty-nine that are not each wait on something the grammar of meanings cannot
+/-- **A hundred and forty-seven of the hundred and ninety-five are analysed.** The
+forty-eight that are not each wait on something the grammar of meanings cannot
 yet say: one person or one event as the subject of a claim (Abraham believing,
 the thief promised paradise, the tax collector going home justified), a degree
 or a "no one" (Romans 3:10), a text's authority (the Vulgate's), a command, a
@@ -588,7 +598,7 @@ the Reformation chapter: a form, an efficacy, an inherence and a resting on.
 Trent's "without the laver of regeneration, or the desire thereof" is read as
 one alternative held necessary (`Term.either`), which says nothing of baptism
 or its desire alone. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (146, 195) := by decide +kernel
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (147, 195) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
@@ -650,7 +660,12 @@ credibility check holds `a → ¬b` for each, as background
   not moved by it (`Testimony.Ontology.Relations.meansIsMoved`,
   `movingRunsOneWay`).
 
-No claim's meaning entails another's: none asserts all another does. The atom
+No claim's meaning entails another's: none asserts all another does. Two
+atoms are one statement under two names: `galatians5_6`, cited where the
+Reformation's voices argue from the verse, and
+`galatians5_6FaithWorkingThroughLove`, cited in the chapter on faith and
+charity. Both say what Galatians 5:6 says in its own words, so whoever holds
+the one holds the other, and every dispute holds that both ways. The atom
 type keeps these claims apart; their meanings join them. The lists are proved to
 be exactly what the meanings contain.
 
@@ -665,6 +680,7 @@ instance joins : HasJoins Claim where
   exclusions_pinned := exclusionList_eq
   entailments := []
   entailments_pinned := no_entailments
+  sameStatements := [(.galatians5_6, .galatians5_6FaithWorkingThroughLove)]
 
 open Testimony.Logic in
 /-- **The postulates, written out**: `a → ¬b` for each exclusion. Proofs over the
@@ -677,7 +693,9 @@ argument's packages unfold to this list, so a named reading must satisfy it. -/
       , p .rev22_11BeJustifiedStill ➝ notP .rev22_11GreekDoRighteousness
       , p .sir18_22BeJustifiedToDeath ➝ notP .sir18_22GreekIsAVow
       , p .energoumeneIsPassive ➝ notP .energoumeneIsMiddle
-      , p .loveMovesFaith ➝ notP .faithWorksThroughLove ] :=
+      , p .loveMovesFaith ➝ notP .faithWorksThroughLove
+      , p .galatians5_6 ➝ p .galatians5_6FaithWorkingThroughLove
+      , p .galatians5_6FaithWorkingThroughLove ➝ p .galatians5_6 ] :=
   rfl
 
 attribute [solaFideDefs] Testimony.Logic.ArgumentPackage.held

@@ -321,9 +321,23 @@ theorem exclusionsUnder_eq [DecidableEq α] (O : Ontology) :
 ontology: `(a, b)` when the meaning of `a`, read for what its words mean,
 asserts everything the meaning of `b` does. -/
 def entailmentsUnder [DecidableEq α] (O : Ontology) : List (α × α) :=
-  let shaped := (all : List α).map fun a => (a, Ontology.closed O (means a))
-  shaped.flatMap fun (a, s) => shaped.filterMap fun (b, t) =>
-    if a ≠ b && Ontology.entails O s t then some (a, b) else none
+  let shaped := (all : List α).map fun a => (a, means a, Ontology.closed O (means a))
+  shaped.flatMap fun (a, m, s) => shaped.filterMap fun (b, n, t) =>
+    if a ≠ b && m ≠ n && Ontology.entails O s t then some (a, b) else none
+
+/-- **Every pair of claims that are one statement under two names**: `(a, b)`,
+with `a` listed before `b`, when the two atoms are given the same meaning and
+it can be read. Two names for one statement are not two claims that happen to
+agree: a reader who holds either holds the other, because there is nothing in
+the one that is not in the other. An argument keeps both names where its
+chapters cite the same text in two places, and the page says they are one
+(`HasJoins.sameStatements`). They are not listed among the entailments. -/
+def sameStatements : List (α × α) :=
+  (all : List α).zipIdx.flatMap fun (a, i) =>
+    if (means a).shape.read then
+      ((all : List α).drop (i + 1)).filterMap fun b =>
+        if means a = means b then some (a, b) else none
+    else []
 
 /-- **Every pair of claims whose meanings exclude each other**: `(a, b)`, with `a`
 listed before `b`, when the two meanings cannot both be held, read under the
@@ -380,6 +394,12 @@ class HasJoins (α : Type) [HasMeanings α] [DecidableEq α] where
   entailments : List (α × α)
   /-- No more, no fewer than the meanings contain. -/
   entailments_pinned : entailments = HasMeanings.entailments (α := α)
+  /-- Each pair `(a, b)`, `a` listed first: one statement under two names, the
+  two atoms given the same meaning (`HasMeanings.sameStatements`). -/
+  sameStatements : List (α × α) := []
+  /-- No more, no fewer than the meanings contain. -/
+  sameStatements_pinned : sameStatements = HasMeanings.sameStatements (α := α) := by
+    decide +kernel
 
 namespace HasJoins
 
@@ -393,12 +413,19 @@ def exclusion (e : α × α) : Formula α :=
 def entailment (e : α × α) : Formula α :=
   .imp (.atom e.1) (.atom e.2)
 
+/-- The postulates for one statement under two names `(a, b)`: `a → b` and
+`b → a`. -/
+def same (e : α × α) : List (Formula α) :=
+  [.imp (.atom e.1) (.atom e.2), .imp (.atom e.2) (.atom e.1)]
+
 /-- **The only source of an argument's postulates**: `a → ¬b` for each pinned
-exclusion, and `a → b` for each pinned entailment. `Testimony.Checks.Meanings`
+exclusion, `a → b` for each pinned entailment, and both ways for each statement
+under two names. `Testimony.Checks.Meanings`
 fails the build for an argument whose `HasPostulates` instance is any other. -/
 instance toHasPostulates [HasJoins α] : HasPostulates α where
   postulates :=
-    (exclusions (α := α)).map exclusion ++ (entailments (α := α)).map entailment
+    (exclusions (α := α)).map exclusion ++ (entailments (α := α)).map entailment ++
+      (sameStatements (α := α)).flatMap same
 
 end HasJoins
 
