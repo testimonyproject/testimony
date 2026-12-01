@@ -1165,7 +1165,7 @@ declare_bundle reformationExchange in reformationDispute.finite where
   /-- The answer proposed here: love comes from sincere faith and is the fruit of
   the Spirit, so it is faith's fruit and not its form; and "there is no one who is
   righteous, not even one", so no one has a righteousness of his own. -/
-  turn ReformationParty.proposed meets ReformationParty.contarini
+  turn ReformationParty.proposed meets ReformationParty.contarini proposed
 
 /-- The Reformers' reading, on which every one of their positions holds: faith
 alone justifies, the faith that justifies is not formed by love, no one has a
