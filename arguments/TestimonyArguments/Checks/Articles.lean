@@ -1,3 +1,4 @@
+import TestimonyArguments.Articles.Gregory594
 import TestimonyArguments.Articles.Howell2003
 import Testimony.Checks.Aif
 import Testimony.Checks.Conditions
@@ -17,24 +18,24 @@ whose claims it uses.
 
 namespace TestimonyArguments.Checks.Articles
 
-/-- info: every package has a model with its postulates: 1, and 0 undecided -/
+/-- info: every package has a model with its postulates: 2, and 0 undecided -/
 #guard_msgs in
 #check_postulates under TestimonyArguments.Articles
 
 /--
-info: every reading and step has a reader or is marked proposed: 1 packages, 0 lines
+info: every reading and step has a reader or is marked proposed: 2 packages, 1 lines
 -/
 #guard_msgs in
 #check_readers under TestimonyArguments.Articles
 
 /--
 info: every claim resting where the copies differ takes a reading, rated no higher:
-1 packages, 2 claims citing Scripture, 0 naming the edition they read
+2 packages, 5 claims citing Scripture, 0 naming the edition they read
 -/
 #guard_msgs in
 #check_readings under TestimonyArguments.Articles
 
-/-- info: every non-entailment survives its postulates: 0, and 0 undecided -/
+/-- info: every non-entailment survives its postulates: 2, and 0 undecided -/
 #guard_msgs in
 #check_refutations_postulates under TestimonyArguments.Articles
 

@@ -50,9 +50,9 @@ instance sources : Testimony.Semantics.HasSources TestimonyArguments.SolaFide.Cl
 /--
 info: the shared ontology, in every argument:
 Sola fide
-  joins: 7, with no definition: 4
+  joins: 9, with no definition: 6
   not a ground: held by 5, used of a text or voice by 14; derives nothing
-  the only means: held by 4, used of a text or voice by 14; derives:
+  the only means: held by 4, used of a text or voice by 15; derives:
     justificationByFaithAlone excludes baptismIsInstrumentalCause
   the whole ground: held by 4, used of a text or voice by 6; derives nothing
   a means is moved by its user: held by 2, used of a text or voice by 0; derives:
@@ -85,7 +85,7 @@ Sola fide
     rheimsSoulLine (English College at Rheims): ἀγάπη at work in ἐνεργουμένη;
         the author's: θεός, εἷς, πνεῦμα, ἀγαπητός
   attribute a view, against the argument's record:
-    chemnitzAccretionLine (Chemnitz): gregoryTheGreat, unrecorded
+    chemnitzAccretionLine (Chemnitz): gregoryTheGreat, borne out by gregoryHeldAFireBeforeJudgment
     hippoLine (Augustine): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
     renewalLine (Augustine): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
     sandersLine (Dunn): secondTempleJudaism, unrecorded
