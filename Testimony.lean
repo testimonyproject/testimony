@@ -70,6 +70,8 @@ import Testimony.Checks.Maturity
 import Testimony.Checks.FallacyCases
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
+import Testimony.Checks.Prose
+import Testimony.Checks.ProseCases
 import Testimony.Checks.Readers
 import Testimony.Checks.Rebuttals
 import Testimony.Checks.Readings

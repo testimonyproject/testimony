@@ -3,6 +3,7 @@ import TestimonyArguments.Meanings.BornOfAVirgin
 import Testimony.Checks.Aif
 import Testimony.Checks.Conditions
 import Testimony.Checks.Fallacies
+import Testimony.Checks.Prose
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
@@ -55,6 +56,10 @@ Born of a virgin — Isaiah 7:14, Genesis 3:15, Micah 5:2–3
 -/
 #guard_msgs in
 #check_fallacies under TestimonyArguments.BornOfAVirgin
+
+/-- info: each sentence calling a need unstated, borne out: 0 -/
+#guard_msgs in
+#check_prose under TestimonyArguments.BornOfAVirgin
 
 /-- info: every package has a model with its postulates: 51, and 0 undecided -/
 #guard_msgs in

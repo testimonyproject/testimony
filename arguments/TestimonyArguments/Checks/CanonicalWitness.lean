@@ -2,6 +2,7 @@ import TestimonyArguments.CanonicalWitness
 import TestimonyArguments.Meanings.CanonicalWitness
 import Testimony.Checks.Aif
 import Testimony.Checks.Fallacies
+import Testimony.Checks.Prose
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
@@ -51,6 +52,10 @@ The canonical witness
 -/
 #guard_msgs in
 #check_fallacies under TestimonyArguments.CanonicalWitness
+
+/-- info: each sentence calling a need unstated, borne out: 0 -/
+#guard_msgs in
+#check_prose under TestimonyArguments.CanonicalWitness
 
 /-- info: every package has a model with its postulates: 15, and 0 undecided -/
 #guard_msgs in

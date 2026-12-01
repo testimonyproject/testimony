@@ -5,6 +5,7 @@ import Testimony.Checks.Fallacies
 import Testimony.Checks.Meanings
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
+import Testimony.Checks.Prose
 import Testimony.Checks.Readers
 import Testimony.Checks.Rebuttals
 import Testimony.Checks.Readings
@@ -83,7 +84,8 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
          , (`refutationsPostulates, nonEntailments)
          , (`refutations, refutations), (`aif, tables), (`conditions, tables)
          , (`citations, defs), (`verseParts, parts), (`standings, standings)
-         , (`rebuttals, rebuttals) ]
+         , (`rebuttals, rebuttals)
+         , (`prose, lined.toArray) ]
 
 /-- Check that every check has been run under a namespace holding each thing it
 examines under `root`; see the module docstring. -/
