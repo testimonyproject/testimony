@@ -475,7 +475,9 @@ def view (b : Bundle R) : Page.Exchange :=
       leftStanding := (t.relation.target?.map fun j =>
         (Turn.leftStanding b.finite.defeats t earlier j).map (·.name)).getD [],
       quoting := t.quoting.getD "", findings := t.findings,
-      source := if t.proposed then "proposed here, by this library"
+      -- A proposal is named as one, unless its party's name already says so.
+      source := if t.proposed then
+          (if (t.name.splitOn "proposed").length > 1 then "" else "proposed here, by this library")
         else match t.source, t.told with
           | some w, _ => w.core.title
           | none, some w => "as told in " ++ w.core.title
