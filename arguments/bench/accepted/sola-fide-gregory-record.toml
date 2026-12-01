@@ -1,0 +1,11 @@
+[[accept]]
+benchmark = "cross cells, searched: sola fide against Mark 7, 85 cells"
+metric = "time"
+up_to = 0.10
+reason = "Gregory's argument adds the record of what Gregory held, which means what Chemnitz's report of him means. So the meanings carry one entailment both ways, two more postulates every sola fide cell is decided over. It is what lets the fallacy check find Chemnitz's attribution borne out by Gregory's own words. Measured at +6.2%."
+
+[[accept]]
+benchmark = "checks: AIF, every dispute"
+metric = "time"
+up_to = 0.08
+reason = "The same two postulates, held by every sola fide dispute drawn as an AIF graph. Measured at +4.1%, under the gate, accepted so that noise near the threshold does not fail it."
