@@ -211,3 +211,41 @@ details.testimony-checked[open] > summary {
 .ayu .testimony-table th.proposed, .ayu .testimony-table td.proposed,
 .coal .testimony-table th.proposed, .coal .testimony-table td.proposed,
 .navy .testimony-table th.proposed, .navy .testimony-table td.proposed { background: #3a3220; }
+
+/* Community links in the menu bar of every page (theme/community.js). */
+.testimony-community {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.75rem;
+  vertical-align: middle;
+}
+
+#menu-bar .testimony-community-link {
+  display: inline-block;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--testimony-gold);
+  color: var(--testimony-ink);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+#menu-bar .testimony-community-link:hover,
+#menu-bar .testimony-community-link:focus-visible {
+  background: var(--testimony-gold-deep);
+  color: var(--testimony-ink);
+}
+
+/* On a phone the links need the room: print and edit give theirs up. */
+@media (max-width: 480px) {
+  #menu-bar a[href$="print.html"],
+  #menu-bar a[title="Suggest an edit"] { display: none; }
+}
+
+@media (max-width: 420px) {
+  .testimony-community { margin-right: 0.25rem; gap: 0.25rem; }
+  #menu-bar .testimony-community-link { padding: 0.15rem 0.55rem; font-size: 1.2rem; }
+}

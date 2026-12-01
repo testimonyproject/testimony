@@ -31,7 +31,8 @@ checklist at the end before the pull request.
 
 ## The text
 
-6. **Quote the NET, the LSB or the NRSV**, else the ESV, else the NIV, and name the translation.
+6. **Quote the NET, the LSB or the NRSV**, else the NIV, and name the translation. Never the ESV,
+   whose publisher bars it from Creative Commons publications (#394).
    The KJV appears only where a cited source quotes it and reasons from it, marked as the KJV's;
    then the library answers from the Greek or Hebrew and context. Where a source's reading rests
    on a variant the KJV follows, or on Latin that departs from the Greek, that reliance is a
@@ -47,15 +48,26 @@ checklist at the end before the pull request.
 
 9. **Every claim has a meaning**, written when the claim is, so the ontology grows with every
    argument (`encoding-meanings`). *Enforced in part*: `#check_meanings` requires an instance;
-   `coverage_now` pins how many are analysed, and a fall is visible in review.
+   `coverage_now` pins how many are analysed, and a fall is visible in review. A claim left
+   `opaque` gets an issue of its own, naming the lines it keeps unread and the construction the
+   grammar lacks; a missing construction is added with `growing-the-grammar`. *Review only*,
+   for the issue.
 10. **Sameness of sense is argued, not assumed.** A line that sets two texts against each other
     and needs a word to keep its sense states that as a premise, and it counts as argued only
     when the primary citation's work argues both places. *Enforced*: `#check_fallacies`,
-    `#check_conditions`.
+    `#check_conditions`. A fallacy the checks do not yet flag is added with
+    `adding-a-fallacy-check`, and its discipline is listed here when it lands.
+10a. **Prose does not contradict the logic about what is unstated.** A sentence that calls a need
+    unstated names, in backticks, the line that leaves it so, or a theorem that shows it.
+    *Enforced*: `#check_prose` fails the build on a sentence that names a line whose every need is
+    stated, a line it cannot read, or nothing.
 11. **A doctrine's structure is kept as its holders state it.** If a position is an implication
     ("whoever believes is justified, with works or without"), encode the implication, not a
     Boolean filter over rows. A truth table sets out the rows; the rules are the texts' and the
-    readers', each cited (`extracting-a-truth-table`). *Review only.*
+    readers', each cited (`extracting-a-truth-table`). Every conditional is written first as its
+    holder's sentence, in its holder's direction ("no one is justified without faith"), and only
+    then as a formula. Nothing is asserted that the text does not record: a term it leaves open
+    stays open, and the table shows both cases. *Review only.*
 12. **Refutations are computed**, from named readings checked by the kernel, never cited as
     someone's say-so. A step's refutation is the countermodel that shows it. *Enforced*:
     `#check_refutations`, and the tactics (`refute_with` takes only a named reading).

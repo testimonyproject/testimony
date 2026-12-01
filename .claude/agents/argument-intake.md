@@ -24,7 +24,7 @@ Return, in this order:
 2. **Passages.** Each with chapter and verse and the words the notes quote,
    and the translation they are in if the notes say. Flag any passage the notes
    name and do not quote, and any the notes quote from the King James Version
-   in their own voice: the library quotes the NET, LSB or NRSV, else the ESV or
+   in their own voice: the library quotes the NET, LSB or NRSV, else the
    NIV, so the session must find the verse in one of those and check that the
    claim survives the change of wording (`docs/src/writing-for-readers.md`).
    A verse a cited source itself quotes in the KJV stays as the source has it;
@@ -34,7 +34,11 @@ Return, in this order:
    the source the notes give for it (or "none given"); a suggested rating
    (disputed, plausible, well supported, consensus) and one line on why; and
    whether it is about what a text says, how it is read, or what happened.
-   Mark the one the rival denies.
+   Mark the one the rival denies. Write every conditional in its speaker's
+   direction, as a sentence ("no one is justified without faith", not "if
+   justified then believes" turned round), and flag any claim that says what a
+   text does not record (what someone desired, intended or knew): it is an
+   argument from silence unless a source states it.
 4. **Steps.** Each as "claims 1 and 2, therefore 3". Flag a step whose
    conclusion does not follow from its grounds as written, and say what claim
    would close the gap. Flag a step that joins its grounds with "or"; it will

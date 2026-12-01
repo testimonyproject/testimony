@@ -155,8 +155,14 @@ translations. Then:
 1. write `.opaque "<the claim in brief>"`;
 2. in `coverage_now`'s docstring, add the claim to the group that lacks the same thing, naming
    what is lacking ("a command", "a reward");
-3. file an issue for that missing piece of the grammar, if none is open, listing every claim
-   across the arguments that waits on it. Search the issues first: the same lack recurs.
+3. file one issue for the claim itself, naming the lines it keeps unread and the construction the
+   grammar lacks to state it, so it can be picked up and worked on its own; link it from the issue
+   for that missing construction, opening one if none is open. Search the issues first: the same
+   lack recurs. Never leave a claim only in a group: a group is an index, not a task.
+
+When the lack is a construction rather than a word ("or", "no one", a purpose, "leads to"), the
+grammar is what must grow: `growing-the-grammar` adds it, and gives every claim waiting on it its
+meaning in the same pull request.
 
 An opaque claim may never be the hinge of a dispute or a dilemma. If it is, the meaning is the
 work, and it is done before the dispute is declared.
@@ -170,4 +176,5 @@ work, and it is done before the dispute is declared.
       source and examples; any join a tradition disputes is a premise instead.
 - [ ] `coverage_now`, the joins and `postulates_eq` re-pinned, each docstring saying what moved.
 - [ ] Disputes rebuilt; any moved verdict reported.
-- [ ] If `opaque`: the lack named, and an issue listing every claim waiting on it.
+- [ ] If `opaque`: the lack named, an issue for the claim itself, and the claim linked from the
+      issue for the missing construction.

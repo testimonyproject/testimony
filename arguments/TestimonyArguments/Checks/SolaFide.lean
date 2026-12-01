@@ -3,11 +3,13 @@ import TestimonyArguments.Meanings.SolaFide
 import Testimony.Checks.Aif
 import Testimony.Checks.Conditions
 import Testimony.Checks.Fallacies
+import Testimony.Checks.Prose
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
 import Testimony.Checks.Readings
 import Testimony.Checks.Refutations
+import Testimony.Checks.Standings
 
 /-!
 # TestimonyArguments.Checks.SolaFide — the library's checks, over one argument
@@ -107,6 +109,10 @@ Sola fide
 #guard_msgs in
 #check_fallacies under TestimonyArguments.SolaFide
 
+/-- info: each sentence calling a need unstated, borne out: 0 -/
+#guard_msgs in
+#check_prose under TestimonyArguments.SolaFide
+
 /-- info: every package has a model with its postulates: 138, and 0 undecided -/
 #guard_msgs in
 #check_postulates under TestimonyArguments.SolaFide
@@ -174,5 +180,67 @@ trentAnswersDispute.finite:
 -/
 #guard_msgs in
 #check_conditions under TestimonyArguments.SolaFide
+
+/--
+info: every table of positions, and how each pair stands:
+faithAndCharity, settled by faith_and_charity_settled:
+Trent allows:
+  1, 2, 3, 4, 6, 8, 10, 12, 14, 16
+Calvin allows:
+  1, 5, 10, 12, 14, 16
+Trent is overlapping with Calvin.
+only Trent:
+  2, 3, 4, 6, 8
+only Calvin:
+  5
+thiefAndBaptism, settled by thief_and_baptism_settled:
+Trent allows:
+  1, 3, 4, 5, 7, 8, 9, 11, 12, 15, 16, 33
+  35, 36, 37, 39, 40, 41, 43, 44, 47, 48, 51, 52
+  55, 56, 59, 60, 63, 64
+Rome today allows:
+  1, 3, 5, 7, 9, 11, 12, 15, 16, 33, 35, 37
+  39, 41, 43, 44, 47, 48, 51, 52, 55, 56, 59, 60
+  63, 64
+Feeney allows:
+  1, 3, 4, 8, 9, 11, 12, 16, 33, 35, 36, 40
+  41, 43, 44, 48, 51, 52, 56, 59, 60, 64
+Westminster allows:
+  1, 5, 9, 13, 33, 37, 41, 45, 51, 52, 55, 56
+  59, 60, 63, 64
+Trent is wider than Rome today.
+only Trent:
+  4, 8, 36, 40
+only Rome today:
+  none
+Trent is wider than Feeney.
+only Trent:
+  5, 7, 15, 37, 39, 47, 55, 63
+only Feeney:
+  none
+Trent is overlapping with Westminster.
+only Trent:
+  3, 4, 7, 8, 11, 12, 15, 16, 35, 36, 39, 40
+  43, 44, 47, 48
+only Westminster:
+  13, 45
+Rome today is overlapping with Feeney.
+only Rome today:
+  5, 7, 15, 37, 39, 47, 55, 63
+only Feeney:
+  4, 8, 36, 40
+Rome today is overlapping with Westminster.
+only Rome today:
+  3, 7, 11, 12, 15, 16, 35, 39, 43, 44, 47, 48
+only Westminster:
+  13, 45
+Feeney is overlapping with Westminster.
+only Feeney:
+  3, 4, 8, 11, 12, 16, 35, 36, 40, 43, 44, 48
+only Westminster:
+  5, 13, 37, 45, 55, 63
+-/
+#guard_msgs in
+#check_standings under TestimonyArguments.SolaFide
 
 end TestimonyArguments.Checks.SolaFide

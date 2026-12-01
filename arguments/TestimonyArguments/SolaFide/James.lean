@@ -1072,11 +1072,11 @@ declare_bundle jamesExchange in jamesDispute.finite where
   /-- The council's decree of 1547 reads James's "justified" as the increase of
   the justice already received. The justified "are still further justified", and
   James 2:24 is one of its three texts for it (Session VI, ch. 10). -/
-  turn JamesParty.trentOnTheWord
+  turn JamesParty.trentOnTheWord from trentSessionVI
   /-- In the same decree, canon 24 condemns anyone who says good works "are
   merely the fruits and signs of Justification obtained, but not a cause of the
   increase thereof". -/
-  turn JamesParty.trentOnWorks
+  turn JamesParty.trentOnWorks from trentSessionVI
   /-- Calvin answered from how the word is used outside Paul, where "justify"
   declares or vindicates: "wisdom is justified by her deeds" (Matthew 11:19,
   ESV). By it James means "the manifestation of righteousness by the conduct" (on
@@ -1084,13 +1084,13 @@ declare_bundle jamesExchange in jamesDispute.finite where
   smallest sense its context allows. So James's "justified" is not the increase
   of justice (Trent's word for righteousness, Latin *iustitia*). Each side needs a
   premise about how James uses the word, and each premise is rated `disputed`. -/
-  turn JamesParty.lexical meets JamesParty.trentOnTheWord
+  turn JamesParty.lexical meets JamesParty.trentOnTheWord from calvinCatholicEpistlesWork
   /-- The Westminster Assembly answered canon 24 a century after the council.
   Works are "the fruits and evidences of a true and lively faith" (XVI.2), and
   not, on the Reformed reading, the ground of justification. So James 2:24 does
   not contradict Paul. Here Westminster and Trent's decree stand against each
   other on what works do, each resting on its own confession. -/
-  turn JamesParty.harmony meets JamesParty.trentOnWorks
+  turn JamesParty.harmony meets JamesParty.trentOnWorks from westminsterConfession
   /-- A modern reading comes at the word from Paul. Paul's "justify" means the
   renewal of the inward person, as Augustine explained it and as VanLandingham
   argues from the lexicon. James uses the word as Paul does. Abraham was already
@@ -1098,7 +1098,7 @@ declare_bundle jamesExchange in jamesDispute.finite where
   Genesis 22 is an increase. The Reformed harmony denies that James uses the word
   as Paul does: if James 2:24 does not contradict Paul, James's "justified" does
   not carry Paul's sense. -/
-  turn JamesParty.renewalOnTheWord meets JamesParty.lexical
+  turn JamesParty.renewalOnTheWord meets JamesParty.lexical from vanLandinghamJudgment
 
 /-! ### What each position rests on -/
 

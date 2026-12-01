@@ -86,7 +86,7 @@ def onTheMission : Source :=
   , tradition := .easternOrthodox
   , confidence := .disputed }
 
-/-- **The step from distinction is well supported, once its unstated premise is
+/-- **The step from distinction is well supported, with the premise it needs
 written in.** Aquinas argues that "if He were not from Him, He could in no wise
 be personally distinguished from Him", because the persons are distinguished
 "only by the relations" and only opposed relations distinguish. It was audited

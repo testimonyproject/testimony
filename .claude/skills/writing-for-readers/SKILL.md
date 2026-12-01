@@ -31,7 +31,7 @@ The first sets the vocabulary. The second sets the accuracy.
 
 1. Quote the passage in English before arguing about it, from a modern
    translation made from the earliest texts, never the King James Version:
-   NET, LSB or NRSV first, then ESV, then NIV. Name the translation once per
+   NET, LSB or NRSV first, then NIV; never the ESV (#394). Name the translation once per
    argument and mark any other, "(Genesis 3:15, LSB)". Keep KJV wording only
    where a cited source itself quotes the KJV, and say it is the KJV's; never
    for a contributor's own quotation. If the source's reading rests on a

@@ -61,6 +61,8 @@ def solaFideChapters : List Chapter :=
     , modules := [`TestimonyArguments.SolaFide.JesusWords] }
   , { slug := "baptism", title := "Is baptism how we are justified?"
     , modules := [`TestimonyArguments.SolaFide.Baptism] }
+  , { slug := "where-they-part", title := "Where the positions part, row by row"
+    , modules := [`TestimonyArguments.SolaFide.WhereTheyPart] }
   , { slug := "weighing", title := "Weighing the positions"
     , modules := [`TestimonyArguments.SolaFide.Dispute, `TestimonyArguments.SolaFide.Hearings] }
   , { slug := "ratings", title := "Why each step is rated as it is"

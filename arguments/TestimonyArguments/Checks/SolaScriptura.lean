@@ -3,6 +3,7 @@ import TestimonyArguments.Meanings.SolaScriptura
 import Testimony.Checks.Aif
 import Testimony.Checks.Conditions
 import Testimony.Checks.Fallacies
+import Testimony.Checks.Prose
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
@@ -48,6 +49,10 @@ Sola scriptura
 -/
 #guard_msgs in
 #check_fallacies under TestimonyArguments.SolaScriptura
+
+/-- info: each sentence calling a need unstated, borne out: 0 -/
+#guard_msgs in
+#check_prose under TestimonyArguments.SolaScriptura
 
 /-- info: every package has a model with its postulates: 40, and 0 undecided -/
 #guard_msgs in
