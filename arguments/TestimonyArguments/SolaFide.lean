@@ -53,9 +53,10 @@ the scholars cited. The checking adds something narrower, and harder to come by
 in a debate this old: if you grant these premises, this conclusion follows; if
 you deny that one, here is what you lose and what you keep.
 
-Scripture is quoted from the English Standard Version (ESV). Where a Greek or
-Hebrew word matters, it is given in brackets after the English. Three words
-recur throughout:
+Scripture is quoted from the English Standard Version (ESV), except where a
+quotation is marked (NET), for the NET Bible. Where a Greek or Hebrew word
+matters, it is given in brackets after the English. Four words recur
+throughout:
 
 - A **premise** is something a position takes as given: a verse, or a claim
   about what a word in it means.

@@ -215,8 +215,8 @@ Greek text says the same: the saying refers mainly to healing elsewhere in Luke,
 and is used here "in a case where physical healing is not involved". The rating
 is not `consensus`, because the same words mean "made you well" at Luke 8:48,
 17:19 and 18:42. One older lexicon, Thayer's, lists 7:50 with the healing uses
-without arguing it. It is not yet cited, and whether an unargued listing should
-lower the rating is an open question. A cited argument for the healing reading
+without arguing it, and whether an unargued listing should lower the rating is
+an open question. A cited argument for the healing reading
 would attack Luke's case and lower the rating.
 
 ### An objection built in, not heard
@@ -1157,9 +1157,8 @@ declare_dispute solaFideDispute := partyNode using solaFideDefs pruned rows 6
     , (.trentOnPaulsWord, .sanctification), (.sanctification, .trentOnPaulsWord) ]
   /-- **No position supports another** in this debate, in any of the 289 pairs. One
   position supports another when its conclusion gives the other a claim it rests
-  on. The critics' conclusion used to be one of Paul's premises. Now Paul's case
-  contains the critics' whole line (`paulineCase`), which is the closer relation
-  recorded below. The Reformed strands share a conclusion; that is agreement, not
+  on. Paul's case contains the critics' whole line (`paulineCase`), which is the
+  closer relation recorded below. The Reformed strands share a conclusion; that is agreement, not
   support (see `Testimony.Logic.Support`). Every answer is worked out and checked
   by machine. -/
   supports []
@@ -1301,7 +1300,7 @@ declare_verdict nothingForcedUnanswered for solaFideDispute :
   claim, so no rating breaks a tie.
 
   The two arguments about Paul's word, from how the word is used and from
-  Romans 4, used to prevail here. Both take the same step: from the courtroom
+  Romans 4, take the same step: from the courtroom
   sense of "justify" (δικαιόω), and the rule that a word means no more than its
   context requires, to "and so it does not mean renewal". That step is rated
   `disputed`, because a cited reader grants its starting points and denies its
@@ -1309,12 +1308,13 @@ declare_verdict nothingForcedUnanswered for solaFideDispute :
   but are truly called, and are, just" (Session VI, ch. 7), and Augustine gives
   the courtroom sense himself, "deemed, or reckoned as just" (*On the Spirit and
   the Letter* 26.45), beside "made righteous". So Trent, taken as a claim about
-  Paul's word, and the arguments about the word now defeat each other, and the
+  Paul's word, and the arguments about the word defeat each other, and the
   debate cannot choose between them.
 
   The tie leaves every position defensible, and none loses (`pauls_word_defensible`,
   `trent_on_pauls_word_defensible`). What would move the verdict is an argument
-  that answers Trent at that step from evidence both sides accept.
+  that answers Trent at that step from evidence both sides accept, such as a
+  reading of Romans 6:7 or 1 Corinthians 6:11, verses readers take both ways.
 
   Both sides are heard here at their strongest. Trent on Paul's word has, beside
   Augustine's explanation, Fitzmyer's two roads from the Greek: Romans 5:19, "the
@@ -1323,10 +1323,8 @@ declare_verdict nothingForcedUnanswered for solaFideDispute :
   Reformed answer to each: Hodge and Calvin read 5:19 as a standing, Ziesler
   holds that its adjective does not settle the verb, and Calvin that the renewal
   comes with the verdict and not from it (`lexicalCaseAnsweringTheGreek`). Every
-  one of those readings has a cited reader who denies it, so the new attacks are
-  ties too, and the verdict is the one the narrower positions gave. Romans 6:7
-  and 1 Corinthians 6:11, which readers also take both ways, are not yet
-  heard. -/
+  one of those readings has a cited reader who denies it, so those attacks are
+  ties too. -/
   proves @[headline] sola_fide_dispute_forces_nothing
 
 #print axioms sola_fide_dispute_forces_nothing

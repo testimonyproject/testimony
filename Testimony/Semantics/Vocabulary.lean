@@ -525,6 +525,11 @@ inductive Rel
   moves it. Aristotle's mover and moved, in one respect: a thing moved in one
   respect may move its mover in another, and that is another relation. -/
   | moves
+  /-- The first is the form of the second: what gives it its life and makes it
+  the kind of thing it is, as the soul is the form of the body. The schoolmen's
+  faith formed by charity (*fides caritate formata*) takes charity as the form
+  of the faith that justifies (Aquinas, *Summa theologiae* II-II q. 4 a. 3). -/
+  | formOf
 deriving DecidableEq, Repr
 
 /-- **How two different words are kin**, so that an argument may be tempted to

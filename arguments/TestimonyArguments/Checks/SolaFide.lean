@@ -61,6 +61,7 @@ Sola fide
   the same sense, both ways: stated or denied by 15; derives nothing
   one word, one voice: stated by 2; derives:
     energoumeneIsPassive excludes energoumeneIsMiddle
+  a necessary alternative: held by 1, used of a text or voice by 0; derives nothing
 -/
 #guard_msgs in
 #check_ontology under TestimonyArguments.SolaFide
@@ -68,7 +69,7 @@ Sola fide
 /--
 info: the fallacy checks, over every argument's lines, each named with its reader:
 Sola fide
-  lines: 110, read: 68, Scripture's own: 0
+  lines: 110, read: 71, Scripture's own: 0
   commit what they declare, as declared:
     bellarmineFormedFaithLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     bellarminePassiveLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
@@ -169,13 +170,13 @@ jamesDispute.finite:
 jesusWordsDispute.finite:
   hidden premises: 0; lines not read: 1
 reformationDispute.finite:
-  hidden premises: 0; lines not read: 13
+  hidden premises: 0; lines not read: 11
 reformersAnswerDispute.finite:
   hidden premises: 0; lines not read: 2
 solaFideDispute.finite:
   hidden premises: 0; lines not read: 6
 trentAnswersDispute.finite:
-  hidden premises: 0; lines not read: 2
+  hidden premises: 0; lines not read: 1
 -/
 #guard_msgs in
 #check_conditions under TestimonyArguments.SolaFide

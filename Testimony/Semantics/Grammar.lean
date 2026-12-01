@@ -98,7 +98,24 @@ inductive Term
   named, and of the kind its category says (`Testimony.Semantics.Upper`). The
   vocabulary's concepts are kinds; a case's evidence is about particulars. -/
   | particular (name : String) (kind : Category)
+  /-- **One or the other**: "the laver of regeneration, or the desire thereof"
+  (Trent, Session VI, ch. 4), taken as one thing that a relation is about, so
+  that "justification is not effected without baptism or its desire" says that
+  baptism-or-its-desire is necessary for justification. It is inclusive: whoever
+  has both has one or the other. Added for Trent's claim (`baptismOrItsDesire` in
+  sola fide), where neither alternative alone is held necessary, so the claim is
+  not "one of the two is necessary" but "the two together, as alternatives,
+  are"; what the alternatives commit a reader to is read by the definitions of
+  `Testimony.Ontology.Either`, and nothing else. -/
+  | either (a b : Term)
 deriving DecidableEq, Repr
+
+/-- The words a term uses, with where each is used: a word, or the words of
+each alternative. -/
+def Term.words : Term → List (Lexeme × Scope)
+  | .word w sc => [(w, sc)]
+  | .either a b => a.words ++ b.words
+  | .concept _ | .particular .. => []
 
 /-- A doctrinal content: a relation between two terms, or a combination of
 contents. -/
@@ -179,9 +196,7 @@ namespace Content
 
 /-- The words a content uses, with where each is used. -/
 def words : Content → List (Lexeme × Scope)
-  | .rel _ a b =>
-    (match a with | .word w sc => [(w, sc)] | _ => []) ++
-    (match b with | .word w sc => [(w, sc)] | _ => [])
+  | .rel _ a b => a.words ++ b.words
   | .not c => c.words
   | .both c d => c.words ++ d.words
 
@@ -301,6 +316,9 @@ abbrev cn (c : Concept) : Term := .concept c
 
 /-- A particular, of a stated kind. -/
 abbrev pt (name : String) (kind : Category) : Term := .particular name kind
+
+/-- One or the other of two terms (`Term.either`). -/
+abbrev alt (a b : Term) : Term := .either a b
 
 /-- A relation between two terms. -/
 abbrev rl (r : Rel) (a b : Term) : Content := .rel r a b
