@@ -269,7 +269,7 @@ def means : Claim → Statement
     .holds <| .both (rl .necessaryFor (cn .baptism) (cn .salvation))
       (.not (rl .sufficientFor (cn .desireForBaptism) (cn .salvation)))
   | .baptismOrItsDesire =>
-    .opaque "Trent VI.4: justification not without the laver, or the desire of it"
+    .holds (rl .necessaryFor (alt (cn .baptism) (cn .desireForBaptism)) (cn .justification))
   | .desireBringsFruitsWithoutTheSacrament =>
     .holds <| .both (rl .sufficientFor (cn .desireForBaptism) (cn .justification))
       (.not (rl .necessaryFor (cn .baptism) (cn .justification)))
@@ -578,32 +578,17 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and forty-one of the hundred and ninety-five are analysed.** Of
-the fifty-four that are not, two are the claims of the chapter on what was read in
-Paul before Trent: what the fathers wrote of faith alone, and justification with
-no prior work earning it. One is the chapter on faith working through love: that
-the Abraham of Romans 4 was already a believer. Seventeen are the claims of the
-chapter on the Reformation's case: thirteen texts its voices argue from, the
-schoolmen's faith formed by love, the Regensburg article's faith efficacious
-through love, Contarini's righteousness inherent in us, and the resting on
-Christ's righteousness given, which need words the vocabulary lacks: a form, an
-efficacy, an inherence and a resting on. Fifteen are the claims of the chapters on whether
-justification has degrees and on Abraham, whose content (a verdict's degrees, a
-covenant rite, a grant, a testing) the vocabulary cannot yet state. Three are the claims of
-the chapter on what forgiveness left unpaid that need a word the vocabulary
-lacks: Matthew 12:32's "in the age to come" (a time), David forgiven and his son
-dying (a story's outcome), and the early church's offerings for the dead (a
-practice, as against a teaching). Of the other
-sixteen, four are Pius XII's and Trent's claims about the Vulgate and one is the
-textual principle, whose content is a rule about texts and translations the
-vocabulary cannot yet state; the other eleven are the narrative texts of the thief
-and the tax collector, John 3:36's "whoever does not obey" and the Reformed reading
-of the obedience it requires, Galatians 1:6–9, Christ's command to baptise, Trent's
-"laver, or the desire thereof", Luke's law-observance, the texts that promise a
-reward, and 1 Peter 2:5 on sacrifices acceptable through Christ. Each needs a word
-the vocabulary lacks — a command, a curse, a disjunction, a story's outcome, a
-reward, acceptance, an opposite. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (145, 195) := by decide +kernel
+/-- **A hundred and forty-six of the hundred and ninety-five are analysed.** The
+forty-nine that are not each wait on something the grammar of meanings cannot
+yet say: one person or one event as the subject of a claim (Abraham believing,
+the thief promised paradise, the tax collector going home justified), a degree
+or a "no one" (Romans 3:10), a text's authority (the Vulgate's), a command, a
+curse, a reward, a time ("in the age to come"), a practice, and the words of
+the Reformation chapter: a form, an efficacy, an inherence and a resting on.
+Trent's "without the laver of regeneration, or the desire thereof" is read as
+one alternative held necessary (`Term.either`), which says nothing of baptism
+or its desire alone. -/
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (146, 195) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
