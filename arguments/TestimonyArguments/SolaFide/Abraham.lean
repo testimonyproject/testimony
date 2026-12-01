@@ -7,33 +7,34 @@ import TestimonyArguments.SolaFide.James
 Paul's chief witness for justification by faith is not a verse of his own but a
 sentence from the story of Abraham:
 
-> "And he believed the LORD, and he counted it to him as righteousness" (Genesis
-> 15:6).
+> "Abram believed the Lord, and the Lord credited it as righteousness to him"
+> (Genesis 15:6).
 
-Paul quotes it in Romans 4 and in Galatians 3. And he presses a point of
-timing:
+Paul quotes it in Romans 4 and in Galatians 3. Paul's verb, λογίζομαι
+("credit" in the NET, "count" in the LSB), is the one this chapter means when it
+speaks of Abraham being counted righteous. Paul presses a point of timing:
 
-> "How then was it counted to him? Was it before or after he had been
-> circumcised? It was not after, but before he was circumcised" (Romans 4:10).
+> "How then was it credited to him? Was he circumcised at the time, or not? No,
+> he was not circumcised but uncircumcised!" (Romans 4:10).
 
 ## What happens next in Genesis 15
 
 The rest of the chapter is a covenant ceremony, and it is a strange one. God
 tells Abram to cut animals in two and lay the halves opposite each other. Then:
 
-> "As the sun was going down, a deep sleep fell on Abram. And behold, dreadful
-> and great darkness fell upon him" (Genesis 15:12).
+> "When the sun went down, Abram fell sound asleep, and great terror overwhelmed
+> him" (Genesis 15:12).
 
-> "When the sun had gone down and it was dark, behold, a smoking fire pot and a
-> flaming torch passed between these pieces" (Genesis 15:17).
+> "When the sun had gone down and it was dark, a smoking firepot with a flaming
+> torch passed between the animal parts" (Genesis 15:17).
 
 Jeremiah shows what walking between the pieces meant. Those who broke a covenant
-would be made "like the calf that they cut in two and passed between its parts"
+would be made "like the calf they cut in two and passed between its pieces"
 (Jeremiah 34:18): whoever passed through called that fate down on himself if he
 broke his word. In Genesis 15 only the fire and the torch pass through, and Abram
-is asleep. The letter to the Hebrews draws the conclusion: "when God made a
-promise to Abraham, since he had no one greater by whom to swear, he swore by
-himself" (Hebrews 6:13).
+is asleep. The letter to the Hebrews draws the conclusion: "when God made his
+promise to Abraham, since he could swear by no one greater, he swore by himself"
+(Hebrews 6:13).
 
 On this reading the covenant binds God alone, and nothing Abram does is a
 condition of the promise that was counted to him. Reformed readers of the
@@ -57,11 +58,11 @@ test whether Weinfeld's reason reaches the step.
 Genesis does not stop at chapter 15. When Abraham has offered Isaac, the angel
 of the LORD says:
 
-> "By myself I have sworn, declares the LORD, because you have done this and
-> have not withheld your son, your only son, I will surely bless you"
+> "I solemnly swear by my own name, decrees the Lord, that because you have done
+> this and have not withheld your son, your only son, I will indeed bless you"
 > (Genesis 22:16–17).
 
-And to Isaac: the blessing comes "because Abraham obeyed my voice and kept my
+And to Isaac: the blessing comes "because Abraham obeyed me and kept my
 charge, my commandments, my statutes, and my laws" (Genesis 26:5).
 
 Jewish writers before Paul read Genesis 15:6 in the light of Genesis 22.
@@ -74,8 +75,8 @@ Sirach says that "when tested [he] was found loyal" (44:20). The same
 translation cross-refers the first to Genesis 15:6 and to Genesis 22, and
 glosses the second as "Abraham's willingness to sacrifice his son Isaac". On this reading the
 righteousness counted to Abraham is tied to his obedience under testing. James
-draws on the same story: Abraham was "justified by works when he offered up his
-son Isaac on the altar" (James 2:21).
+draws on the same story: Abraham was "justified by works when he offered Isaac his
+son on the altar" (James 2:21).
 
 These are not books of the Protestant canon, and nothing here treats them as
 Scripture. They are witnesses to how Abraham was read in Paul's day, which is
@@ -87,7 +88,7 @@ Set Weinfeld's argument out step by step:
 
 - the covenant of Genesis 15 is a royal grant, one-sided;
 - a grant rewarded loyalty already shown;
-- the blessing came "because you have obeyed my voice" (Genesis 22:18; 26:5);
+- the blessing came "because you have obeyed me" (Genesis 22:18; 26:5);
 - so the grant to Abraham rewarded his obedience.
 
 Every line may be true, and the step from Genesis 15 still stands. The step is
@@ -127,10 +128,11 @@ the step, and it is an argument and not a bare disagreement
 But Genesis reads otherwise, and in plain words. It counts Abram's believing at
 15:6:
 
-> "And he believed the LORD, and he counted it to him as righteousness"
+> "Abram believed the Lord, and the Lord credited it as righteousness to him"
 > (Genesis 15:6).
 
-And it places the testing later: "After these things God tested Abraham"
+And it places the testing later: "Some time after these things God tested
+Abraham"
 (Genesis 22:1). The counting came first, decades before Mount Moriah. In
 between, Abraham and Sarah took matters into their own hands with Hagar
 (Genesis 16), and God still confirmed the covenant to him (Genesis 17). Paul
@@ -144,8 +146,8 @@ reading 1 Maccabees gives Genesis 15:6 is refuted by what Genesis reads, and wit
 it struck, 1 Maccabees no longer dissents from the step
 (`genesis_strikes_the_maccabees_reading`). What remains true in it is that
 Abraham was found faithful when tested. James says the same, and calls that
-testing the fulfilment of the earlier verse: "and the Scripture was fulfilled
-that says, 'Abraham believed God, and it was counted to him as righteousness'"
+testing the fulfilment of the earlier verse: "And the scripture was fulfilled
+that says, 'Now Abraham believed God and it was counted to him for righteousness'"
 (James 2:23).
 
 ## What the checking finds
@@ -394,7 +396,7 @@ theorem genesis_leaves_abraham_open :
 
 /-- **If justification has no degrees, James's "justified" at Genesis 22 is not an
 increase.** On the Reformed position on degrees, Abraham's being "justified by
-works when he offered up his son Isaac" (James 2:21) cannot mean the increase of
+works when he offered Isaac his son" (James 2:21) cannot mean the increase of
 the justice he already had. That leaves the Reformed reading of James's word,
 "shown to be righteous". The position that justification has no degrees rests on
 the Reformed definition, which Trent denies (`degrees_turn_on_the_definition`),

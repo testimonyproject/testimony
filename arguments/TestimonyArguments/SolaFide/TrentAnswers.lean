@@ -179,8 +179,8 @@ def councilBaptismStep : Source :=
   , confidence := .disputed }
 
 /-- **Baptism, the instrumental cause, as the council taught it.** Jesus said,
-"unless one is born of water and the Spirit, he cannot enter the kingdom of God"
-(John 3:5), and the council reads it so that justification "cannot be effected,
+"unless a person is born of water and spirit, he cannot enter the kingdom of
+God" (John 3:5), and the council reads it so that justification "cannot be effected,
 without the laver of regeneration, or the desire thereof" (ch. 4). So "the
 instrumental cause is the sacrament of baptism, which is the sacrament of faith"
 (ch. 7). -/

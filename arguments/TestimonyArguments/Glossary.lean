@@ -287,6 +287,11 @@ def glossary : List Gloss :=
   , gloss "ἔργον"
       [ cite "work" lsb (.sectionRef "John 6:29")
       , cite "deed" netBible (.sectionRef "John 6:29") ]
+  , gloss "τὸ ἔργον τοῦ θεοῦ"
+      [ cite "the deed God requires" netBible (.sectionRef "John 6:29")
+      , propose "the work of God"
+          ("The library's word-for-word rendering of the phrase, the noun with its " ++
+           "article, “the work”, and the genitive, “of God”.") ]
   , gloss "ἐξ ἔργων"
       [ cite "by works" netBible (.sectionRef "James 2:24")
       , propose "out of works"

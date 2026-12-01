@@ -4,8 +4,9 @@ import Testimony.Semantics.Rebuttal
 /-!
 # Two answers to Bellarmine on Galatians 5:6, each checked against his reading
 
-Paul writes that "in Christ Jesus neither circumcision nor uncircumcision counts
-for anything, but only faith working through love" (Galatians 5:6). Bellarmine
+Paul writes that "in Christ Jesus neither circumcision nor uncircumcision carries
+any weight—the only thing that matters is faith working through love" (Galatians
+5:6). Bellarmine
 read the verse as love moving faith: faith "is driven and moved … by love", as
 the body is moved by the soul (*De justificatione* II.4, p. 218), and the Rheims
 New Testament of 1582 says the same in its note on the verse. Two answers are

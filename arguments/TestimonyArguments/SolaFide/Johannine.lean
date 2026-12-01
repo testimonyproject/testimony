@@ -399,14 +399,15 @@ def whyLutherAnswersAquinas : Because lutherOnGalatians thomistOnJohn :=
     (by decide +kernel)
   |>.ratedByLine lutherLine rfl (by simp [lutherOnGalatians, solaFideDefs, Line.asPackage])
 
-/-! ### John 3:36: "whoever does not obey the Son"
+/-! ### John 3:36: "the one who rejects the Son"
 
 Earlier in the Gospel, John sets two words side by side:
 
-> "Whoever believes in the Son has eternal life; whoever does not obey the Son
-> shall not see life, but the wrath of God remains on him" (John 3:36).
+> "The one who believes in the Son has eternal life. The one who rejects the Son
+> will not see life, but God's wrath remains on him" (John 3:36).
 
-The verse sets *not obeying* against *believing*. Does believing, in John,
+The word the NET renders "rejects", ὁ ἀπειθῶν, the LSB renders "does not obey".
+So the verse sets *not obeying* against *believing*. Does believing, in John,
 include obeying? And if it does, can faith alone be what saves? The record
 points two ways, one on the word and one on the doctrine.
 
@@ -474,8 +475,8 @@ def chrysostomOnJohnThreeThirtySix : Source :=
   , tradition := .easternOrthodox
   , confidence := .disputed }
 
-/-- **Chrysostom's line.** From "whoever does not obey the Son shall not see
-life" (John 3:36) and "not everyone who says to me, 'Lord, Lord'" (Matthew
+/-- **Chrysostom's line.** From "the one who rejects [does not obey] the Son
+will not see life" (John 3:36) and "not everyone who says to me, 'Lord, Lord'" (Matthew
 7:21) to the conclusion that believing does not suffice without a right life. -/
 @[solaFideDefs]
 def chrysostomLine : Line Claim :=
