@@ -96,6 +96,9 @@ inductive Lexeme
   | pistisChristou
   /-- πιστεύω, to believe. -/
   | pisteuo
+  /-- ἀπειθέω, to disobey, to refuse to believe: in John 3:36, "whoever does not obey the Son"
+  (ὁ ἀπειθῶν, "rejects" in the NET). -/
+  | apeitheo
   /-- σῴζω, to save, or to heal. -/
   | sozo
   /-- λογίζομαι, to reckon, to count. -/

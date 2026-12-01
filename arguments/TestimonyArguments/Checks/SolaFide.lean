@@ -67,7 +67,7 @@ Sola fide
 /--
 info: the fallacy checks, over every argument's lines, each named with its reader:
 Sola fide
-  lines: 110, read: 71, Scripture's own: 0
+  lines: 110, read: 73, Scripture's own: 0
   commit what they declare, as declared:
     bellarmineFormedFaithLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     bellarminePassiveLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
@@ -168,7 +168,7 @@ reformationDispute.finite:
 reformersAnswerDispute.finite:
   hidden premises: 0; lines not read: 2
 solaFideDispute.finite:
-  hidden premises: 0; lines not read: 6
+  hidden premises: 0; lines not read: 4
 trentAnswersDispute.finite:
   hidden premises: 0; lines not read: 1
 -/
