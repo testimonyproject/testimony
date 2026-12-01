@@ -177,7 +177,7 @@ def fallacyReport (α : Type) [HasMeanings α] [HasSources α] [Repr α] [Decida
   let attributing := moves.filterMap fun (n, m) =>
     match m.attributed (recordFor n) with
     | [] => none
-    | as => some (n ++ ": " ++ "; ".intercalate (as.map fun (a, st) =>
+    | as => some (n ++ ": " ++ ";\n        ".intercalate (as.map fun (a, st) =>
         ((a.voice?.map atomName).getD "?") ++ ", " ++ standing st))
   let strawMen := moves.filterMap fun (n, m) =>
     if (m.strawMen (recordFor n)).isEmpty then none else some n

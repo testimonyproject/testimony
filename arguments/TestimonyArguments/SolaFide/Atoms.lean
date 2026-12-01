@@ -247,6 +247,14 @@ inductive Claim
   (*iustificare*) that way after him. This is a claim about what Augustine wrote
   and what the tradition received, not about what Paul meant. -/
   | augustineReadsJustifyAsMakeRighteous
+  /-- Aquinas, writing in the Latin West eight centuries after Augustine, takes
+  justification as a change in the one justified: "justification implies a
+  transmutation from the state of injustice to the aforesaid state of justice"
+  (*Summa theologiae* I–II q. 113 a. 1). So the Latin West read "justify"
+  (*iustificare*) as "make righteous", in words of its own and not only
+  Augustine's. A claim about what the tradition held, recorded from one of its
+  own teachers, not about what Paul meant. -/
+  | latinWestReadJustifyAsAChange
   /-- Romans 4:6–8 says that David speaks of the blessing of the one to whom God
   counts righteousness apart from works: "Blessed are those whose lawless deeds
   are forgiven, and whose sins are covered; blessed is the man against whom the
