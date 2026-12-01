@@ -229,6 +229,18 @@ inductive Axiom
   | sameSenseBothWays
   /-- A token of the text in one voice is in no other: a form has one parsing. -/
   | oneVoice
+  /-- **An alternative that is not necessary has no necessary part.** Whatever is
+  necessary for a thing makes necessary every alternative it is one of: if
+  baptism were necessary for justification, so would be baptism or its desire.
+  Read the other way round, which is the way the reasoner can read it from one
+  literal: to deny that baptism-or-its-desire is necessary is to deny that
+  baptism is, and that its desire is (`Term.either`). -/
+  | necessaryEither
+  /-- **An alternative that suffices has parts that suffice.** If baptism or its
+  desire suffices for a thing, each does: whichever of the two one has, one has
+  the alternative. Not the converse from one literal: that baptism alone
+  suffices says nothing of an alternative no one named (`Term.either`). -/
+  | sufficientEither
 deriving DecidableEq, Repr
 
 /-- **A definition**: what one of the vocabulary's words commits its reader to,
@@ -262,6 +274,10 @@ def yields : Axiom → Lit → List Lit
   | .asymmetric r, ⟨true, .rel r' a b⟩ => if r' = r then [⟨false, .rel r b a⟩] else []
   | .inUsage, ⟨true, .means w (.passageOf v _) s⟩ => [⟨true, .means w (.usage v) s⟩]
   | .sameSenseBothWays, ⟨pos, .sameSense w a b⟩ => [⟨pos, .sameSense w b a⟩]
+  | .necessaryEither, ⟨false, .rel .necessaryFor (.either a b) c⟩ =>
+    [⟨false, .rel .necessaryFor a c⟩, ⟨false, .rel .necessaryFor b c⟩]
+  | .sufficientEither, ⟨true, .rel .sufficientFor (.either a b) c⟩ =>
+    [⟨true, .rel .sufficientFor a c⟩, ⟨true, .rel .sufficientFor b c⟩]
   | .oneVoice, ⟨true, .parses w t v⟩ =>
     ([.active, .middle, .passive] : List Testimony.Corpus.Greek.GreekVoice).filterMap fun v' =>
       if v' = v then none else some ⟨false, .parses w t v'⟩
@@ -271,6 +287,8 @@ def yields : Axiom → Lit → List Lit
 def rels : Axiom → List Rel
   | .implies r s | .denies r s | .only r s => [r, s]
   | .functional r | .asymmetric r => [r]
+  | .necessaryEither => [.necessaryFor]
+  | .sufficientEither => [.sufficientFor]
   | .inUsage | .sameSenseBothWays | .oneVoice => []
 
 /-- Whether two literals clash under one definition: for **only**, two
