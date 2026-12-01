@@ -11,6 +11,7 @@ import TestimonyArguments.SolaFide.Hearings
 import TestimonyArguments.SolaFide.BeforeTrent
 import TestimonyArguments.SolaFide.WhatForgivenessLeft
 import TestimonyArguments.SolaFide.FaithAndCharity
+import TestimonyArguments.SolaFide.Rebuttals
 import TestimonyArguments.SolaFide.Reformation
 import TestimonyArguments.SolaFide.TrentAnswers
 import TestimonyArguments.SolaFide.ReformersAnswer

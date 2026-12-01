@@ -665,6 +665,9 @@ inductive Item (α : Type)
   /-- A claim refuted by what a text reads: the claim, what the text reads, and
   its citation. -/
   | refutation (decl doc : String) (claim : α) (reads : String) (reading : Source)
+  /-- A rebuttal (`Testimony.Semantics.Rebuttal`): the reading it answers, who reads it so,
+  the claim given as the reason if the reason is a claim, and the reason in words. -/
+  | rebuttal (decl doc readBy : String) (reading : α) (reason : Option α) (why : String)
   /-- Words of the Greek New Testament: where they stand, and the words. -/
   | greek (decl doc : String) (place : String) (words : List String)
   /-- A source that takes its rating where it is used (`Confidence → Source`):
@@ -738,6 +741,7 @@ def atoms [DecidableEq α] : Item α → List α
   | .package _ _ pkg => pkg.atoms
   | .fromLine _ _ _ pkg => pkg.atoms
   | .refutation _ _ a _ _ => [a]
+  | .rebuttal _ _ _ a r _ => a :: r.toList
   | .dilemmaReading _ _ _ φ _ => atomsOf φ
   | .contested _ _ _ _ φ => atomsOf φ
   | .result _ _ st _ => st.atoms
