@@ -15,3 +15,9 @@ benchmark = "checks: AIF, every dispute"
 metric = "time"
 up_to = 0.09
 reason = "The same two postulates, carried into every sola fide dispute's AIF graph; CI measured +5.5%"
+
+[[accept]]
+benchmark = "checks: refutations survive their postulates"
+metric = "time"
+up_to = 0.09
+reason = "The same two postulates, carried into every refuted sola fide package the check rereads; CI measured +5.3%"
