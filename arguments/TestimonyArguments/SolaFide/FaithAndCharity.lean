@@ -799,7 +799,7 @@ declare_bundle faithAndCharityExchange in faithAndCharityDispute.finite where
   The Rheims note denies that charity is faith's instrument, but its denial rests
   on the refuted claim that love moves faith, so the reading defeats the note and
   the note cannot defeat it back. -/
-  turn CharityParty.means answers CharityParty.rheims
+  turn CharityParty.means answers CharityParty.rheims proposed
 
 /-- The reading on which Trent, Aquinas and Bellarmine hold together: the faith
 that justifies is formed by charity, ἐνεργουμένη ("working" or "made operative") is passive and love
