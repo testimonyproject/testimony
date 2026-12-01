@@ -1,0 +1,5 @@
+[[accept]]
+benchmark = "checks: ontology"
+metric = "time"
+up_to = 0.10
+reason = "The ontology check now reads two more sola fide meanings (Galatians 5:6 under both its names) and compares every pair of read meanings for the same statement, which it did not do before; CI measured +6.0% and +6.4%"
