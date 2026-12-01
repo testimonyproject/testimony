@@ -10,6 +10,8 @@
   var LINKS = [
     { label: "Discord", title: "Talk with readers and contributors on Discord",
       href: "https://discord.gg/fHZwcq58b8" },
+    { label: "YouTube", title: "Watch the Testimony channel on YouTube",
+      href: "https://www.youtube.com/@testimony-project" },
   ];
 
   function addLinks() {
