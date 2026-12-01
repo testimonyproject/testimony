@@ -8,6 +8,7 @@ import Testimony.Logic.Map
 import Testimony.Logic.Burden
 import Testimony.Logic.Bundle
 import Testimony.Logic.Credibility
+import Testimony.Semantics.Rebuttal
 import Testimony.Logic.Latex
 import Testimony.Logic.Markdown
 import Testimony.Logic.Symbols
@@ -783,6 +784,9 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
           else if headIs ``Logic.Refutation then
             `(Logic.Page.Item.refutation $(quote dname) $(quote doc) $(mkIdent n).claim
                 $(mkIdent n).reads $(mkIdent n).reading)
+          else if headIs ``Semantics.Rebuttal then
+            `(Logic.Page.Item.rebuttal $(quote dname) $(quote doc) $(mkIdent n).readBy
+                $(mkIdent n).reading $(mkIdent n).grounds.reason $(mkIdent n).grounds.why)
           else if headIs ``List &&
               (info.type.getAppArgs[0]?.any fun a => a.constName? == some ``Corpus.Greek.Token) then
             `(Logic.Page.Item.greek $(quote dname) $(quote doc)

@@ -812,6 +812,20 @@ def refutationWords [DecidableEq α] (n : Numbering α) (a : α) (reads : String
      | none => "") ++
     ". What the text reads: " ++ escape reads ++ "." ++ sourceWords s
 
+/-- **A rebuttal, in words**: the reading it answers, who reads it so, and why it is wrong:
+the claim that rules it out, or the reason in words. -/
+def rebuttalWords [DecidableEq α] (n : Numbering α) (readBy : String) (a : α) (r : Option α)
+    (why : String) : String :=
+  let claimed (x : α) := match n.cite with
+    | some cite => claimWords n cite x false
+    | none => ""
+  "\\par\\smallskip\\noindent The reading answered: " ++ claimed a ++ ", read so by " ++
+    escape readBy ++ ". Why it is wrong: " ++
+    (match r with
+     | some x => "the claim " ++ claimed x ++ " rules it out"
+     | none => escape why) ++
+    ". The library checks, when it is built, that the reason rules the reading out.\n"
+
 /-- **A rule written as a table, in words**: a table with a column for each
 input and one for whether the rule allows the row. -/
 def truthTableWords (inputs : List String) (rowsOf : List (List Bool × Bool)) : String :=
@@ -1328,6 +1342,7 @@ def item [DecidableEq α] (n : Numbering α) : Page.Item α → String
         nameList assessed ++
       "\\noindent The steps their dissents are rated against:\n" ++ nameList steps
   | .refutation d doc a reads s => declLabel d "" ++ prose doc ++ refutationWords n a reads s
+  | .rebuttal d doc readBy a r why => declLabel d "" ++ prose doc ++ rebuttalWords n readBy a r why
   | .greek d doc place words =>
       declLabel d "" ++ prose doc ++
       "\\par\\smallskip\\noindent " ++ escape place ++ " in the SBL Greek New Testament: " ++

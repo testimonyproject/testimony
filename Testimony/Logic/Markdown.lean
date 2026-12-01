@@ -861,6 +861,15 @@ def item [DecidableEq α] (order : List α) (cite : Option (α → AtomMeta)) :
         inlineMath (varLink (order.idxOf a)) ++
         (match cite with | some c => " " ++ escape (c a).label | none => "") ++
         ". What the text reads: " ++ escape reads ++ ". " ++ sourceWords src
+  | .rebuttal d doc readBy a r why =>
+      let claimed (x : α) := inlineMath (varLink (order.idxOf x)) ++
+        (match cite with | some c => " " ++ escape (c x).label | none => "")
+      declLabel d "" ++ "\n" ++ doc ++ "\n\nThe reading answered: " ++ claimed a ++
+        ", read so by " ++ escape readBy ++ ". Why it is wrong: " ++
+        (match r with
+         | some x => "the claim " ++ claimed x ++ " rules it out"
+         | none => escape why) ++
+        ". The library checks, when it is built, that the reason rules the reading out.\n"
   | .greek d doc place words =>
       declLabel d "" ++ "\n" ++ doc ++ "\n\n" ++ escape place ++
         " in the SBL Greek New Testament: " ++ escape (" ".intercalate words) ++ "\n"

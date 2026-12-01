@@ -61,6 +61,20 @@ def rules (g : Grounds α) (a : α) : Bool :=
   | .againstUsage => (HasMeanings.means a).againstUsage
   | .misreadsTheGreek => (HasMeanings.means a).misreads
 
+omit [HasMeanings α] in
+/-- The claim given as the reason, if the reason is a claim. -/
+def reason : Grounds α → Option α
+  | .excludedBy r => some r
+  | _ => none
+
+omit [HasMeanings α] in
+/-- Why the reading is wrong, in words for a reader, when the reason is not a claim. -/
+def why : Grounds α → String
+  | .excludedBy _ => "another claim rules it out"
+  | .againstUsage => "it names, as at work in the verb, what the author never names as at work \
+      in it wherever the spelling of another use makes the verb active"
+  | .misreadsTheGreek => "it puts the Greek word in a voice its spelling rules out"
+
 /-- The reason in a few words, for a report. -/
 def describe [Repr α] : Grounds α → String
   | .excludedBy r => "excluded by " ++ ((reprStr r).splitOn ".").getLast!
