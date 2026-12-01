@@ -91,24 +91,24 @@ roads (`Testimony.Semantics.Fallacy`).
   both. The road from the word's usage draws on Titus 3:5–7, so it needs
   "justified" there to be Paul's word in Paul's sense. The road through Romans 4
   explains "count" in 4:5 by "count" in 4:8, so it needs that word to keep its
-  sense through the passage. The equivocation check found both needs left
-  unstated. Each line now states its need as a premise, with the source it
-  rests on (`titus3_7UsesDikaioAsPaul`, `romans4CountKeepsItsSense`), so a
-  reader can deny it in the open. One need is still unstated: the road through
-  Romans 4 also needs "works" (ἔργα) in 4:4–5, "the one who works", to mean
-  what it means in 4:6, "apart from works". Until a premise says so, that road
-  holds only on that condition.
+  sense through the passage, and it needs "works" (ἔργα) in 4:4–5, "the one who
+  works", to mean what it means in 4:6, "apart from works". Each line states
+  each need as a premise, with the source it rests on (`titus3_7UsesDikaioAsPaul`,
+  `romans4CountKeepsItsSense`, `romans4WorksKeepsItsSense`), so a reader can
+  deny it in the open, and the equivocation check finds nothing left to state.
 - **Is one word read by another?** Two roads move from one word to a kindred
   one. Fitzmyer's moves from the adjective in Romans 5:19 to the verb, and it
   states the move as a reading of its own (`fitzmyerBridgeLine`), so the check
   finds it granted. Trent's moves from the Latin *iustificare* to the Greek
-  δικαιόω, and it does not state the move. The check reports it unstated. No
-  premise is added for Trent here, because no cited reader argues that the
-  Latin word carries the Greek one's sense. The Council received the Vulgate as
-  authentic, and Pius XII explained that its authority is "juridical", a matter
-  of the Church's approval and not a claim about the original wording (see the
-  chapter on the Vulgate). So Trent's road holds only on the condition that the
-  Latin word means what Paul's does.
+  δικαιόω, and it too states the move as a premise of its own: that the Latin
+  word, as the Latin West read it ("to be made just"), bears the sense of Paul's
+  Greek (`latinWordBearsPaulsSense`). The premise is cited to Trent's chapters 7
+  and 8 and rated `disputed`, because Melanchthon and Calvin read the same verses
+  and deny that the Greek means "made just". It is not borne by the Vulgate's
+  authority: the Council received the Vulgate as authentic, and Pius XII
+  explained that its authority is "juridical", a matter of the Church's approval
+  and not a claim about the original wording (see the chapter on the Vulgate).
+  So Trent's road holds on that premise, and a reader can deny it in the open.
 - **Does a line cite a voice for one reading and leave out another?** Trent's
   line cites Augustine for "make righteous", and the record bears it out: he
   wrote that "justified" means "made just" (*On the Spirit and the Letter*

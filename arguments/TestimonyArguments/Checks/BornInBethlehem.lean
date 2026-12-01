@@ -2,6 +2,7 @@ import TestimonyArguments.BornInBethlehem
 import TestimonyArguments.Meanings.BornInBethlehem
 import Testimony.Checks.Aif
 import Testimony.Checks.Fallacies
+import Testimony.Checks.Prose
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
@@ -44,6 +45,10 @@ Born in Bethlehem — Micah 5:2
 -/
 #guard_msgs in
 #check_fallacies under TestimonyArguments.BornInBethlehem
+
+/-- info: each sentence calling a need unstated, borne out: 0 -/
+#guard_msgs in
+#check_prose under TestimonyArguments.BornInBethlehem
 
 /-- info: every package has a model with its postulates: 2, and 0 undecided -/
 #guard_msgs in
