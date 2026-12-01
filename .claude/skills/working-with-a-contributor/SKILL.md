@@ -39,7 +39,7 @@ do not know, and carry on with the rest. Never ask one question per turn.
 
 If they quote a verse from the King James Version themselves, or from a
 translation the library does not use, quote it instead from the one the
-argument uses (the NET, LSB or NRSV, else the ESV or NIV;
+argument uses (the NET, LSB or NRSV, else the NIV;
 `docs/src/writing-for-readers.md`). When the claim rests on a word, read the
 verse back to them in the new wording with the claims, and ask whether it still
 says what they meant: a change of translation can move a claim as surely as a
@@ -76,8 +76,23 @@ section the person cited.)
 One sentence a claim, each with its source and rating, the disputed one marked,
 the rival named with its source. Wait for a yes. This is the only step in the
 procedure that should block the work, because a claim that is subtly wrong
-here is wrong in everything proved from it, and no gate in the build can catch
-it. Everything after it you can do and then report.
+here is wrong in everything proved from it. The checks compare claims with each
+other, not a claim with the page it came from, so a claim that misreads its
+source is the one failure no gate in the build can catch. Everything after it
+you can do and then report.
+
+Two habits keep the read-back honest:
+
+- **Write every "if" in its speaker's direction, in words.** "No one is
+  justified without faith" and "whoever believes is justified" are different
+  claims, and an arrow hides which is which. Give the sentence as its holder
+  says it; a formula, if you show one at all, comes after it, with its
+  direction spelled out ("so: if justified, then a believer").
+- **Assert nothing the text does not record.** If Luke does not say what the
+  thief desired, no claim says he desired baptism or that he did not. Leave the
+  question open, say so, and let the table or the dispute show both cases.
+  Filling the gap is an argument from silence, and it is ours, not the
+  source's.
 
 ### 3. Do the mechanics yourself
 

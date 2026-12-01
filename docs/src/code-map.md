@@ -73,6 +73,7 @@ docstring is the manual; read that before the code.
 | How is a dispute declared with its verdicts? | `Testimony/Logic/Declare.lean` |
 | Who defeats whom, and why? | `Testimony/Logic/Dispute.lean`, then `Testimony/Logic/Horn.lean` only if a cell fails |
 | How do I set a claim out as a truth table, every row checked? | `Testimony/Logic/TruthTable.lean` |
+| Which positions agree, which conflict, and at which row do they part? | `Testimony/Logic/Positions.lean`, run by `Testimony/Checks/Standings.lean` |
 | Where do two positions part? | `Testimony/Logic/Because.lean` |
 | What must an opponent give up? | `Testimony/Logic/Burden.lean` |
 | How is every reading of a claim answered? | `Testimony/Logic/Dilemma.lean` |

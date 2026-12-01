@@ -51,10 +51,14 @@ against it. Report:
 6. **Prose that disagrees with a result**: a paragraph describing a verdict,
    a count of strands or parties, or a rating that the theorems on the page no
    longer state. Check names and numbers against the theorems.
+7. **A table its prose misreads**: a paragraph naming a row the table does not
+   have, or giving a row a verdict its cells do not show; a test written in a
+   direction its holder did not state ("faith only if justified" for "no one is
+   justified without faith"); a test that asserts what its text leaves unsaid.
 
 **Last, as an editor.** Read the section aloud in your head. Report:
 
-7. **Prose that sounds generated**, using the habits listed in
+8. **Prose that sounds generated**, using the habits listed in
    `.claude/skills/removing-ai-tells/SKILL.md`: a bold label opening paragraph
    after paragraph, runs of sentences of the same length, the same frame for
    every result, announcing ("A reader asks", "This section"), "not X but Y"

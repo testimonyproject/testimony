@@ -33,6 +33,11 @@ split the question into two tables. For each term write:
 - the column heading in words ("Believes");
 - the letter the formulas use ("B").
 
+Leave a term open when the texts do not record it. Luke does not say whether the thief desired
+baptism, so no test fixes that term for him: the table shows both cases, and the prose says which
+positions need which. A test that settles what the text leaves unsaid is an argument from silence,
+and it is the encoder's, not the source's.
+
 Split a term when the texts treat it at two times or in two senses. Works are asked twice in
 `faithTable`, at first and afterwards, because every example Scripture gives believes first and
 acts after; one column would have to strike Abraham or leave James out. A term that the argument
@@ -55,13 +60,21 @@ each one its holders and rivals use, as a formula over the terms:
 - **the rival's form**, from the rival's own words: Trent's "faith is required but does not
   suffice" is `J → B` with `B → J` denied, a different column, not a different table.
 
+Write each construction first as the sentence its holder says, in its holder's direction, and
+only then as a formula. "No one is justified without faith" is `J → B`; "whoever believes is
+justified" is `B → J`. Trent's "not without the laver of regeneration, or the desire thereof" is
+said as `¬(W ∨ D) → ¬J`; give that, then its equivalent `J → (W ∨ D)`, and say they are the same
+claim. A reader shown the arrow alone reads it backwards as often as not, and a theologian checking
+the column needs the words to check it against.
+
 Each construction is a column. Decide for each whether it is a **test** (what a text or reader
 asserts, cited and rated) or a statement that **follows** (what the argument says the tests give,
 needing no source because the table is its proof).
 
 ## 3 — Set the texts as tests
 
-Each test has a label (①, ②, ③), its words, its formula and its `Source`: the passages, who reads
+Each test has a label (①, ②, ③), its words (the sentence, in its holder's direction), its
+formula and its `Source`: the passages, who reads
 them so, the tradition and the rating, exactly as a premise is cited. A test no reader draws is a
 `Reference.proposal` with its rationale. Rate it by the rule; a test a cited reader denies is
 `disputed`, and the prose says who denies it and why.
@@ -111,6 +124,10 @@ Tables can be drawn from existing work, and should be:
   out, beside the horns;
 - **from a `Because`**: the crux and the core of the rival are columns; the rows where the core
   holds are struck by the crux.
+- **from several positions over the same terms**: each position is its own set of tests. Which
+  positions can hold together, and at which row they part, is a question for every argument, so
+  it is answered by a library feature, built with `building-a-core-feature`, not by a table
+  drawn by hand in one argument.
 
 When the terms are claims of an argument, give each term its meaning first (`encoding-meanings`),
 so the table's columns are the claims the rest of the library reads.
@@ -119,6 +136,8 @@ so the table's columns are the claims the rest of the library reads.
 
 - [ ] Three to five terms about one subject, each a sentence, a heading and a letter.
 - [ ] Every construction its holders and rivals use, kept in their form; equivalents shown.
+- [ ] Every test's words are its holder's sentence, in its holder's direction, before the arrow.
+- [ ] No test fixes a term the texts leave unrecorded; such a term is shown both ways.
 - [ ] Tests cited and rated; proposals marked; what follows needs no source.
 - [ ] `Checked` by `decide +kernel`; an allowed row named and proved; strikes attributed with
       `firstTests`.

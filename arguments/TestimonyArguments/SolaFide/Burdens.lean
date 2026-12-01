@@ -100,13 +100,15 @@ roads (`Testimony.Semantics.Fallacy`).
   one. Fitzmyer's moves from the adjective in Romans 5:19 to the verb, and it
   states the move as a reading of its own (`fitzmyerBridgeLine`), so the check
   finds it granted. Trent's moves from the Latin *iustificare* to the Greek
-  δικαιόω, and it does not state the move. The check reports it unstated. No
-  premise is added for Trent here, because no cited reader argues that the
-  Latin word carries the Greek one's sense. The Council received the Vulgate as
-  authentic, and Pius XII explained that its authority is "juridical", a matter
-  of the Church's approval and not a claim about the original wording (see the
-  chapter on the Vulgate). So Trent's road holds only on the condition that the
-  Latin word means what Paul's does.
+  δικαιόω, and it too states the move as a premise of its own: that the Latin
+  word, as the Latin West read it ("to be made just"), bears the sense of Paul's
+  Greek (`latinWordBearsPaulsSense`). The premise is cited to Trent's chapters 7
+  and 8 and rated `disputed`, because Melanchthon and Calvin read the same verses
+  and deny that the Greek means "made just". It is not borne by the Vulgate's
+  authority: the Council received the Vulgate as authentic, and Pius XII
+  explained that its authority is "juridical", a matter of the Church's approval
+  and not a claim about the original wording (see the chapter on the Vulgate).
+  So Trent's road holds on that premise, and a reader can deny it in the open.
 - **Does a line cite a voice for one reading and leave out another?** Trent's
   line cites Augustine for "make righteous", and the record bears it out: he
   wrote that "justified" means "made just" (*On the Spirit and the Letter*
