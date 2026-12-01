@@ -57,6 +57,10 @@ checklist at the end before the pull request.
     when the primary citation's work argues both places. *Enforced*: `#check_fallacies`,
     `#check_conditions`. A fallacy the checks do not yet flag is added with
     `adding-a-fallacy-check`, and its discipline is listed here when it lands.
+10a. **Prose does not contradict the logic about what is unstated.** A sentence that calls a need
+    unstated names, in backticks, the line that leaves it so, or a theorem that shows it.
+    *Enforced*: `#check_prose` fails the build on a sentence that names a line whose every need is
+    stated, a line it cannot read, or nothing.
 11. **A doctrine's structure is kept as its holders state it.** If a position is an implication
     ("whoever believes is justified, with works or without"), encode the implication, not a
     Boolean filter over rows. A truth table sets out the rows; the rules are the texts' and the
