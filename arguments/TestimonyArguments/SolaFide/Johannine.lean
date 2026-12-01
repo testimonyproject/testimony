@@ -98,8 +98,16 @@ The step from them is Luther's own (`lutherLine`). Grant the step, and Aquinas's
 reading of John 6:29 falls (`luther_answers_aquinas_from_galatians`). Without
 the step the texts do not exclude his reading
 (`luther_answer_rests_on_his_step`). The step is rated `disputed`, because
-Aquinas accepts both starting points and rejects the conclusion. His reason for
-rejecting it is not yet cited here.
+Aquinas accepts both starting points and rejects the conclusion, and his reason
+is in his own lectures on these verses. Works "are not the cause making one to be
+just before God; rather they are the carrying out and manifestation of justice",
+for no one is made just "by works but by the habit of faith, not acquired but
+infused", the faith "vivified by charity" (*charitate informatum*, "formed by
+charity"). And the law "commands that good be done and evils avoided, and by
+commanding it puts one under the obligation without giving the virtue to obey"
+(*Super Galatas* 3, lect. 4). So the charity that forms faith is, for Aquinas, not
+the law kept but a gift poured in, and justifying faith formed by it is not
+justification by the law.
 
 Two limits. Removing Aquinas's reading does not establish Calvin's: "not formed
 by charity" is a weaker claim than "trust". And the Catholic reply rests on
@@ -304,7 +312,10 @@ and denies the conclusion, holding that the faith which justifies is formed by
 charity, because Paul distinguishes faith "only from external works" (*Super
 Ioannem* 6, lect. 3, n. 901), and "charity is called the form of faith in so
 far as the act of faith is perfected and formed by charity" (*Summa* II-II q.4
-a.3). -/
+a.3). His reason for denying that such faith justifies by the law is that the
+law "by commanding it puts one under the obligation without giving the virtue to
+obey", while justice before God comes "by the habit of faith, not acquired but
+infused" (*Super Galatas* 3, lect. 4). -/
 def lutherOnGalatiansThree : Source :=
   { primary := .work lutherGalatians (.adLoc ⟨.galatians, 3, 12⟩)
   , supporting := [.work lutherGalatians (.adLoc ⟨.galatians, 3, 11⟩)]
