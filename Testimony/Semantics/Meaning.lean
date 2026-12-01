@@ -332,7 +332,7 @@ agree: a reader who holds either holds the other, because there is nothing in
 the one that is not in the other. An argument keeps both names where its
 chapters cite the same text in two places, and the page says they are one
 (`HasJoins.sameStatements`). They are not listed among the entailments. -/
-def sameStatements [DecidableEq α] : List (α × α) :=
+def sameStatements : List (α × α) :=
   (all : List α).zipIdx.flatMap fun (a, i) =>
     if (means a).shape.read then
       ((all : List α).drop (i + 1)).filterMap fun b =>

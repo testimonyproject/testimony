@@ -119,13 +119,13 @@ abbrev purgatory : Content :=
   rl .instrumentOf (cn .cleansingAfterDeath) (cn .remissionOfTemporalPunishment)
 
 /-- **What Galatians 5:6 says, in its own words**: faith (πίστις), love (ἀγάπη) and
-the verb of working (ἐνεργέω) all stand in the verse. Nothing more, because what
+the verb of working (ἐνεργέω, "work") all stand in the verse. Nothing more, because what
 the verse means is what the chapter on faith and charity disputes: whether the
 participle ἐνεργουμένη ("working") is passive or middle, and whether love moves
 faith or faith works through love, are claims of their own. Two atoms cite the
 verse, and both are given this meaning, so they are one statement under two
 names (`HasJoins.sameStatements`). -/
-def galatians5_6Says : Statement :=
+def galatiansFiveSixSays : Statement :=
   .also (.occurs .pistis gal5_6) (.also (.occurs .agape gal5_6) (.occurs .energeo gal5_6))
 
 /-- **What each sola fide atom asserts.** Total, so no atom is left without a
@@ -422,7 +422,7 @@ def means : Claim → Statement
   | .acts13_39 => .says acts13_39 (rl .instrumentOf (wd .pisteuo acts13_39) (wd .dikaioo acts13_39))
   | .firstCorinthians13_2 => .opaque "1 Corinthians 13:2: all faith without love is nothing"
   | .galatians2_4_5 => .opaque "Galatians 2:4-5: that the truth of the gospel would remain"
-  | .galatians5_6 => galatians5_6Says
+  | .galatians5_6 => galatiansFiveSixSays
   | .justifyingFaithIsFormedByCharity =>
     .holds <| .both (rl .formOf (cn .charity) (cn .faith))
       (rl .necessaryFor (cn .charity) (cn .justification))
@@ -449,7 +449,7 @@ def means : Claim → Statement
     .opaque "Hilary, Basil, Ambrosiaster, Chrysostom, Origen, Bernard, Aquinas: faith alone"
   | .justifiedByFaithWithoutPriorWorks =>
     .opaque "the ungodly are justified by faith alone, as a gift, no prior work earning it"
-  | .galatians5_6FaithWorkingThroughLove => galatians5_6Says
+  | .galatians5_6FaithWorkingThroughLove => galatiansFiveSixSays
   | .romans11_6NoLongerOfWorks =>
     .says rom11_6 (rl .excludedFrom (wd .erga rom11_6) (cn .grace))
   | .james2_17FaithWithoutWorksIsDead => .occurs .pistis (vs .james 2 17)
