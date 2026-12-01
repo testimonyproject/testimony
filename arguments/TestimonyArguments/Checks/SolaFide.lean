@@ -6,6 +6,7 @@ import Testimony.Checks.Fallacies
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
+import Testimony.Checks.Rebuttals
 import Testimony.Checks.Readings
 import Testimony.Checks.Refutations
 import Testimony.Checks.Standings
@@ -106,6 +107,14 @@ Sola fide
 -/
 #guard_msgs in
 #check_fallacies under TestimonyArguments.SolaFide
+
+/--
+info: rebuttals, each checked against the reading it answers: 2
+  loveMovesFaithAgainstPaulsUsage (Bellarmine: loveMovesFaith, against the author's usage)
+  loveMovesFaithExcludedByCalvin (Bellarmine: loveMovesFaith, excluded by faithWorksThroughLove)
+-/
+#guard_msgs in
+#check_rebuttals under TestimonyArguments.SolaFide
 
 /-- info: every package has a model with its postulates: 138, and 0 undecided -/
 #guard_msgs in

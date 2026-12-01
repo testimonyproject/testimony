@@ -87,3 +87,9 @@ docstring says the dilemma is over the readings it names, each cited.
 - [ ] Every horn has a fate against every position that bears on it, falls or not reached.
 - [ ] Any principle a horn turns on is a cited, rated premise.
 - [ ] The docstring says what each reading costs, in the solver's words.
+
+## A reading judged wrong
+
+When a horn is not only answered but shown wrong, by another claim whose meaning excludes it, by
+the author's usage, or by the spelling of the Greek, state it as a rebuttal the build checks
+(`writing-a-rebuttal`), and let the horn's prose point to it.

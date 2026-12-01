@@ -6,6 +6,7 @@ import Testimony.Checks.Meanings
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
+import Testimony.Checks.Rebuttals
 import Testimony.Checks.Readings
 import Testimony.Checks.Refutations
 import Testimony.Checks.Standings
@@ -57,6 +58,7 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
   let mut defs : Array Name := #[]
   let mut parts : Array Name := #[]
   let mut standings : Array Name := #[]
+  let mut rebuttals : Array Name := #[]
   for (name, info) in env.constants.toList do
     if !name.isInternal then
       if let some c := lineClaimType? info.type then
@@ -68,6 +70,7 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
     match info with
     | .defnInfo d =>
       if isPositionTable d.type then standings := standings.push name
+      if isRebuttal d.type then rebuttals := rebuttals.push name
       unless Testimony.Bib.bibEntryAttr.hasTag env name || bibMachinery name do
         defs := defs.push name
       if (packageAtoms? d.type).isSome then packages := packages.push name
@@ -79,7 +82,8 @@ def checkTargets (env : Environment) (root : Name) : List (Name × Array Name) :
          , (`postulates, packages), (`readers, packages), (`readings, packages)
          , (`refutationsPostulates, nonEntailments)
          , (`refutations, refutations), (`aif, tables), (`conditions, tables)
-         , (`citations, defs), (`verseParts, parts), (`standings, standings) ]
+         , (`citations, defs), (`verseParts, parts), (`standings, standings)
+         , (`rebuttals, rebuttals) ]
 
 /-- Check that every check has been run under a namespace holding each thing it
 examines under `root`; see the module docstring. -/
