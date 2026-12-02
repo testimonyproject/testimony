@@ -181,6 +181,10 @@ def glossary : List Gloss :=
   , gloss "אֹתוֹת"
       [ cite "signs" esv (.sectionRef "Isaiah 8:18")
       , cite "reminders" netBible (.sectionRef "Isaiah 8:18") ]
+  , gloss "מוֹצָאֹתָיו מִקֶּדֶם מִימֵי עוֹלָם"
+      [ cite "whose coming forth is from of old, from ancient days" esv
+          (.sectionRef "Micah 5:2")
+      , cite "one whose origins are in the distant past" netBible (.sectionRef "Micah 5:2") ]
   , gloss "זֶרַע"
       [ cite "seed" lsb (.sectionRef "Genesis 3:15")
       , cite "offspring" netBible (.sectionRef "Genesis 3:15") ]

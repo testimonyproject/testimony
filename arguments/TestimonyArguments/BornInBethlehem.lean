@@ -11,16 +11,19 @@ import TestimonyArguments.Works
 When the magi came asking where the king of the Jews was to be born, Herod put
 the question to the chief priests and scribes, and Matthew gives their answer:
 
-> "In Bethlehem of Judea, for so it is written by the prophet: 'And you, O
-> Bethlehem, in the land of Judah, are by no means least among the rulers of
-> Judah; for from you shall come a ruler who will shepherd my people Israel.'"
-> (Matthew 2:5–6)
+> "In Bethlehem of Judea," they said, "for it is written this way by the
+> prophet: 'And you, Bethlehem, in the land of Judah, are in no way least among
+> the rulers of Judah, for out of you will come a ruler who will shepherd my
+> people Israel.'" (Matthew 2:5–6)
 
 The prophet is Micah, who prophesied in the eighth century before Christ:
 
-> "But you, O Bethlehem Ephrathah, who are too little to be among the clans of
-> Judah, from you shall come forth for me one who is to be ruler in Israel, whose
-> coming forth is from of old, from ancient days." (Micah 5:2)
+> "As for you, Bethlehem Ephrathah, seemingly insignificant among the clans of
+> Judah — from you a king will emerge who will rule over Israel on my behalf, one
+> whose origins are in the distant past." (Micah 5:2)
+
+The NET's "one whose origins are in the distant past" renders מוֹצָאֹתָיו מִקֶּדֶם
+מִימֵי עוֹלָם ("whose coming forth is from of old, from ancient days" in the ESV).
 
 Matthew's form of the verse is not Micah's word for word, but that Matthew is
 quoting Micah no one disputes, and it is recorded as a quotation. What is
