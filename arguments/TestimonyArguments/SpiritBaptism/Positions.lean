@@ -19,7 +19,7 @@ Nazarene starts from entire sanctification, the second work of grace, and holds
 that it is wrought by the baptism with the Spirit. Rome starts from Peter at
 Pentecost:
 
-> "Repent and be baptized every one of you in the name of Jesus Christ for the
+> "Repent, and each one of you be baptized in the name of Jesus Christ for the
 > forgiveness of your sins, and you will receive the gift of the Holy Spirit."
 > (Acts 2:38)
 

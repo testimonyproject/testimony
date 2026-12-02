@@ -90,14 +90,11 @@ note. Printed in the closing section of every document, the book's and each
 argument's alike, because a quotation from any of them may be in either. -/
 def scripture : String × List String :=
   ("The library quotes Scripture from the translations below, by permission of " ++
-    "their publishers. The chapters on justification by faith alone, on " ++
-    "salvation by grace alone, on the Trinity, on the virgin birth and on " ++
-    "Bethlehem quote " ++
-    "the NET Bible (NET); " ++
-    "where the NET's English leans one way at a disputed verse, the Greek or " ++
-    "Hebrew stands beside it with a more literal rendering. The chapters on " ++
-    "Scripture alone quote the Legacy Standard " ++
-    "Bible (LSB). The other chapters quote the English Standard Version (ESV), " ++
+    "their publishers. Every chapter quotes the NET Bible (NET) except those " ++
+    "on Scripture alone, which quote the Legacy Standard Bible (LSB). Where " ++
+    "the NET's English leans one way at a disputed verse, the Greek or Hebrew " ++
+    "stands beside it with a more literal rendering, from the LSB or the " ++
+    "English Standard Version (ESV), " ++
     "and any quotation from another of these translations, or from the New " ++
     "American Bible, Revised Edition (NABRE), is marked with its name. " ++
     "Where a cited author quotes a verse in another translation, such as the " ++

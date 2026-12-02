@@ -345,6 +345,9 @@ def glossary : List Gloss :=
       [ cite "faith" netBible (.sectionRef "1 Corinthians 13:13") ]
   , gloss "ἡ πίστις σου σέσωκέν σε"
       [ cite "Your faith has saved you" netBible (.sectionRef "Luke 7:50") ]
+  , gloss "ἡ πίστις"
+      [ cite "that faith" esv (.sectionRef "James 2:14")
+      , cite "this kind of faith" netBible (.sectionRef "James 2:14") ]
   , gloss "πίστις χριστοῦ"
       [ cite "faith in Christ" lsb (.sectionRef "Galatians 2:16")
       , cite "faithfulness of Christ" netBible (.sectionRef "Galatians 2:16")
