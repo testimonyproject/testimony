@@ -177,8 +177,8 @@ def paulOnFaith : ArgumentPackage Claim :=
     name := "Paul: faith is necessary and sufficient" }
 
 /-- **James read against sufficiency**, as Trent reads him: every text of James,
-with "that faith" in 2:14 and "not by faith alone" in 2:24 taken of faith as
-such. Then faith does not suffice. -/
+with "this kind of faith" (ἡ πίστις, "that faith" in the ESV) in 2:14 and "not
+by faith alone" in 2:24 taken of faith as such. Then faith does not suffice. -/
 @[canonicalWitnessDefs]
 def jamesReadAgainstSufficiency : ArgumentPackage Claim :=
   { name := "James read against the sufficiency of faith"
