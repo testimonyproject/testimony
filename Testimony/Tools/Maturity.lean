@@ -74,7 +74,7 @@ def joined (m : Maturity) : String :=
 /-- The argument's name, linked to its page when the catalogue lists it. -/
 def heading (sections : List Argument) (m : Maturity) : String :=
   match sections.find? (·.ns == m.argument) with
-  | some a => "[" ++ cell a.title ++ "](./arguments/" ++ a.slug ++ ".md)"
+  | some a => "[" ++ cell (draftTitle a.title a.draft) ++ "](./arguments/" ++ a.slug ++ ".md)"
   | none => cell m.title
 
 /-- The generated block: a sentence of totals, then one row per argument, in

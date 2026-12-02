@@ -46,6 +46,11 @@ structure Chapter where
   taken one at a time. The part runs until the next chapter that opens one.
   Empty for a chapter that opens none. -/
   part : String := ""
+  /-- Whether this chapter is a draft, open for review: its page and its section
+  of the PDF open with the draft notice (`draftNotice`), and the summary marks it.
+  Every chapter of a draft argument is a draft already, so this marks one chapter
+  of an argument that is otherwise finished. -/
+  draft : Bool := false
 deriving Inhabited, Repr
 
 /-- One worked argument, as the generated documentation presents it. -/
@@ -71,8 +76,44 @@ structure Argument where
   that reports a verdict the results do not reach is the failure the library
   exists to rule out, so it names verdicts only as the argument's prose does. -/
   abstract : String := ""
+  /-- Whether the argument is a draft, open for review. A draft is built and
+  checked as every argument is, and goes on the site; its pages and its PDF open
+  with the draft notice (`draftNotice`), and the summary and the maturity page
+  mark it, so that a reader sent to it knows its claims, sources and ratings may
+  still change. -/
+  draft : Bool := false
 deriving Inhabited, Repr
 
+
+/-- The notice a draft argument or chapter opens with, in Markdown. It says what
+a draft is here: checked as everything else is, with its premises still open to
+change. -/
+def draftNotice (chapter : Bool) : String :=
+  "**Draft.** This " ++ (if chapter then "chapter" else "argument") ++
+  " is open for review. The build checks it as it checks every other page, so each " ++
+  "result follows from the claims as they now stand, but those claims, their sources " ++
+  "and their ratings may still change."
+
+/-- The notice an argument's page or a chapter opens with: the argument's when the
+whole argument is a draft, the chapter's when only the chapter is, and none
+otherwise. -/
+def Argument.noticeFor (a : Argument) (c : Option Chapter := none) : Option String :=
+  if a.draft then some (draftNotice false)
+  else match c with
+    | some c => if c.draft then some (draftNotice true) else none
+    | none => none
+
+/-- Whether a chapter of an argument is a draft: marked so itself, or one chapter
+of a draft argument. -/
+def Argument.chapterIsDraft (a : Argument) (c : Chapter) : Bool := a.draft || c.draft
+
+/-- The title as a list of pages shows it: with "(draft)" after it when it is
+one. -/
+def draftTitle (title : String) (draft : Bool) : String :=
+  if draft then title ++ " (draft)" else title
+
+#guard draftTitle "One king" true == "One king (draft)"
+#guard draftTitle "One king" false == "One king"
 
 /-- Namespaces every statement is spelled with, whichever argument it belongs
 to. An argument's own namespace is not listed here — it is taken from the

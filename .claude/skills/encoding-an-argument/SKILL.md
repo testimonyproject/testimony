@@ -201,7 +201,9 @@ A new argument declares its set in `arguments/TestimonyArguments/Attr.lean` (Lea
 module use a simp set it declares itself), adds a module of its checks,
 `arguments/TestimonyArguments/Checks/<Argument>.lean` (copy another's; the build prints each report
 to pin), imports it in `arguments/TestimonyArguments/Checks.lean`, and adds its title to the
-catalogue in `arguments/TestimonyArguments/Tools/Catalogue.lean`. If `establish` fails with a
+catalogue in `arguments/TestimonyArguments/Tools/Catalogue.lean`, with `draft := true` while it is
+open for review (its pages then say so; take the mark off when the review is done). If
+`establish` fails with a
 definition still folded up in the hypothesis, that definition is missing its tag — add it. The
 failure is loud, which is the point: nothing here can succeed vacuously.
 
