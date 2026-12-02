@@ -50,7 +50,7 @@ instance sources : Testimony.Semantics.HasSources TestimonyArguments.SolaFide.Cl
 /--
 info: the shared ontology, in every argument:
 Sola fide
-  joins: 9, with no definition: 6
+  joins: 10, with no definition: 7
   not a ground: held by 5, used of a text or voice by 14; derives nothing
   the only means: held by 4, used of a text or voice by 15; derives:
     justificationByFaithAlone excludes baptismIsInstrumentalCause
@@ -86,10 +86,13 @@ Sola fide
         the author's: θεός, εἷς, πνεῦμα, ἀγαπητός
   attribute a view, against the argument's record:
     chemnitzAccretionLine (Chemnitz): gregoryTheGreat, borne out by gregoryHeldAFireBeforeJudgment
-    hippoLine (Augustine): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
-    renewalLine (Augustine): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
+    hippoLine (Augustine): augustine, borne out by augustineGivesBothSenses;
+        latinWest, borne out by latinWestReadJustifyAsAChange
+    renewalLine (Augustine): augustine, borne out by augustineGivesBothSenses;
+        latinWest, borne out by latinWestReadJustifyAsAChange
     sandersLine (Dunn): secondTempleJudaism, unrecorded
-    trentWordLine (Trent): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
+    trentWordLine (Trent): augustine, borne out by augustineGivesBothSenses;
+        latinWest, borne out by latinWestReadJustifyAsAChange
   state that a word keeps its sense, argued by no reader they cite at both places:
     bellarmineFaithIsAWorkLine (Bellarmine): ergaNomou
     catholicJamesWordLine (Trent): erga, dikaioo

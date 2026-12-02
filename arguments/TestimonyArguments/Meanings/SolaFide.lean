@@ -244,6 +244,7 @@ def means : Claim → Statement
   | .augustineReadsJustifyAsMakeRighteous =>
     .also (.glosses .augustine .dikaioo .makeRighteous)
       (.glosses .latinWest .iustificare .makeRighteous)
+  | .latinWestReadJustifyAsAChange => .glosses .latinWest .iustificare .makeRighteous
   | .romans4_6_8 =>
     .says rom4_6_8 <| .both (rl .excludedFrom (wd .erga rom4_6_8) (wd .logizomai rom4_6_8))
       (rl .includes (wd .logizomai rom4_6_8) (cn .forgiveness))
@@ -524,7 +525,8 @@ def all : List Claim :=
   , .firstCorinthians15_3, .galatians2_21, .galatians5_2_4, .romans8_33_34
   , .dikaioIsForensic, .paulNamesRenewalOtherwise, .leastMeaning
   , .paulsJustifyDenotesRenewal, .justifyingGraceRenews
-  , .augustineReadsJustifyAsMakeRighteous, .romans4_6_8, .logizomaiIsReckoning
+  , .augustineReadsJustifyAsMakeRighteous, .latinWestReadJustifyAsAChange
+  , .romans4_6_8, .logizomaiIsReckoning
   , .countedRighteousnessIsSinNotCounted, .christsWorkIsTheWholeGround
   , .luke18_9_14TaxCollectorJustified, .luke18JustifiedIsVerdict
   , .taxCollectorBringsNoWorks, .matthew7_21_23DoingTheWill, .matthew7ObedienceIsAGround
@@ -595,7 +597,7 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and forty-three of the hundred and ninety-nine are analysed.**
+/-- **A hundred and forty-four of the two hundred are analysed.**
 Of the fifty-six that are not, two are the claims of the chapter on what was
 read in Paul before Trent: what the fathers wrote of faith alone, and
 justification with no prior work earning it. One is the chapter on faith working
@@ -623,8 +625,10 @@ outcome, a reward, acceptance, an opposite. Gregory the Great's argument for a
 fire after death adds four claims: the record that he held purgatory, which has
 a meaning, and three of his premises that need words the vocabulary lacks: a
 person judged in the state he dies in (a time and a state), light sins as
-against grave ones (a measure), and a favour earned in life (merit). -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (143, 199) := by decide +kernel
+against grave ones (a measure), and a favour earned in life (merit). Aquinas's
+account of justification as a change adds one claim, with a meaning: that the
+Latin West read *iustificare* as "make righteous". -/
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (144, 200) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
@@ -663,16 +667,21 @@ theorem exclusionList_eq : exclusionList = HasMeanings.exclusions (α := Claim) 
 
 /-- The sola fide entailments, as the joins below list them. -/
 def entailmentList : List (Claim × Claim) :=
-    [ (.gregoryTaughtItFromVisions, .gregoryHeldAFireBeforeJudgment)
+    [ (.augustineReadsJustifyAsMakeRighteous, .latinWestReadJustifyAsAChange)
+    , (.gregoryTaughtItFromVisions, .gregoryHeldAFireBeforeJudgment)
     , (.gregoryHeldAFireBeforeJudgment, .gregoryTaughtItFromVisions) ]
 
-/-- **One entailment, both ways: two records that Gregory held purgatory.**
-Chemnitz's claim that Gregory taught purgatory from visions, and the record of
-what Gregory wrote in *Dialogues* IV.39, both mean that Gregory held it. So each
-entails the other. They stay two claims because they rest on different sources:
-the first on Chemnitz's report of Gregory, the second on Gregory's own words, and
-the fallacy checks need the second to bear out the first. The entailments are
-exactly what the meanings contain. -/
+/-- **Two records joined to the claims they record.** First, Augustine's reading
+of "justify", which says that he and the Latin West after him read the word as
+"make righteous", entails the record of the Latin West's reading in Aquinas's
+own words; the record says less, since it says nothing of Augustine, so the
+entailment runs one way. Second, one entailment both ways: Chemnitz's claim that
+Gregory taught purgatory from visions, and the record of what Gregory wrote in
+*Dialogues* IV.39, both mean that Gregory held it. So each entails the other.
+They stay two claims because they rest on different sources: the first on
+Chemnitz's report of Gregory, the second on Gregory's own words, and the fallacy
+checks need the second to bear out the first. The entailments are exactly what
+the meanings contain. -/
 theorem entailmentList_eq : entailmentList = HasMeanings.entailments (α := Claim) := by
   decide +kernel
 
@@ -698,10 +707,11 @@ credibility check holds `a → ¬b` for each, as background
   not moved by it (`Testimony.Ontology.Relations.meansIsMoved`,
   `movingRunsOneWay`).
 
-One pair of claims entail each other: the two records that Gregory the Great
-held purgatory, Chemnitz's and Gregory's own. No other claim's meaning entails
-another's. The atom type keeps these claims apart; their meanings join them. The lists are proved to
-be exactly what the meanings contain.
+Augustine's reading of "justify" entails the record of the Latin West's reading
+in Aquinas, and the two records that Gregory the Great held purgatory,
+Chemnitz's and Gregory's own, entail each other. No other claim's meaning
+entails another's. The atom type keeps these claims apart; their meanings join
+them. The lists are proved to be exactly what the meanings contain.
 
 Disputes hold them too, so every named reading a dispute is checked against
 respects them: where a reading is otherwise silent on a pair, it denies the
@@ -728,6 +738,7 @@ argument's packages unfold to this list, so a named reading must satisfy it. -/
       , p .sir18_22BeJustifiedToDeath ➝ notP .sir18_22GreekIsAVow
       , p .energoumeneIsPassive ➝ notP .energoumeneIsMiddle
       , p .loveMovesFaith ➝ notP .faithWorksThroughLove
+      , p .augustineReadsJustifyAsMakeRighteous ➝ p .latinWestReadJustifyAsAChange
       , p .gregoryTaughtItFromVisions ➝ p .gregoryHeldAFireBeforeJudgment
       , p .gregoryHeldAFireBeforeJudgment ➝ p .gregoryTaughtItFromVisions ] :=
   rfl
