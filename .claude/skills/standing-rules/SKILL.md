@@ -68,6 +68,11 @@ checklist at the end before the pull request.
     holder's sentence, in its holder's direction ("no one is justified without faith"), and only
     then as a formula. Nothing is asserted that the text does not record: a term it leaves open
     stays open, and the table shows both cases. *Review only.*
+11a. **How positions stand is proved, not described.** A page that says two positions agree,
+    that one is narrower, or that a group shares no row, says what a `PositionTable.Settles`
+    theorem states, and a group's common ground is a `CommonGround` or `NoCommonGround`
+    theorem (`extracting-a-truth-table`, section 6). *Enforced*: `#check_standings` refuses a
+    table no theorem settles; *review only*, for prose that misreads the theorem.
 12. **Refutations are computed**, from named readings checked by the kernel, never cited as
     someone's say-so. A step's refutation is the countermodel that shows it. *Enforced*:
     `#check_refutations`, and the tactics (`refute_with` takes only a named reading).
