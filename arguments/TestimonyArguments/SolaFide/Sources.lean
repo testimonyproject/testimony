@@ -2254,6 +2254,20 @@ def baseCite : Claim → AtomMeta
                 (.sectionRef "Trent, Session IV (1546), Decree on the Vulgate") ]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
+  | .latinWestReadJustifyAsAChange =>
+    { label := "The Latin West read iustificare as making righteous: justification is a " ++
+        "change from injustice to justice (Aquinas)"
+    , kind := .historical
+      -- `consensus`: Aquinas, I–II q. 113 a. 1, in the Dominican translation:
+      -- "justification implies a transmutation from the state of injustice to
+      -- the aforesaid state of justice". McGrath traces the reading through the
+      -- medieval schools, and the Reformers grant that their opponents read the
+      -- word so: Melanchthon sets "forensic usage" against it (Apology IV).
+    , source :=
+        { primary := .work aquinasSumma (.sectionRef "I–II q. 113 a. 1")
+        , supporting := [.work mcgrathIustitiaDei .whole]
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
   | .romans4_6_8 =>
     { label := "Romans 4:6–8: righteousness counted apart from works — sins forgiven, sin not " ++
         "counted"
