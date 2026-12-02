@@ -82,6 +82,9 @@ greek_word galatiansWorking from GAL 5 6 "ἐνεργέω"
 /-- John 6:29. -/
 @[nolint defsWithUnderscore] abbrev john6_29 : PassageRange := vs .john 6 29
 
+/-- John 3:36. -/
+@[nolint defsWithUnderscore] abbrev john3_36 : PassageRange := vs .john 3 36
+
 /-- John 3:16. -/
 @[nolint defsWithUnderscore] abbrev john3_16 : PassageRange := vs .john 3 16
 
@@ -212,9 +215,13 @@ def means : Claim → Statement
     .says (rg .john 3 16 3 18) (.both (rl .instrumentOf (wd .pisteuo john3_16) (cn .eternalLife))
       (rl .instrumentOf (wd .pisteuo john3_18a) (cn .eternalLife)))
   | .obedienceIsSanctification =>
-    .opaque "the obedience of John 3:36 and Matthew 7:21 is sanctification, the fruit of faith"
+    -- Read for Matthew 7:21's doing the will; John 3:36's "does not obey" is read by
+    -- Ridderbos and Carson as unbelief, which a term cannot yet say (#465).
+    .holds <| .both (rl .isA (wd .doingTheWill matt7_21) (cn .sanctification))
+      (rl .fruitOf (cn .sanctification) (cn .faith))
   | .john3_36WhoeverDoesNotObey =>
-    .opaque "John 3:36: whoever believes has life; whoever does not obey shall not see life"
+    .says john3_36 <| .both (rl .sufficientFor (wd .pisteuo john3_36) (cn .eternalLife))
+      (.not (rl .consistentWith (wd .apeitheo john3_36) (cn .eternalLife)))
   | .johannineBelievingIsTrust => .means .pisteuo (.passage john6_29) .trust
   | .johannineBelievingIsFormedByCharity => .means .pisteuo (.passage john6_29) .formedFaith
   | .gal3_11_12LawIsNotOfFaith =>
@@ -588,8 +595,8 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and forty-seven of the hundred and ninety-five are analysed.** The
-forty-eight that are not each wait on something the grammar of meanings cannot
+/-- **A hundred and forty-nine of the hundred and ninety-five are analysed.** The
+forty-six that are not each wait on something the grammar of meanings cannot
 yet say: one person or one event as the subject of a claim (Abraham believing,
 the thief promised paradise, the tax collector going home justified), a degree
 or a "no one" (Romans 3:10), a text's authority (the Vulgate's), a command, a
@@ -597,8 +604,10 @@ curse, a reward, a time ("in the age to come"), a practice, and the words of
 the Reformation chapter: a form, an efficacy, an inherence and a resting on.
 Trent's "without the laver of regeneration, or the desire thereof" is read as
 one alternative held necessary (`Term.either`), which says nothing of baptism
-or its desire alone. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (147, 195) := by decide +kernel
+or its desire alone. John 3:36 is read as the verse says it, believing enough for
+eternal life and refusing the Son inconsistent with it, and the Reformed reading of
+the obedience Matthew 7:21 asks is read as sanctification, the fruit of faith. -/
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (149, 195) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
