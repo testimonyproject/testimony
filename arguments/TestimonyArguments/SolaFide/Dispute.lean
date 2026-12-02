@@ -224,8 +224,9 @@ and lower the rating.
 
 ### An objection built in, not heard
 
-"Her sins, which are many, are
-forgiven—for she loved much" (7:47) is the verse a rival would use to make love,
+"Her sins, which were many, are
+forgiven, thus she loved much" (7:47), where the NET's "thus" renders ὅτι ("for"),
+is the verse a rival would use to make love,
 not faith, the reason she was forgiven. Luke's case does not leave that open. It
 carries, as a premise of its own, that her love is the evidence of her
 forgiveness and not its cause (`luke7_47LoveIsEvidence`), as the rest of the

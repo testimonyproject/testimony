@@ -126,8 +126,9 @@ def fathersStep : Source :=
   , confidence := .wellSupported }
 
 /-- **Justified by faith alone, as the fathers read Paul.** Paul says a person is
-justified "by faith apart from works of the law" (Romans 3:28), and that faith is
-counted as righteousness to the one "who does not work but believes" (4:5).
+justified "by faith apart from the works of the law" (Romans 3:28), and that
+faith is counted as righteousness to the one who "does not work, but believes"
+(4:5).
 Readers of Paul from Hilary and Basil to Bernard and Aquinas wrote that the
 ungodly are justified by faith alone. So God justifies the ungodly by faith
 alone, as a gift, and no work that comes before faith earns it. -/

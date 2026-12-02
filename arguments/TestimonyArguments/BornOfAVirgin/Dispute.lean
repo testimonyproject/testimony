@@ -11,8 +11,8 @@ invasion will fail. He invites Ahaz to ask a sign, "deep as Sheol or high as
 heaven" (7:11, LSB). Ahaz refuses, and Isaiah answers that the Lord will give
 one anyway: the woman shall conceive and bear a son, and
 
-> "before the boy knows how to refuse the evil and choose the good, the land
-> whose two kings you dread will be deserted." (Isaiah 7:16)
+> "Before the child knows how to reject evil and choose what is right, the land
+> whose two kings you fear will be desolate." (Isaiah 7:16)
 
 A sign dated by a child's infancy, and given to a king facing an invasion,
 looks like a sign for that king's own day. That is the critical case, and
@@ -37,15 +37,15 @@ word, that the range of עַלְמָה ("virgin" or "young woman") does not excl
 own that is worth nothing (`admissibility_is_not_enough`). *May mean* is not *does
 mean*, and the Isaianic strand lives in that gap.
 
-Postell answers with a counterexample. Isaiah 9:5–6 (9:6–7 in English
-Bibles: "For to us a child is born") and 11:1–10 ("There shall come forth a
-shoot from the stump of Jesse") are read as messianic without reservation, and
-they stand on the same Assyrian timeline as 7:14: the invasion of 8:7–8, the
-oppressor's rod of 10:5. So a near-term setting cannot be what rules out a
-messianic sense, or it would rule out chapters 9 and 11 too
-(`parity_blocks_critical_denial`). The Targum is cited *for* this premise. It
-reads 9:5–6 and 11:1 of the Messiah while declining to read 7:14 so, which makes
-it a hostile witness, and so a strong one.
+Postell answers with a counterexample. Isaiah 9:5–6 (9:6–7 in English Bibles:
+"For a child has been born to us") and 11:1–10 ("A shoot will grow out of
+Jesse's root stock") are read as messianic without reservation, and they stand
+on the same Assyrian timeline as 7:14: the invasion of 8:7–8, the oppressor's
+rod of 10:5. So a near-term setting cannot be what rules out a messianic sense,
+or it would rule out chapters 9 and 11 too (`parity_blocks_critical_denial`).
+The Targum is cited *for* this premise. It reads 9:5–6 and 11:1 of the Messiah
+while declining to read 7:14 so, which makes it a hostile witness, and so a
+strong one.
 
 Postell's second counterexample is Micah 5, whose ruler is set against the
 Assyrian invasion and was read of the Messiah. Brown himself grants that

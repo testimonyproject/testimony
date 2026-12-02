@@ -578,16 +578,16 @@ def baseCite : Claim → AtomMeta
     , kind := .linguistic
     , source :=
       -- `wellSupported`, not `consensus`, as with Paul's word: the lexicon's
-      -- senses are declarative, and the texts plain — wisdom is "justified by
-      -- her deeds" (Matt 11:19, ESV; the Greek is ἔργα), shown to be in the
-      -- right. The Latin tradition
+      -- senses are declarative, and the texts plain — wisdom is "vindicated by
+      -- her deeds" (Matt 11:19, NET; the Greek is δικαιόω and ἔργα), shown to be
+      -- in the right. The Latin tradition
       -- after Augustine, which reads the verb as "make righteous", denies it.
         { primary := .work bdag (.sectionRef "s.v. δικαιόω")
         , supporting :=
             [ .scripture
                 [ { ref := .verse ⟨.deuteronomy, 25, 1⟩ }, { ref := .verse ⟨.matthew, 11, 19⟩ }
                 , { ref := .verse ⟨.luke, 7, 35⟩ } ]
-            , .work esv (.adLoc ⟨.matthew, 11, 19⟩) ]
+            , .work netBible (.adLoc ⟨.matthew, 11, 19⟩) ]
         , tradition := .christianHistoricalGrammatical
         , confidence := .wellSupported } }
   | .jamesJustifyDenotesIncrease =>
@@ -806,7 +806,7 @@ def baseCite : Claim → AtomMeta
     , source :=
         { primary := .scripture
             [ { ref := .verse ⟨.deuteronomy, 25, 1⟩ }, { ref := .verse ⟨.proverbs, 17, 15⟩ } ]
-        , supporting := [.work esv (.adLoc ⟨.deuteronomy, 25, 1⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.deuteronomy, 25, 1⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .verdictAdmitsNoDegrees =>
@@ -826,12 +826,12 @@ def baseCite : Claim → AtomMeta
         , tradition := .reformedProtestant
         , confidence := .wellSupported } }
   | .gen15_6AbramBelieved =>
-    { label := "Genesis 15:6: Abram believed the LORD, and he counted it to him as " ++
-        "righteousness"
+    { label := "Genesis 15:6: Abram believed the Lord, and the Lord credited it as " ++
+        "righteousness to him"
     , kind := .textual
     , source :=
         { primary := .scripture [{ ref := .verse ⟨.genesis, 15, 6⟩ }]
-        , supporting := [.work esv (.adLoc ⟨.genesis, 15, 6⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.genesis, 15, 6⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .gen15_17GodAlonePasses =>
@@ -841,7 +841,7 @@ def baseCite : Claim → AtomMeta
     , source :=
         { primary := .scripture
             [ { ref := .verse ⟨.genesis, 15, 12⟩ }, { ref := .verse ⟨.genesis, 15, 17⟩ } ]
-        , supporting := [.work esv (.adLoc ⟨.genesis, 15, 17⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.genesis, 15, 17⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .romans4_10BeforeCircumcision =>
@@ -849,7 +849,7 @@ def baseCite : Claim → AtomMeta
     , kind := .textual
     , source :=
         { primary := .scripture [{ ref := .verse ⟨.romans, 4, 10⟩ }]
-        , supporting := [.work esv (.adLoc ⟨.romans, 4, 10⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.romans, 4, 10⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .gen15CovenantIsGodsOathAlone =>
@@ -883,7 +883,7 @@ def baseCite : Claim → AtomMeta
     , source :=
         { primary := .scripture
             [ { ref := .range ⟨.genesis, 22, 16, 22, 18⟩ }, { ref := .verse ⟨.genesis, 26, 5⟩ } ]
-        , supporting := [.work esv (.adLoc ⟨.genesis, 22, 16⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.genesis, 22, 16⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .abrahamFoundFaithfulWhenTested =>

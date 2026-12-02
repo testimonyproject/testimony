@@ -431,8 +431,9 @@ computed from the positions' premises. Howell's move and Paul's case meet as
 equals, and James's faith answers the move outright. How Paul's case fares in the
 whole sola fide dispute is weighed in the hearing. -/
 declare_bundle howellExchange in hearingFinite where
-  /-- The objector stands on Paul: "a person is not justified by works of the
-  law but through faith in Jesus Christ" (Galatians 2:16, ESV). The case from
+  /-- The objector stands on Paul: "no one is justified by the works of the
+  law", and "we have come to believe in Christ Jesus, so that we may be justified
+  … and not by the works of the law" (Galatians 2:16). The case from
   Paul concludes that justification is by faith alone. -/
   turn (Party.sola .pauline)
   /-- Howell answers from the phrase itself: "The phrase 'faith alone' does occur

@@ -6,14 +6,14 @@ import Testimony.Logic.Dilemma
 # TestimonyArguments.SolaGratia.ThirdWay — freedom to refuse, and the ability God gives
 
 The strongest objection to sola gratia comes from the Arminian side, and it is
-an objection from Scripture. Stephen told the council, "you always resist the
-Holy Spirit" (Acts 7:51). Paul tells believers, "do not grieve the Holy Spirit of
-God, by whom you were sealed for the day of redemption" (Ephesians 4:30), and
-"do not quench the Spirit" (1 Thessalonians 5:19). Jesus says that "the
-blasphemy against the Spirit will not be forgiven … either in this age or in
-the age to come" (Matthew 12:31–32). If the Spirit can be resisted, grieved and
-quenched, and if one sin against him is never forgiven, then surely the grace he
-brings can be refused.
+an objection from Scripture. Stephen told the council, "You are always resisting
+the Holy Spirit" (Acts 7:51). Paul tells believers, "do not grieve the Holy
+Spirit of God, by whom you were sealed for the day of redemption" (Ephesians
+4:30), and "Do not extinguish the Spirit" (1 Thessalonians 5:19). Jesus says
+that "the blasphemy against the Spirit will not be forgiven … either in this age
+or in the age to come" (Matthew 12:31–32). If the Spirit can be resisted,
+grieved and quenched, and if one sin against him is never forgiven, then surely
+the grace he brings can be refused.
 
 ## What the texts settle, and what they do not
 

@@ -190,8 +190,8 @@ declare_verdict lukeAnsweredByChrysostom for withoutTrent :
         , .romansOnTheWord ])
   /-- **Without Trent, Luke's case is not forced either.** A consistent set of
   positions that answers every attack holds Chrysostom, and cannot hold Luke's case
-  with it. Chrysostom reads "whoever does not obey the Son shall not see life"
-  (John 3:36) and "the one who does the will of my Father" (Matthew 7:21) as
+  with it. Chrysostom reads "the one who rejects [does not obey] the Son will not
+  see life" (John 3:36) and "the one who does the will of my Father" (Matthew 7:21) as
   requiring a right life beside believing. Luke's case reads "your faith has saved
   you" (Luke 7:50) as saying that faith sufficed.
 

@@ -68,8 +68,11 @@ name.
 
 ## John 3:5
 
-> "Unless one is born of water and the Spirit, he cannot enter the kingdom of
+> "unless a person is born of water and spirit, he cannot enter the kingdom of
 > God" (John 3:5).
+
+The NET writes "spirit" without a capital, because the Greek has none; the word,
+πνεῦμα ("Spirit"), is the one it capitalises where it takes it as God's.
 
 Trent cites this verse in chapter 4, and Session VII condemns whoever "wrests,
 to some sort of metaphor" its water. `whatJohnThreeFiveMeans` takes the four

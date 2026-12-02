@@ -178,6 +178,13 @@ def glossary : List Gloss :=
       [ cite "with child" lsb (.sectionRef "Isaiah 7:14")
       , cite "pregnant" netBible (.sectionRef "Genesis 16:11")
       , cite "conceive" netBible (.sectionRef "Isaiah 7:14") ]
+  , gloss "אֹתוֹת"
+      [ cite "signs" esv (.sectionRef "Isaiah 8:18")
+      , cite "reminders" netBible (.sectionRef "Isaiah 8:18") ]
+  , gloss "מוֹצָאֹתָיו מִקֶּדֶם מִימֵי עוֹלָם"
+      [ cite "whose coming forth is from of old, from ancient days" esv
+          (.sectionRef "Micah 5:2")
+      , cite "one whose origins are in the distant past" netBible (.sectionRef "Micah 5:2") ]
   , gloss "זֶרַע"
       [ cite "seed" lsb (.sectionRef "Genesis 3:15")
       , cite "offspring" netBible (.sectionRef "Genesis 3:15") ]
@@ -287,6 +294,11 @@ def glossary : List Gloss :=
   , gloss "ἔργον"
       [ cite "work" lsb (.sectionRef "John 6:29")
       , cite "deed" netBible (.sectionRef "John 6:29") ]
+  , gloss "τὸ ἔργον τοῦ θεοῦ"
+      [ cite "the deed God requires" netBible (.sectionRef "John 6:29")
+      , propose "the work of God"
+          ("The library's word-for-word rendering of the phrase, the noun with its " ++
+           "article, “the work”, and the genitive, “of God”.") ]
   , gloss "ἐξ ἔργων"
       [ cite "by works" netBible (.sectionRef "James 2:24")
       , propose "out of works"
@@ -333,6 +345,9 @@ def glossary : List Gloss :=
       [ cite "faith" netBible (.sectionRef "1 Corinthians 13:13") ]
   , gloss "ἡ πίστις σου σέσωκέν σε"
       [ cite "Your faith has saved you" netBible (.sectionRef "Luke 7:50") ]
+  , gloss "ἡ πίστις"
+      [ cite "that faith" esv (.sectionRef "James 2:14")
+      , cite "this kind of faith" netBible (.sectionRef "James 2:14") ]
   , gloss "πίστις χριστοῦ"
       [ cite "faith in Christ" lsb (.sectionRef "Galatians 2:16")
       , cite "faithfulness of Christ" netBible (.sectionRef "Galatians 2:16")
@@ -537,6 +552,9 @@ def glossary : List Gloss :=
   , gloss "ἀγαπητός"
       [ cite "beloved" lsb (.sectionRef "Mark 1:11")
       , cite "dear" netBible (.sectionRef "Mark 1:11") ]
+  , gloss "πρωτότοκος πάσης κτίσεως"
+      [ cite "the firstborn of all creation" esv (.sectionRef "Colossians 1:15")
+      , cite "the firstborn over all creation" netBible (.sectionRef "Colossians 1:15") ]
   , gloss "ἐκπόρευσις"
       [ propose "procession"
           ("The name Western theology gives the Spirit's origin, which the Greek fathers " ++

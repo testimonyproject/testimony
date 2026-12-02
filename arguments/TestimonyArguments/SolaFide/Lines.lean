@@ -16,8 +16,9 @@ conclusion cannot do without.
 Paul is writing to the churches of Galatia, where teachers required believers
 to be circumcised as well as to believe. He answers them:
 
-> "A person is not justified by works of the law but through faith in Jesus
-> Christ" (Galatians 2:16).
+> "no one is justified by the works of the law but by the faithfulness of Jesus
+> Christ. And we have come to believe in Christ Jesus, so that we may be justified
+> by the faithfulness of Christ and not by the works of the law" (Galatians 2:16).
 
 Two questions about this verse decide what it proves. The first is what "works
 of the law" (ἔργα νόμου) means. The traditional answer, Calvin's and among modern
@@ -28,9 +29,10 @@ circumcision, food laws and the sabbath. Their reading is known as the New
 Perspective on Paul. Only on the first answer does refusing circumcision mean
 refusing every work as a requirement (`worksOfLawMeansWorksGenerally`).
 
-The second question is what "faith in Jesus Christ" (πίστις Χριστοῦ, "faith in Christ" or
-"faithfulness of Christ") means: our faith in Christ, or Christ's own faithfulness, as Hays holds.
-Only on the first does the verse name the believer's faith as the means
+The second question is what the phrase the NET renders "the faithfulness of Jesus Christ"
+(πίστις Χριστοῦ, "faith in Christ" or "faithfulness of Christ") means: our faith in Christ, or
+Christ's own faithfulness, as Hays holds. Only on the first does the verse name the believer's faith
+as the means
 (`pistisChristouObjective`). This is a premise inside Paul's strand rather than
 a strand of its own, because every verse with the phrase sets it against the
 law, so no route through it avoids the first question. Nor does it divide the
@@ -54,7 +56,9 @@ the saying is used at 7:50 "in a case where physical healing is not involved".
 
 The disputed reading is of the verse before:
 
-> "Her sins, which are many, are forgiven—for she loved much" (Luke 7:47).
+> "her sins, which were many, are forgiven, thus she loved much" (Luke 7:47).
+
+The NET's "thus" renders ὅτι ("for").
 
 Read one way, love is the reason she was forgiven. The strand reads it the
 other way: her love shows her forgiveness and does not earn it
@@ -81,10 +85,11 @@ Peter speaks at the council in Jerusalem. Some there had demanded:
 > "Unless you are circumcised according to the custom of Moses, you cannot be
 > saved" (Acts 15:1).
 
-Peter answered that God had cleansed the gentiles' hearts by faith, that the
-law is "a yoke… that neither our fathers nor we have been able to bear", and
-that "we believe that we will be saved through the grace of the Lord Jesus,
-just as they will" (15:9–11). Everything turns on the yoke. The strand reads it
+Peter answered that God had cleansed the gentiles' hearts by faith, that to
+place the law "on the neck of the disciples" was to place on them "a yoke that
+neither our ancestors nor we have been able to bear", and that "we believe that
+we are saved through the grace of the Lord Jesus, in the same way as they are"
+(15:9–11). Everything turns on the yoke. The strand reads it
 as the whole law treated as a condition of salvation
 (`acts15YokeIsLawAsCondition`). Jervell reads it instead as Israel's law laid
 on gentiles as a mark of belonging. On his reading, Peter refuses to make
@@ -106,8 +111,8 @@ Trent describes the faith that justifies. Luther answers Aquinas from Galatians
 3:11–12, and his answer rests on a step Aquinas denies, because Paul
 distinguishes faith "only from external works" (*Super Ioannem* 6, lect. 3,
 n. 901). The chapter on John sets
-this out, and takes up John 3:36 as well, "whoever does not obey the Son shall
-not see life", with Chrysostom's reading of it.
+this out, and takes up John 3:36 as well, "the one who rejects [does not obey]
+the Son will not see life", with Chrysostom's reading of it.
 
 ## What the four show together
 
@@ -203,7 +208,7 @@ def paulineToFaithAlone : Formula Claim :=
 
 /-- **Luke's strand.** From Jesus' words at Luke 7:50, "your faith has saved you",
 to the claim that faith suffices. It needs two readings. The word "saved" (σῴζω)
-means saved there, not healed. And "for she loved much" (7:47) gives the
+means saved there, not healed. And "thus [for] she loved much" (7:47) gives the
 evidence of her forgiveness, not its cause, so that what Jesus names as saving
 her is her faith.
 
@@ -229,9 +234,10 @@ def apostolicToSufficiency : Formula Claim :=
   ⋀ [p .acts15_9_11, p .acts15YokeIsLawAsCondition] ➝ p .faithIsSufficient
 
 /-- **The Johannine strand.** From John's Gospel to justification by faith
-alone. The crowd asks what they must do "to be doing the works of God", and
-Jesus answers: "This is the work of God, that you believe in him whom he has
-sent" (6:28–29). The Gospel says throughout that eternal life comes through
+alone. The crowd asks, "What must we do to accomplish the deeds God
+requires?", and Jesus answers: "This is the deed God requires—to believe in the
+one whom he sent" (6:28–29). "Deeds" and "deed" render ἔργα ("works") and ἔργον
+("work"). The Gospel says throughout that eternal life comes through
 believing (3:16–18, 3:36, 5:24, 20:31).
 
 It needs one more premise, the disputed one: that this believing is trust,
@@ -265,9 +271,9 @@ reading keeps. -/
 def graceNotWorks : Formula Claim :=
   ⋀ [p .salvationByGrace, p .salvationNotByWorks]
 
-/-- *By grace*, from the verses that say so: "by grace you have been saved… it is
-the gift of God" (Ephesians 2:8), a gift and not wages (Romans 4:4–5),
-"according to his own mercy" (Titus 3:5). This part needs neither a strand nor
+/-- *By grace*, from the verses that say so: "by grace you are saved through faith,
+and this is not from yourselves, it is the gift of God" (Ephesians 2:8), a gift and not wages
+(Romans 4:4–5), "on the basis of his mercy" (Titus 3:5). This part needs neither a strand nor
 the answer to James. -/
 @[solaFideDefs]
 def toGrace : Formula Claim :=
@@ -648,8 +654,8 @@ Galatians is a letter about another gospel. The teachers Paul opposes did not
 deny Christ. They added circumcision to faith in Him, and Paul calls that addition a
 different gospel and its preachers accursed (1:6–9). Against it he sets what he
 received: "Christ died for our sins" (1 Corinthians 15:3); "if righteousness
-were through the law, then Christ died for no purpose" (Galatians 2:21); whoever
-would be justified by the law is "severed from Christ" (5:2–4).
+could come through the law, then Christ died for nothing!" (Galatians 2:21);
+whoever would be justified by the law has been "alienated from Christ" (5:2–4).
 
 Read together, those texts make one claim: Christ's work is the whole ground of
 justification. Add the courtroom sense of Paul's verb "justify", and the claim
@@ -813,14 +819,15 @@ def romansFourReadingSource : Source :=
   , tradition := .reformedProtestant
   , confidence := .disputed }
 
-/-- **Romans 4:3–8, read.** God "justifies the ungodly", and the righteousness He
+/-- **Romans 4:3–8, read.** God justifies the ungodly, and the righteousness He
 counts to them is, in Paul's own explanation, sin not counted.
 
-First, what Paul says. God "justifies the ungodly" (4:5). What He counts to them
-is described in the psalm Paul quotes: "blessed are those whose lawless deeds
-are forgiven… blessed is the man against whom the Lord will not count his sin"
-(4:6–8). "Count" (λογίζομαι) is the language of an account, set against wages
-owed (4:4). So, in Paul's own argument, the righteousness counted to the ungodly
+First, what Paul says. God "declares the ungodly righteous" (4:5), where the
+NET's "declares righteous" renders δικαιόω ("justify"), the verb whose sense is
+here in dispute. What He counts to them is described in the psalm Paul quotes:
+"Blessed are those whose lawless deeds are forgiven … blessed is the one against
+whom the Lord will never count sin" (4:7–8). "Count" (λογίζομαι) is the language of an account, set
+against wages owed (4:4). So, in Paul's own argument, the righteousness counted to the ungodly
 is sin not counted. No source cited here accepts the texts and the sense of the
 verb and denies that.
 

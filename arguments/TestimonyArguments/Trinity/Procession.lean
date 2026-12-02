@@ -5,13 +5,15 @@ import Testimony.Logic.Tactic
 /-!
 # TestimonyArguments.Trinity.Procession — what the texts say, and what each side adds
 
-Every party reads the same texts. Jesus promises "the Helper, … whom I will
-send to you from the Father, the Spirit of truth, who proceeds from the Father"
-(John 15:26), and "if I go, I will send him to you" (John 16:7). Paul writes
-that "God has sent the Spirit of his Son into our hearts" (Galatians 4:6), and
-calls him "the Spirit of Christ" (Romans 8:9). Peter says of the risen Jesus
-that, "having received from the Father the promise of the Holy Spirit, he has
-poured out this that you yourselves are seeing and hearing" (Acts 2:33).
+Every party reads the same texts. Jesus promises "the Advocate … whom I will
+send you from the Father — the Spirit of truth who goes out from the Father"
+(John 15:26), where "goes out" renders ἐκπορεύεται, "proceeds" in the LSB and in
+the creeds that took the word from this verse, and "if I go, I will send him to
+you" (John 16:7). Paul writes that "God sent the Spirit of his Son into our
+hearts" (Galatians 4:6), and calls him "the Spirit of Christ" (Romans 8:9).
+Peter says of the risen Jesus that, "having received the promise of the Holy
+Spirit from the Father, he has poured out what you both see and hear" (Acts
+2:33).
 
 From these texts LST draws one conclusion and declines a second. "These texts
 establish a real relation of the Spirit to both Father and Son"
@@ -160,7 +162,7 @@ def receivingToOrigin : Formula Claim :=
 /-- **The Western line from John 16:14.** -/
 @[trinityDefs]
 def receivingLine : Line Claim :=
-  { name := "From \"he will take what is mine\" (Aquinas)"
+  { name := "From \"he will receive from me what is mine\" (Aquinas)"
   , grounds := [p .john16_14TakesWhatIsTheSons, p .receivingIsOrigin]
   , step := receivingToOrigin
   , delivers := p .filioque

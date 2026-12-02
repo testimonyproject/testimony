@@ -48,14 +48,15 @@ def paulineReadingSource : Source :=
   , tradition := .reformedProtestant
   , confidence := .disputed }
 
-/-- Paul's reading on faith: that it is necessary — "not justified by works of
-the law except through faith" (Galatians 2:16, ἐὰν μή, "unless"), "the righteous shall
-live by faith" (3:11) — and sufficient — "to the one who does not work but
-believes … his faith is counted as righteousness" (Romans 4:5). Trent makes the
+/-- Paul's reading on faith: that it is necessary — "no one is justified by the
+works of the law but by the faithfulness of Jesus Christ" (Galatians 2:16),
+where "but" renders ἐὰν μή ("unless") and "the faithfulness of Jesus Christ"
+renders πίστις Χριστοῦ ("faith in Christ" in the LSB), and "the righteous one
+will live by faith" (3:11) — and sufficient — "to the one who does not work, but
+believes … his faith is credited as righteousness" (Romans 4:5). Trent makes the
 first half of it: its chapter 8 reads the Apostle's "justified by faith" as
 faith "the beginning of human salvation, the foundation and root of all
-justification". It denies the second (canon 9), so the reading is
-`disputed`.
+justification". It denies the second (canon 9), so the reading is `disputed`.
 
 Two fathers Rome names Doctors of the Church say the second half in terms.
 Basil: "recognizing oneself as lacking true justice, to be justified by faith
@@ -128,9 +129,9 @@ def trentOnJamesSource : Source :=
 /-! ### The lines -/
 
 /-- **Paul, on works**, read as canon: the undisputed letters with Ephesians and
-Titus, whoever wrote them. "Apart from works of the law" (Romans 3:28), "not of
-works" (Ephesians 2:9), "not by works done in righteousness" (Titus 3:5): works
-are not the ground. -/
+Titus, whoever wrote them. "Apart from the works of the law" (Romans 3:28), "not
+from works" (Ephesians 2:9), "not by works of righteousness that we have done"
+(Titus 3:5): works are not the ground. -/
 @[canonicalWitnessDefs]
 def paulineLine : Line Claim :=
   { name := "Paul, on works (Romans 3:28, Ephesians 2:8–9, Titus 3:5)"

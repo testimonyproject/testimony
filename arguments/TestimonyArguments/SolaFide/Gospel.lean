@@ -13,7 +13,7 @@ it is accursed (1:6–9). Then, at the heart of the letter:
 > "If righteousness were through the law, then Christ died for no purpose"
 > (Galatians 2:21).
 
-Whoever would be justified by the law is "severed from Christ" (5:2–4). The
+Whoever would be justified by the law has been "alienated from Christ" (5:2–4). The
 gospel itself is the one Paul received and handed on, that "Christ died for our
 sins" (1 Corinthians 15:3).
 

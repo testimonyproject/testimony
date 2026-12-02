@@ -52,13 +52,15 @@ Paul's message about faith can be stated on its own: faith is necessary and it
 is sufficient, from Romans 4:4–5 and Galatians 2:16 and 3:11
 (`paul_on_faith_establishes`). Does James contradict it? Not on its texts, since
 none of them says either. It turns on one reading, of whom James means when he
-asks "can that faith save him?" (2:14). Read 2:14–17 as about faith without
+asks "Can this kind of faith save him?" (2:14), where "this kind of faith"
+renders ἡ πίστις ("that faith" in the ESV). Read 2:14–17 as about faith without
 works, and leave aside the contested sense of "justified", and Paul can be held
 together with every text of James (`paul_on_faith_stands_with_james`). James
-does not contradict Paul on that reading, and does not support him either. Read James's "that
-faith" (2:14) and "not by faith alone" (2:24) of faith as such, as Trent does,
-and the two cannot both be held (`james_against_sufficiency_contradicts_paul`).
-So the harmony depends on how 2:14 is read.
+does not contradict Paul on that reading, and does not support him either. Read
+James's "this kind of faith" (2:14) and "not by faith alone" (2:24) of faith as
+such, as Trent does, and the two cannot both be held
+(`james_against_sufficiency_contradicts_paul`). So the harmony depends on how
+2:14 is read.
 
 James does not argue for faith alone, and he does not argue against works. He
 argues against a faith without them: the demons' belief of 2:19, and
@@ -374,8 +376,8 @@ theorem james_demonstrative_is_load_bearing : ¬ Establishes withJamesUndemonstr
 
 Paul's message about faith, stated on its own: faith is necessary and it is
 sufficient. Does James contradict it? Not on its texts: none of them says
-either. It turns on one reading — of whom James says "can that faith save
-him?" (2:14). -/
+either. It turns on one reading — of whom James says "Can this kind of faith
+save him?" (2:14). -/
 
 /-- **Paul: faith is necessary and sufficient.** From Romans 4:4–5 and
 Galatians 2:16 and 3:11 alone, on Paul's reading of them. -/
@@ -431,9 +433,9 @@ theorem jamesReadAgainstSufficiency_is_satisfiable :
 theorem jamesReadAgainstSufficiency_establishes : Establishes jamesReadAgainstSufficiency := by
   establish [canonicalWitnessDefs]
 
-/-- **What the harmony rests on.** Read "that faith" in James 2:14 and "not by
-faith alone" in 2:24 of faith as such, as Trent does, and James and Paul's
-claim about faith cannot both be held. So the harmony is a reading, not a
+/-- **What the harmony rests on.** Read "this kind of faith" in James 2:14 and
+"not by faith alone" in 2:24 of faith as such, as Trent does, and James and
+Paul's claim about faith cannot both be held. So the harmony is a reading, not a
 given: it rests on the faith James says cannot save being the faith 2:14–17
 describes — faith without works — which is `james2TargetsDeadFaith`, cited to
 Moo and Johnson. -/

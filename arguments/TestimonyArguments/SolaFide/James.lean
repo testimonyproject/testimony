@@ -32,10 +32,11 @@ evidence.
 - **As a claim about James's word.** "Justified" (δικαιόω) in James *means* the
   increase of the justice already received: being made more just. Then it meets
   the evidence about the word. Outside Paul, the word declares, acquits or
-  vindicates: "wisdom is justified by her deeds" (Matthew 11:19, ESV), where
-  "deeds" translates ἔργα ("works"), the word James uses for "works". James uses it of
-  Abraham offering Isaac (Genesis 22), long after "Abraham believed God, and it
-  was counted to him as righteousness" (James 2:23, quoting Genesis 15:6), and
+  vindicates: "wisdom is vindicated by her deeds" (Matthew 11:19), where
+  "vindicated" translates δικαιόω ("justify") and "deeds" translates ἔργα
+  ("works"), the word James uses for "works". James uses it of
+  Abraham offering Isaac (Genesis 22), long after "Abraham believed God and it
+  was counted to him for righteousness" (James 2:23, quoting Genesis 15:6), and
   of Rahab. And a word contributes the least meaning its context requires. But
   the evidence from Matthew and the Law decides James's word only if James uses
   the word as they do. Calvin reads it so: by the word James means "the
@@ -563,11 +564,12 @@ def fruitSource : Source :=
   , tradition := .reformedProtestant
   , confidence := .wellSupported }
 
-/-- **Works as fruit, from Westminster's proof texts.** "Not a result of works", and
+/-- **Works as fruit, from Westminster's proof texts.** "It is not from works", and
 "created in Christ Jesus for good works" (Ephesians 2:8–10). Faith shown by
-works (James 2:18, 22). "The fruit you get leads to sanctification" (Romans
-6:22). "We are unworthy servants; we have only done what was our duty" (Luke
-17:10). So works are the fruit and evidence of saving faith, not its ground. -/
+works (James 2:18, 22). "You have your benefit leading to sanctification"
+(Romans 6:22), where "benefit" is Paul's word for fruit. "We are slaves
+undeserving of special praise; we have only done what was our duty" (Luke 17:10). So works are the
+fruit and evidence of saving faith, not its ground. -/
 @[solaFideDefs]
 def fruitLine : Line Claim :=
   { name := "Works as fruit (Westminster XVI.2, XVI.5, and its proofs)"
@@ -1068,9 +1070,9 @@ one reading rated `disputed` (contested by a cited reader), and each turn says
 which. The Reformed harmony meets one more of Trent's readings, of the texts that
 promise a reward for works (Session VI, ch. 16), weighed later in the chapter. -/
 declare_bundle jamesExchange in jamesDispute.finite where
-  /-- Outside Paul, "justify" declares or vindicates: "wisdom is justified by her
-  deeds" (Matthew 11:19, ESV). Scholars of word meaning hold that a word should
-  be given the smallest sense its context allows. Calvin reads James's word as
+  /-- Outside Paul, "justify" declares or vindicates: "wisdom is vindicated by her
+  deeds" (Matthew 11:19), where "vindicated" is δικαιόω ("justify"). Scholars of word meaning hold
+  that a word should be given the smallest sense its context allows. Calvin reads James's word as
   Matthew uses it: by it James means "the manifestation of righteousness by the
   conduct" (on James 2:21). So James's "justified" is not the increase of justice
   (Trent's word for righteousness, Latin *iustitia*). -/

@@ -16,15 +16,15 @@ says the will cannot refuse its consent: so Trent's lines deny both the second
 and third parts of the conclusion. The Remonstrants deny the second part, that
 grace cannot be resisted, from Stephen's speech in Acts 7.
 
-The texts of resistance are common ground. Stephen's hearers "always resist the
-Holy Spirit" (Acts 7:51), and Paul tells believers not to grieve the Spirit
-(Ephesians 4:30) or quench him (1 Thessalonians 5:19); every party grants that
-the Spirit's work meets resistance. What is disputed is the step from there to
-the claim that the grace that saves can be *finally* refused. The word "resist"
-can mean resisting for a time, as the Reformed say even the elect do before
-grace overcomes them, or refusing to the end. A second route to the final
-refusal runs through the sin that is never forgiven (Matthew 12:31–32), read
-with Augustine as impenitence persisted in until death.
+The texts of resistance are common ground. Stephen's hearers were "always
+resisting the Holy Spirit" (Acts 7:51), and Paul tells believers not to grieve
+the Spirit (Ephesians 4:30) or quench him (1 Thessalonians 5:19); every party
+grants that the Spirit's work meets resistance. What is disputed is the step
+from there to the claim that the grace that saves can be *finally* refused. The
+word "resist" can mean resisting for a time, as the Reformed say even the elect
+do before grace overcomes them, or refusing to the end. A second route to the
+final refusal runs through the sin that is never forgiven (Matthew 12:31–32),
+read with Augustine as impenitence persisted in until death.
 
 The closing step is two steps. From God's work alone to the will's passivity,
 the Lutherans agree with Dort. From God's work alone to grace that cannot be
@@ -76,8 +76,8 @@ accepted or rejected at his pleasure, but because it is in reality conferred"
 def giftStep : Formula Claim :=
   ⋀ [p .faithIsGodsGift, p .ephesians2_1to5] ➝ p .conversionIsGodsWorkAlone
 
-/-- Romans 9:16, read as being about salvation: if God's saving mercy "depends
-not on human will or exertion", conversion is God's work alone. Rated
+/-- Romans 9:16, read as being about salvation: if God's saving mercy "does not
+depend on human desire or exertion", conversion is God's work alone. Rated
 `disputed`: Arminius grants that the verse is about salvation and reads its
 willing and running as seeking salvation by the works of the law, so that the
 mercy goes to believers and can be refused. -/
@@ -187,7 +187,7 @@ grace through faith. It delivers that faith is God's gift, which is not yet the
 conclusion. -/
 @[solaGratiaDefs]
 def ephesiansLine : Line Claim :=
-  { name := "Ephesians 2:8–9 (\"this is not your own doing\")"
+  { name := "Ephesians 2:8–9 (\"this is not from yourselves\")"
   , grounds := [p .ephesians2_8to9, p .toutoRefersToTheWhole]
   , step := ephesiansStep
   , delivers := p .faithIsGodsGift
@@ -208,7 +208,7 @@ def giftLine : Line Claim :=
 without the Ephesians grammar. -/
 @[solaGratiaDefs]
 def romansLine : Line Claim :=
-  { name := "Romans 9:16 (\"not on human will or exertion\")"
+  { name := "Romans 9:16 (\"not on human desire or exertion\")"
   , grounds := [p .romans9_16, p .romans9_16ConcernsSalvation]
   , step := romansStep
   , delivers := p .conversionIsGodsWorkAlone

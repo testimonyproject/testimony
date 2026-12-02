@@ -28,11 +28,13 @@ cited and rated, because texts do not entail conclusions and readings do. Each
 corpus is made to deliver only what its own texts say, and *faith alone* is
 split into three parts, so that no corpus has to carry more than its share:
 
-- that faith is **necessary**: Paul ("not justified by works of the law except
-  through faith", Galatians 2:16; "the righteous shall live by faith", 3:11),
-  Hebrews ("without faith it is impossible to please God") and John ("whoever
-  does not believe is condemned already");
-- that faith is **sufficient**: Paul ("to the one who does not work but
+- that faith is **necessary**: Paul ("no one is justified by the works of the
+  law but by the faithfulness of Jesus Christ", Galatians 2:16, where the NET's
+  "faithfulness" renders πίστις Χριστοῦ, "faith in Christ" in the LSB; "the
+  righteous one will live by faith", 3:11), Hebrews ("without faith it is
+  impossible to please him", 11:6) and John ("The one who does not believe has
+  been condemned already", 3:18);
+- that faith is **sufficient**: Paul ("to the one who does not work, but
   believes", Romans 4:5), John, Peter and Jesus' words in Luke;
 - that works are **not the ground** of justification: Paul (Romans 3:28,
   Ephesians 2:9, Titus 3:5), Peter at the Jerusalem council, and Jesus' parable

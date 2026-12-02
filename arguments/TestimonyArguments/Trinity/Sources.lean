@@ -557,7 +557,7 @@ def cite : Claim → AtomMeta
         , tradition := .romanCatholic
         , confidence := .disputed } }
   | .sonAndSpiritDistinct =>
-    { label := "John 14:16 — the Son and the Spirit are two persons: \"another Helper\""
+    { label := "John 14:16 — the Son and the Spirit are two persons: \"another Advocate\""
     , kind := .theological
     , source :=
         { primary := .scripture [{ ref := .verse ⟨.john, 14, 16⟩ }]
@@ -611,11 +611,11 @@ def cite : Claim → AtomMeta
         , tradition := .romanCatholic
         , confidence := .disputed } }
   | .sonDoesNothingOfHimself =>
-    { label := "John 5:19, 30 — the Son does nothing of his own accord, but the sender's will"
+    { label := "John 5:19, 30 — the Son does nothing on his own initiative, but the sender's will"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.john, 5, 19⟩ }, { ref := .verse ⟨.john, 5, 30⟩ }] }
   | .fatherIsGreater =>
-    { label := "John 14:28 — \"the Father is greater than I\""
+    { label := "John 14:28 — \"the Father is greater than I am\""
     , kind := .textual
     , source := text [{ ref := .verse ⟨.john, 14, 28⟩ }] }
   | .fatherIsGodOfTheRisenSon =>
@@ -623,7 +623,7 @@ def cite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .verse ⟨.john, 20, 17⟩ }] }
   | .headOfChristIsGod =>
-    { label := "1 Corinthians 11:3 — \"the head of Christ is God\""
+    { label := "1 Corinthians 11:3 — \"God is the head of Christ\""
     , kind := .textual
     , source := text [{ ref := .verse ⟨.firstCorinthians, 11, 3⟩ }] }
   | .sonSubjectAtTheEnd =>
@@ -631,7 +631,7 @@ def cite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .verse ⟨.firstCorinthians, 15, 28⟩ }] }
   | .sonInTheFormOfGod =>
-    { label := "Philippians 2:6 — \"though he was in the form of God\""
+    { label := "Philippians 2:6 — \"though he existed in the form of God\""
     , kind := .textual
     , source := text [{ ref := .verse ⟨.philippians, 2, 6⟩ }] }
   | .realOrder =>
@@ -727,7 +727,7 @@ def cite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .verse ⟨.john, 1, 3⟩ }] }
   | .thomasMyLordAndMyGod =>
-    { label := "John 20:28 — \"Thomas answered him, 'My Lord and my God!'\""
+    { label := "John 20:28 — \"Thomas replied to him, 'My Lord and my God!'\""
     , kind := .textual
     , source := text [{ ref := .verse ⟨.john, 20, 28⟩ }] }
   | .lyingToTheSpirit =>
@@ -739,22 +739,22 @@ def cite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .verse ⟨.acts, 13, 2⟩ }, { ref := .verse ⟨.ephesians, 4, 30⟩ }] }
   | .gloryBeforeTheWorld =>
-    { label := "John 17:5 — \"the glory that I had with you before the world existed\""
+    { label := "John 17:5 — \"the glory I had with you before the world was created\""
     , kind := .textual
     , source := text [{ ref := .verse ⟨.john, 17, 5⟩ }] }
   | .oneNameOfThree =>
-    { label := "Matthew 28:19 — \"in the name of the Father and of the Son and of the Holy Spirit\""
+    { label := "Matthew 28:19 — \"in the name of the Father and the Son and the Holy Spirit\""
     , kind := .textual
     , source :=
         { text [{ ref := .verse ⟨.matthew, 28, 19⟩, question := some .originality
                  , takes := [Variants.threefoldName] }] with
           confidence := .disputed } }
   | .firstbornOfAllCreation =>
-    { label := "Colossians 1:15 — \"the firstborn of all creation\""
+    { label := "Colossians 1:15 — \"the firstborn over all creation\""
     , kind := .textual
     , source := text [{ ref := .verse ⟨.colossians, 1, 15⟩ }] }
   | .wordIsGodByNature =>
-    { label := "In \"the Word was God\" (John 1:1) the Word has the nature of the one God"
+    { label := "In \"and the Word was God\" (John 1:1) the Word has the nature of the one God"
     , kind := .interpretive
     , source :=
         { primary := .work harnerAnarthrous .whole
@@ -798,7 +798,7 @@ def cite : Claim → AtomMeta
         , tradition := .christianHistoricalGrammatical
         , confidence := .disputed } }
   | .wordIsAGod =>
-    { label := "In \"the Word was God\" (John 1:1) God, without \"the\", means \"a god\""
+    { label := "In \"and the Word was God\" (John 1:1) God, without \"the\", means \"a god\""
     , kind := .interpretive
     , source :=
         { primary := .work watchtowerTrinity (.page 27)

@@ -27,8 +27,8 @@ inductive Claim
   /-- Acts 10:44–48 — the Spirit falls on Cornelius's household as they hear the
   word, before they are baptized. -/
   | acts10SpiritAsTheyHear
-  /-- Acts 2:38 — "Repent and be baptized … and you will receive the gift of the
-  Holy Spirit." -/
+  /-- Acts 2:38 — "Repent, and each one of you be baptized … and you will
+  receive the gift of the Holy Spirit." -/
   | acts2_38SpiritPromised
   /-- **The conversion reading of 1 Corinthians 12:13**: it is the baptism in the
   Spirit that John promised Christ would give, and every believer receives it

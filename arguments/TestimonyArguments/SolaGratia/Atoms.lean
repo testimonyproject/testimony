@@ -22,33 +22,34 @@ open Testimony
 
 /-- The atomic claims this argument is built from. -/
 inductive Claim
-  /-- Ephesians 2:1–5: "And you were dead in the trespasses and sins … even when
-  we were dead in our trespasses, [God] made us alive together with Christ — by
-  grace you have been saved." What the text says, which no party disputes. -/
+  /-- Ephesians 2:1–5: "And although you were dead in your offenses and sins …
+  even though we were dead in offenses, [God] made us alive together with Christ
+  — by grace you are saved!" What the text says, which no party disputes. -/
   | ephesians2_1to5
-  /-- Ephesians 2:8–9: "For by grace you have been saved through faith. And
-  this is not your own doing; it is the gift of God, not a result of works, so
-  that no one may boast." -/
+  /-- Ephesians 2:8–9: "For by grace you are saved through faith, and this is
+  not from yourselves, it is the gift of God; it is not from works, so that no
+  one can boast." -/
   | ephesians2_8to9
-  /-- Romans 9:16: "So then it depends not on human will or exertion, but on
-  God, who has mercy." -/
+  /-- Romans 9:16: "So then, it does not depend on human desire or exertion, but
+  on God who shows mercy." -/
   | romans9_16
-  /-- Romans 11:6: "But if it is by grace, it is no longer on the basis of
-  works; otherwise grace would no longer be grace." -/
+  /-- Romans 11:6: "And if it is by grace, it is no longer by works, otherwise
+  grace would no longer be grace." -/
   | romans11_6
-  /-- Acts 7:51: Stephen to the council, "You stiff-necked people … you always
-  resist the Holy Spirit." The Remonstrants' text, cited in their fourth
+  /-- Acts 7:51: Stephen to the council, "You stubborn people … You are always
+  resisting the Holy Spirit!" The Remonstrants' text, cited in their fourth
   article. -/
   | acts7_51
   /-- Ephesians 4:30: "And do not grieve the Holy Spirit of God, by whom you were
   sealed for the day of redemption." Paul, to believers. -/
   | ephesians4_30
-  /-- 1 Thessalonians 5:19: "Do not quench the Spirit." Paul, to believers. -/
+  /-- 1 Thessalonians 5:19: "Do not extinguish the Spirit." Paul, to
+  believers. -/
   | thessalonians5_19
-  /-- Matthew 12:31–32: "every sin and blasphemy will be forgiven people, but the
-  blasphemy against the Spirit will not be forgiven … either in this age or in
-  the age to come." Jesus, answering the Pharisees who said he cast out demons
-  by Beelzebul. The unforgivable sin is in the Gospels, not in Paul. -/
+  /-- Matthew 12:31–32: "people will be forgiven for every sin and blasphemy,
+  but the blasphemy against the Spirit will not be forgiven … either in this age
+  or in the age to come." Jesus, answering the Pharisees who said he cast out
+  demons by Beelzebul. The unforgivable sin is in the Gospels, not in Paul. -/
   | matthew12_31to32
   /-- Genesis 2:16–17: God commanded the man that he might eat of every tree of
   the garden, "but of the tree of the knowledge of good and evil you shall not
@@ -107,11 +108,11 @@ inductive Claim
   the grace that saves can be finally refused: this is about grace once given,
   not about the grace that converts. -/
   | justifyingGraceCanBeLost
-  /-- Zechariah 1:3, "Return to me … and I will return to you", read with
-  Lamentations 5:21, "Restore us to yourself, O Lord, that we may be restored."
-  Trent pairs the two (Session VI, chapter 5): by the first "we are admonished of
-  our liberty", and in answering with the second "we confess that we are
-  prevented by the grace of God", that is, that grace goes first. -/
+  /-- Zechariah 1:3, "Turn to me … and I will turn to you", read with
+  Lamentations 5:21, "Bring us back to yourself, O Lord, so that we may return
+  to you." Trent pairs the two (Session VI, chapter 5): by the first "we are
+  admonished of our liberty", and in answering with the second "we confess that
+  we are prevented by the grace of God", that is, that grace goes first. -/
   | zechariah1_3WithLamentations5_21
   /-- In Ephesians 2:8 "this" (τοῦτο) points to the whole of "saved by grace
   through faith", and not to "faith" or "grace" on its own. **The reading of the
@@ -159,21 +160,21 @@ inductive Claim
   life and is no part of bringing it about. **The third part of the
   conclusion**, which Trent's fourth canon condemns. -/
   | willIsPassiveInRegeneration
-  /-- John 10:27–29: "My sheep hear my voice, and I know them, and they follow
-  me. I give them eternal life, and they will never perish, and no one will
-  snatch them out of my hand." The first text of the perseverance of the
+  /-- John 10:27–29: "My sheep listen to my voice, and I know them, and they
+  follow me. I give them eternal life, and they will never perish; no one will
+  snatch them from my hand." The first text of the perseverance of the
   saints. -/
   | john10_27to29
-  /-- Philippians 1:6: "And I am sure of this, that he who began a good work in
-  you will bring it to completion at the day of Jesus Christ." -/
+  /-- Philippians 1:6: "For I am sure of this very thing, that the one who began
+  a good work in you will perfect it until the day of Christ Jesus." -/
   | philippians1_6
-  /-- Hebrews 6:4–6: "For it is impossible, in the case of those who have once
-  been enlightened, who have tasted the heavenly gift, and have shared in the
-  Holy Spirit … and then have fallen away, to restore them again to
-  repentance." The text most often set against perseverance. -/
+  /-- Hebrews 6:4–6: "For it is impossible in the case of those who have once
+  been enlightened, tasted the heavenly gift, become partakers of the Holy
+  Spirit … and then have committed apostasy, to renew them again to repentance."
+  The text most often set against perseverance. -/
   | hebrews6_4to6
-  /-- 1 John 2:19: "They went out from us, but they were not of us; for if they
-  had been of us, they would have continued with us." -/
+  /-- 1 John 2:19: "They went out from us, but they did not really belong to us
+  because if they had belonged to us, they would have remained with us." -/
   | firstJohn2_19
   /-- No power from outside can snatch true believers out of Christ's hand. What
   the Remonstrants' fifth article grants from John 10:28, and what no party
@@ -210,29 +211,27 @@ inductive Claim
   What Augustine and Aquinas, Trent, the Lutherans and Wesley hold, each on
   grounds of their own; Westminster and Dort deny it. -/
   | justifiedCanFinallyFallAway
-  /-- Romans 8:29–30: "And those whom he predestined he also called, and those
-  whom he called he also justified, and those whom he justified he also
-  glorified." -/
+  /-- Romans 8:29–30: "And those he predestined, he also called; and those he
+  called, he also justified; and those he justified, he also glorified." -/
   | romans8_29to30
-  /-- Hebrews 10:26–29: "How much worse punishment, do you think, will be
-  deserved by the one who has trampled underfoot the Son of God, and has
-  profaned the blood of the covenant by which he was sanctified, and has
-  outraged the Spirit of grace?" -/
+  /-- Hebrews 10:26–29: "How much greater punishment do you think that person
+  deserves who has contempt for the Son of God, and profanes the blood of the
+  covenant that made him holy, and insults the Spirit of grace?" -/
   | hebrews10_26to29
-  /-- 2 Peter 2:20–22: "For if, after they have escaped the defilements of the
-  world through the knowledge of our Lord and Savior Jesus Christ, they are again
-  entangled in them and overcome, the last state has become worse for them than
-  the first … The dog returns to its own vomit, and the sow, after washing
-  herself, returns to wallow in the mire." -/
+  /-- 2 Peter 2:20–22: "For if after they have escaped the filthy things of the
+  world through the rich knowledge of our Lord and Savior Jesus Christ, they
+  again get entangled in them and succumb to them, their last state has become
+  worse for them than their first … ‘A dog returns to its own vomit,’ and ‘A
+  sow, after washing herself, wallows in the mire.’" -/
   | secondPeter2_20to22
-  /-- Psalm 51:11: "Cast me not away from your presence, and take not your Holy
-  Spirit from me." David's prayer after his sin with Bathsheba. -/
+  /-- Psalm 51:11: "Do not reject me. Do not take your Holy Spirit away from
+  me." David's prayer after his sin with Bathsheba. -/
   | psalm51_11
-  /-- Romans 8:16: "The Spirit himself bears witness with our spirit that we are
-  children of God." -/
+  /-- Romans 8:16: "The Spirit himself bears witness to our spirit that we are
+  God's children." -/
   | romans8_16
-  /-- 1 Corinthians 10:12: "Therefore let anyone who thinks that he stands take
-  heed lest he fall." -/
+  /-- 1 Corinthians 10:12: "So let the one who thinks he is standing be careful
+  that he does not fall." -/
   | firstCorinthians10_12
   /-- Hebrews 10:29 describes one truly sanctified by Christ's blood who falls
   away. Wesley's reading: "he was, at least, justified once". -/
