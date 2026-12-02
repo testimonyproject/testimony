@@ -5,12 +5,12 @@ import Testimony.Logic.Tactic
 /-!
 # TestimonyArguments.Trinity.Order — is the Son less than the Father?
 
-Some texts set the Son below the Father. "The Son can do nothing of his own
-accord, but only what he sees the Father doing" (John 5:19). "The Father is
-greater than I" (John 14:28). The risen Jesus speaks of "my God and your God"
-(John 20:17). "The head of Christ is God" (1 Corinthians 11:3). And at the end
-"the Son himself will also be subjected to him who put all things in subjection
-under him" (1 Corinthians 15:28).
+Some texts set the Son below the Father. "The Son can do nothing on his own
+initiative, but only what he sees the Father doing" (John 5:19). "The Father is
+greater than I am" (John 14:28). The risen Jesus speaks of "my God and your God"
+(John 20:17). "God is the head of Christ" (1 Corinthians 11:3). And at the end
+"the Son himself will be subjected to the one who subjected everything to him"
+(1 Corinthians 15:28).
 
 Ken Kibbey's *Living Systematic Theology* (LST) grades these texts so: "These
 texts establish real personal and mediatorial order, but they do not by

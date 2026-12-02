@@ -542,6 +542,9 @@ def glossary : List Gloss :=
   , gloss "ἀγαπητός"
       [ cite "beloved" lsb (.sectionRef "Mark 1:11")
       , cite "dear" netBible (.sectionRef "Mark 1:11") ]
+  , gloss "πρωτότοκος πάσης κτίσεως"
+      [ cite "the firstborn of all creation" esv (.sectionRef "Colossians 1:15")
+      , cite "the firstborn over all creation" netBible (.sectionRef "Colossians 1:15") ]
   , gloss "ἐκπόρευσις"
       [ propose "procession"
           ("The name Western theology gives the Spirit's origin, which the Greek fathers " ++

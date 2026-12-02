@@ -5,13 +5,16 @@ import Testimony.Logic.Tactic
 /-!
 # TestimonyArguments.Trinity.Deity — are the Son and the Spirit God, and three?
 
-When Thomas saw the risen Jesus he answered him, "My Lord and my God!" (John
+When Thomas saw the risen Jesus he replied to him, "My Lord and my God!" (John
 20:28). John's Gospel opens with the same claim: "In the beginning was the Word,
-and the Word was with God, and the Word was God" (John 1:1). Peter tells Ananias,
-who had lied "to the Holy Spirit", that he had "not lied to man but to God" (Acts
-5:3–4). Ken Kibbey's *Living Systematic Theology* (LST) gathers these texts with
-others and confesses: "The Father is God, the Son is God, and the Holy Spirit is
-God; they are personally distinct without being separate gods."
+and the Word was with God, and the Word was fully God" (John 1:1). The NET's
+"fully" answers to no word in the Greek, καὶ θεὸς ἦν ὁ λόγος, "and the Word was
+God" in the LSB; what θεός ("God") without the article says is the question of
+the next section. Peter tells Ananias, who had lied "to the Holy Spirit", that
+he had "not lied to people but to God" (Acts 5:3–4). Ken Kibbey's *Living
+Systematic Theology* (LST) gathers these texts with others and confesses: "The
+Father is God, the Son is God, and the Holy Spirit is God; they are personally
+distinct without being separate gods."
 
 That sentence makes two claims, and each has a rival that reads the same verses
 otherwise. The first is that the Son and the Spirit are God. Jehovah's Witnesses
@@ -24,21 +27,23 @@ each side cites are mostly the same texts.
 
 The Witnesses' brochure *Should You Believe in the Trinity?* (1989) reads John
 1:1 from the Greek. The first "God" in "the Word was with God" has the article,
-"the" (τὸν θεόν, "God"); the second, in "the Word was God", has none (θεός, "God"). "So John
-1:1 highlights the quality of the Word, that he was 'divine,' 'godlike,' 'a
-god,' but not Almighty God" (p. 27). Their New World Translation renders the
-clause "and the Word was a god". Colossians 1:15 calls the Son "the firstborn of
-all creation", and the brochure reads it as "Jesus was created by God as the
-beginning of God's invisible creations" (p. 14). Of Thomas it offers two
-readings: "To Thomas, Jesus was like 'a god'", or the words were an exclamation
-"spoken to Jesus but directed to God"; "in either case, Thomas did not think
-that Jesus was Almighty God" (p. 29). On "with God" the brochure is on LST's
-side against the Oneness reading: "Someone who is 'with' another person cannot
-be the same as that other person" (p. 27). The holy spirit is "God's active
-force that he uses to accomplish his will", and "personifying the holy spirit"
-does not "make it a spirit person" (pp. 21, 23). The chapter "The Nicene case,
-supplemented" gives answers Christians have made to these readings, Athanasius's
-and Metzger's among them, and the Witnesses' replies to them.
+"the" (τὸν θεόν, "God"); the second, in καὶ θεὸς ἦν ὁ λόγος, "and the Word was
+God", has none (θεός, "God"). "So John 1:1 highlights the quality of the Word,
+that he was 'divine,' 'godlike,' 'a god,' but not Almighty God" (p. 27). Their
+New World Translation renders the clause "and the Word was a god". Colossians
+1:15 calls the Son "the firstborn over all creation" in the NET, πρωτότοκος
+πάσης κτίσεως, "the firstborn of all creation" word for word, and the brochure
+reads it as "Jesus was created by God as the beginning of God's invisible
+creations" (p. 14). Of Thomas it offers two readings: "To Thomas, Jesus was like
+'a god'", or the words were an exclamation "spoken to Jesus but directed to
+God"; "in either case, Thomas did not think that Jesus was Almighty God" (p.
+29). On "with God" the brochure is on LST's side against the Oneness reading:
+"Someone who is 'with' another person cannot be the same as that other person"
+(p. 27). The holy spirit is "God's active force that he uses to accomplish his
+will", and "personifying the holy spirit" does not "make it a spirit person"
+(pp. 21, 23). The chapter "The Nicene case, supplemented" gives answers
+Christians have made to these readings, Athanasius's and Metzger's among them,
+and the Witnesses' replies to them.
 
 Philip Harner's study of the same grammar (1973) agrees that a noun placed
 before the verb without "the", as θεός ("God") is here, is "primarily qualitative": it
@@ -53,18 +58,19 @@ made could not be made by itself" (*Tractates on John* I.11). Calvin reads Acts
 5:4 as Peter saying that "he lieth to God who doth lie to the Holy Ghost. For
 the divinity of the Holy Ghost is manifestly proved by this form of speech."
 
-David Bernard's *The Oneness of God* (1983) reaches the same conclusions from these
-verses: "Jesus is the one God" (ch. 4), and the Holy Spirit is God, as "a
+David Bernard's *The Oneness of God* (1983) reaches the same conclusions from
+these verses: "Jesus is the one God" (ch. 4), and the Holy Spirit is God, as "a
 comparison of Acts 5:3 with 5:4" shows (ch. 6). The Oneness position here is
 given LST's readings of John 1:1, 1:3 and Acts 5:3–4, because they are the
-readings that deliver what Bernard affirms; he is not quoted for Harner's grammar
-or Augustine's argument. What he denies is that "with God" means a second person. "The Word
-was not a separate person or a separate god any more than a man's word is a
-separate person from him. Rather the Word was the thought, plan, or mind of God"
-(ch. 4). When Jesus prays for "the glory that I had with you before the world
-existed" (John 17:5), he speaks of "the glory the Son had in the plan of God from
-the beginning" (ch. 8). And the "name" of Matthew 28:19 is one name, not three:
-"the one name of Matthew 28:19 is Jesus" (ch. 6).
+readings that deliver what Bernard affirms; he is not quoted for Harner's
+grammar or Augustine's argument. What he denies is that "with God" means a
+second person. "The Word was not a separate person or a separate god any more
+than a man's word is a separate person from him. Rather the Word was the
+thought, plan, or mind of God" (ch. 4). When Jesus prays for "the glory I had
+with you before the world was created" (John 17:5), he speaks of "the glory the
+Son had in the plan of God from the beginning" (ch. 8). And the "name" of
+Matthew 28:19 is one name, not three: "the one name of Matthew 28:19 is Jesus"
+(ch. 6).
 
 ## What is checked
 
@@ -142,7 +148,7 @@ def textsMakeTheWordGod : Formula Claim :=
 not being made, with Thomas's confession. -/
 @[trinityDefs]
 def wordLine : Line Claim :=
-  { name := "\"The Word was God\": of God's nature, and not made"
+  { name := "\"And the Word was God\": of God's nature, and not made"
   , grounds :=
       [ p .oneGod, p .wordWasGod, p .allThingsThroughTheWord, p .thomasMyLordAndMyGod
       , p .wordIsGodByNature, p .wordIsUnmade ]
@@ -361,8 +367,8 @@ theorem lstDeity_establishes : Establishes lstDeityCase := by
 theorem lstDeityCase_is_satisfiable : Satisfiable lstDeityCase.premises := by
   satisfied_by nicenReading [trinityDefs]
 
-/-- **Grant "the Word was God" (John 1:1) read as "a god" and Colossians 1:15 as the first thing
-made, and the Son is a creature, not God.** -/
+/-- **Grant "and the Word was God" (John 1:1) read as "a god" and Colossians
+1:15 as the first thing made, and the Son is a creature, not God.** -/
 @[headline]
 theorem witnesses_establish : Establishes witnessesCase := by
   establish [trinityDefs]
