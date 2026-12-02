@@ -165,8 +165,9 @@ inductive Claim
   woman who is not barren. -/
   | ordinaryConceptionIsNoMarvel
   /-- Signs elsewhere in Isaiah are ordinary events: the prophet's children are
-  "signs and portents" (8:18), and so are his walking stripped (20:3) and a
-  harvest of what grows of itself (37:30). -/
+  "reminders and object lessons" (8:18), where "reminders" renders אֹתוֹת
+  ("signs"), the plural of the word for the sign of 7:14, and so are his walking
+  stripped (20:3) and a harvest of what grows of itself (37:30). -/
   | isaianicSignsAreOrdinaryEvents
   /-- Isaiah 7:16 dates the deliverance by a child's infancy: the land is
   deserted before he knows how to refuse evil and choose good. -/
@@ -267,7 +268,7 @@ inductive Claim
   /-- At Genesis 34:3 the Greek's παρθένος ("virgin" or "young woman") describes Dinah as she was
   after the attack, no longer a virgin. **Miller's premise.** -/
   | parthenosDescribesDinahAsSheThenWas
-  /-- Micah 5:3 names only "she who is in labour" as bearing the coming ruler,
+  /-- Micah 5:3 names only "the woman in labor" as bearing the coming ruler,
   with no father mentioned. -/
   | micah5_3NamesMotherOnly
   /-- That maternal-only reference indicates a birth with no human father.
@@ -295,7 +296,7 @@ inductive Claim
   child of 7:14: before he can speak, Damascus and Samaria are despoiled. -/
   | maherShalalHashBazRepeatsTheTimetable
   /-- Micah 5:5–6 sets the ruler from Bethlehem against the Assyrian invasion:
-  "when the Assyrian comes into our land". -/
+  "Should the Assyrians try to invade our land". -/
   | micahRulerFacesAssyria
   /-- Micah 5:2 was read messianically in first-century Judaism: the Messiah
   was expected from Bethlehem. -/

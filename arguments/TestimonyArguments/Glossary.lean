@@ -178,6 +178,9 @@ def glossary : List Gloss :=
       [ cite "with child" lsb (.sectionRef "Isaiah 7:14")
       , cite "pregnant" netBible (.sectionRef "Genesis 16:11")
       , cite "conceive" netBible (.sectionRef "Isaiah 7:14") ]
+  , gloss "אֹתוֹת"
+      [ cite "signs" esv (.sectionRef "Isaiah 8:18")
+      , cite "reminders" netBible (.sectionRef "Isaiah 8:18") ]
   , gloss "זֶרַע"
       [ cite "seed" lsb (.sectionRef "Genesis 3:15")
       , cite "offspring" netBible (.sectionRef "Genesis 3:15") ]
