@@ -91,7 +91,8 @@ argument's alike, because a quotation from any of them may be in either. -/
 def scripture : String × List String :=
   ("The library quotes Scripture from the translations below, by permission of " ++
     "their publishers. The chapters on justification by faith alone, on " ++
-    "salvation by grace alone, on the Trinity and on the virgin birth quote " ++
+    "salvation by grace alone, on the Trinity, on the virgin birth and on " ++
+    "Bethlehem quote " ++
     "the NET Bible (NET); " ++
     "where the NET's English leans one way at a disputed verse, the Greek or " ++
     "Hebrew stands beside it with a more literal rendering. The chapters on " ++

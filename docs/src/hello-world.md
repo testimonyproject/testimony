@@ -16,16 +16,17 @@ one and say "yes, that is what I meant", or "no, that premise is wrong".
 ## The question
 
 Matthew tells how the wise men came to Herod, and how the chief priests and
-scribes told him where the Messiah would be born: "In Bethlehem of Judea, for so
-it is written by the prophet" (Matthew 2:5). Then they quote Micah:
+scribes told him where the Messiah would be born: "In Bethlehem of Judea, for it
+is written this way by the prophet" (Matthew 2:5). Then they quote Micah:
 
-> "And you, O Bethlehem, in the land of Judah, are by no means least among the
-> rulers of Judah; for from you shall come a ruler who will shepherd my people
-> Israel." (Matthew 2:6, ESV, quoting Micah 5:2)
+> "And you, Bethlehem, in the land of Judah, are in no way least among the
+> rulers of Judah, for out of you will come a ruler who will shepherd my people
+> Israel." (Matthew 2:6, NET, quoting Micah 5:2)
 
 The last line is not Micah's: it comes from 2 Samuel 5:2, where God tells David
-"you shall be shepherd of my people Israel". And Matthew does not use his usual
-words, "this took place to fulfil", which is one reason readers differ.
+"You will shepherd my people Israel". And Matthew does not use his usual words,
+that this happened "so that what was spoken by the Lord through the prophet
+would be fulfilled" (1:22), which is one reason readers differ.
 
 Christians have long read Matthew as saying that Micah's words came true in
 Jesus. A reader can also take Matthew to be borrowing an old text for a new
