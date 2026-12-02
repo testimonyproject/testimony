@@ -581,20 +581,22 @@ def baseCite : Claim → AtomMeta
     , source := text [{ ref := .range ⟨.ephesians, 2, 1, 2, 5⟩ }] }
   | .ephesians2_8to9 =>
     { label :=
-        "Ephesians 2:8–9 — by grace you have been saved through faith, and this is not " ++
-        "your own doing; it is the gift of God"
+        "Ephesians 2:8–9 — by grace you are saved through faith, and this is not from " ++
+        "yourselves, it is the gift of God"
     , kind := .textual
     , source := text [{ ref := .range ⟨.ephesians, 2, 8, 2, 9⟩ }] }
   | .romans9_16 =>
-    { label := "Romans 9:16 — it depends not on human will or exertion, but on God, who has mercy"
+    { label :=
+        "Romans 9:16 — it does not depend on human desire or exertion, but on God who " ++
+        "shows mercy"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.romans, 9, 16⟩ }] }
   | .romans11_6 =>
-    { label := "Romans 11:6 — if it is by grace, it is no longer on the basis of works"
+    { label := "Romans 11:6 — if it is by grace, it is no longer by works"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.romans, 11, 6⟩ }] }
   | .acts7_51 =>
-    { label := "Acts 7:51 — you always resist the Holy Spirit"
+    { label := "Acts 7:51 — you are always resisting the Holy Spirit"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.acts, 7, 51⟩ }] }
   | .ephesians4_30 =>
@@ -602,7 +604,7 @@ def baseCite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .verse ⟨.ephesians, 4, 30⟩ }] }
   | .thessalonians5_19 =>
-    { label := "1 Thessalonians 5:19 — do not quench the Spirit"
+    { label := "1 Thessalonians 5:19 — do not extinguish the Spirit"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.firstThessalonians, 5, 19⟩ }] }
   | .matthew12_31to32 =>
@@ -720,8 +722,8 @@ def baseCite : Claim → AtomMeta
         , confidence := .disputed } }
   | .zechariah1_3WithLamentations5_21 =>
     { label :=
-        "Zechariah 1:3 (\"return to me, and I will return to you\") with Lamentations 5:21 " ++
-        "(\"restore us to yourself, O Lord\")"
+        "Zechariah 1:3 (\"turn to me, and I will turn to you\") with
+        Lamentations 5:21 " ++ "(\"bring us back to yourself, O Lord\")"
     , kind := .textual
     , source :=
         { primary :=
@@ -822,12 +824,12 @@ def baseCite : Claim → AtomMeta
         , tradition := .reformedProtestant
         , confidence := .disputed } }
   | .john10_27to29 =>
-    { label := "John 10:27–29 — they will never perish, and no one will snatch them out of my hand"
+    { label := "John 10:27–29 — they will never perish, and no one will snatch them from my hand"
     , kind := .textual
     , source := text [{ ref := .range ⟨.john, 10, 27, 10, 29⟩ }] }
   | .philippians1_6 =>
     { label :=
-        "Philippians 1:6 — he who began a good work in you will bring it to completion"
+        "Philippians 1:6 — the one who began a good work in you will perfect it"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.philippians, 1, 6⟩ }] }
   | .hebrews6_4to6 =>
@@ -837,7 +839,7 @@ def baseCite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .range ⟨.hebrews, 6, 4, 6, 6⟩ }] }
   | .firstJohn2_19 =>
-    { label := "1 John 2:19 — they went out from us, but they were not of us"
+    { label := "1 John 2:19 — they went out from us, but they did not really belong to us"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.firstJohn, 2, 19⟩ }] }
   | .noneSnatchedByForce =>
@@ -915,7 +917,7 @@ def baseCite : Claim → AtomMeta
         , tradition := .romanCatholic
         , confidence := .disputed } }
   | .romans8_29to30 =>
-    { label := "Romans 8:29–30 — those whom he justified he also glorified"
+    { label := "Romans 8:29–30 — those he justified, he also glorified"
     , kind := .textual
     , source := text [{ ref := .range ⟨.romans, 8, 29, 8, 30⟩ }] }
   | .hebrews10_26to29 =>
@@ -931,15 +933,17 @@ def baseCite : Claim → AtomMeta
     , kind := .textual
     , source := text [{ ref := .range ⟨.secondPeter, 2, 20, 2, 22⟩ }] }
   | .psalm51_11 =>
-    { label := "Psalm 51:11 — take not your Holy Spirit from me"
+    { label := "Psalm 51:11 — do not take your Holy Spirit away from me"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.psalms, 51, 11⟩ }] }
   | .romans8_16 =>
-    { label := "Romans 8:16 — the Spirit himself bears witness with our spirit"
+    { label := "Romans 8:16 — the Spirit himself bears witness to our spirit"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.romans, 8, 16⟩ }] }
   | .firstCorinthians10_12 =>
-    { label := "1 Corinthians 10:12 — let anyone who thinks that he stands take heed lest he fall"
+    { label :=
+        "1 Corinthians 10:12 — let the one who thinks he is standing be careful that he " ++
+        "does not fall"
     , kind := .textual
     , source := text [{ ref := .verse ⟨.firstCorinthians, 10, 12⟩ }] }
   | .hebrews10DescribesTheSanctifiedWhoFall =>
