@@ -145,9 +145,11 @@ def augustineOnTheThief : Source :=
 the desire for baptism brings about its fruits, the washing itself is not
 necessary for salvation: the Catechism says it "assures them the salvation that
 they were not able to receive through the sacrament" (1259). Feeney accepts that
-the desire justifies and denies that it saves; his own words for that denial
-have not been read and checked here. So what he denies is the starting
-point, this saving fruit as the Catechism states it, and not the step. -/
+the desire justifies and denies that it saves: "you cannot be justified unless
+you want the water Jesus bequeathed us on the Mount of Olives; and you cannot be
+saved until that water is poured on your head!" (*Bread of Life*, "Christmas and
+Salvation"). So what he denies is the starting point, this saving fruit as the
+Catechism states it, and not the step. -/
 def catechismOnDesire : Source :=
   { primary := .work catechismCatholicChurch (.sectionRef "1259")
   , tradition := .romanCatholic
@@ -458,13 +460,14 @@ def baseCite : Claim → AtomMeta
       --
       -- Rated `wellSupported`, not `disputed`: no source has been found that
       -- *argues* the healing sense at 7:50 (Crossref and the open web, September
-      -- and November 2026). One classification the other way is on record and
-      -- not yet cited: Thayer's lexicon lists Luke 7:50 among the uses meaning
-      -- "to make well, heal", adding that others take it of spiritual healing.
-      -- It gives no argument, and its edition and page have not been verified.
-      -- Whether an unargued listing in a lexicon makes the premise `disputed` is
-      -- a question for the rating audit; if it does, nothing in the dispute
-      -- moves, because Luke's case already rests on a step rated `disputed`.
+      -- and November 2026). One classification the other way is on record:
+      -- Thayer's lexicon (`thayerLexicon`, s.v. σῴζω, sense 1 a) lists Luke 7:50
+      -- among the uses meaning "to make well, heal, restore to health", adding
+      -- "others understand this as including spiritual healing". It gives no
+      -- argument, so it does not make the premise `disputed`: a rating moves
+      -- only with a cited argument, never with a bare listing (Dean, November
+      -- 2026, library-wide). Read on biblehub.com, which does not name the
+      -- printing it reproduces, so no page is given.
       -- The formula means "made you well" at 8:48, 17:19 and 18:42, which is why
       -- the premise is not `consensus`. A cited argument for healing here would
       -- lower it, and would enter `Dispute.lean` as a party.
@@ -2028,7 +2031,7 @@ def baseCite : Claim → AtomMeta
     { label := "The washing itself is necessary for salvation, though desire may justify"
     , kind := .theological
     , source :=
-        { primary := .work feeneyBreadOfLife .whole
+        { primary := .work feeneyBreadOfLife (.sectionRef "Christmas and Salvation")
         , tradition := .romanCatholic
         , confidence := .disputed } }
   | .baptismOrItsDesire =>
