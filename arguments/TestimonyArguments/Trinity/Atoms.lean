@@ -17,19 +17,20 @@ open Testimony
 
 /-- The atomic claims this argument is built from. -/
 inductive Claim
-  /-- John 15:26: "the Spirit of truth, who proceeds from the Father". -/
+  /-- John 15:26: "the Spirit of truth who goes out from the Father"; the Greek
+  verb is ἐκπορεύεται, "proceeds" in the LSB. -/
   | john15_26ProceedsFromTheFather
-  /-- The Son sends the Spirit: "whom I will send to you from the Father" (John
+  /-- The Son sends the Spirit: "whom I will send you from the Father" (John
   15:26); "if I go, I will send him to you" (John 16:7). -/
   | sonSendsTheSpirit
-  /-- The Spirit is named for the Son: "God has sent the Spirit of his Son into
-  our hearts" (Galatians 4:6); "the Spirit of Christ" (Romans 8:9). -/
+  /-- The Spirit is named for the Son: "God sent the Spirit of his Son into our
+  hearts" (Galatians 4:6); "the Spirit of Christ" (Romans 8:9). -/
   | spiritOfTheSon
-  /-- Acts 2:33: the exalted Son, "having received from the Father the promise
-  of the Holy Spirit", has poured him out. -/
+  /-- Acts 2:33: the exalted Son, "having received the promise of the Holy
+  Spirit from the Father", has poured him out. -/
   | acts2_33SonPoursOutTheSpirit
-  /-- John 16:14: "He will glorify me, for he will take what is mine and declare
-  it to you." LST does not cite it; Aquinas rests on it. -/
+  /-- John 16:14: "He will glorify me because he will receive from me what is
+  mine and will tell it to you." LST does not cite it; Aquinas rests on it. -/
   | john16_14TakesWhatIsTheSons
   /-- **What every party grants.** The Spirit is related to the Son as well as to
   the Father, as his sending by the Son and his name, "Spirit of the Son", show.
@@ -38,11 +39,11 @@ inductive Claim
   vocabulary a "real relation" in God is a relation of origin, and read that way
   the claim would be the Filioque itself. -/
   | spiritRelatedToBoth
-  /-- **The Western reading of John 16:14.** "He will take what is mine" speaks
-  of what the Spirit has from the Son, and so of where he is from, not only of
-  what he makes known. Aquinas: "although we do not find it verbally expressed
-  in Holy Scripture that the Holy Ghost proceeds from the Son, still we do find
-  it in the sense of Scripture". -/
+  /-- **The Western reading of John 16:14.** "He will receive from me what is
+  mine" speaks of what the Spirit has from the Son, and so of where he is from,
+  not only of what he makes known. Aquinas: "although we do not find it verbally
+  expressed in Holy Scripture that the Holy Ghost proceeds from the Son, still
+  we do find it in the sense of Scripture". -/
   | receivingIsOrigin
   /-- **The Western reading of the Son's sending.** The Son's sending of the
   Spirit, and the Spirit's name "Spirit of the Son", rest on an eternal relation
@@ -52,7 +53,7 @@ inductive Claim
   origin. -/
   | missionRevealsEternalRelation
   /-- The Son and the Spirit are two persons, not one: Jesus calls the Spirit
-  "another Helper" (John 14:16). -/
+  "another Advocate" (John 14:16). -/
   | sonAndSpiritDistinct
   /-- **The Western reading from distinction.** The divine persons are distinguished from
   one another only by opposed relations of origin, so two persons with no
@@ -81,22 +82,22 @@ inductive Claim
   definition, and tagged with Rome's tradition, because a citation carries one
   tradition. -/
   | filioque
-  /-- John 5:19, 30: "the Son can do nothing of his own accord, but only what he
-  sees the Father doing"; "I seek not my own will but the will of him who sent
-  me." -/
+  /-- John 5:19, 30: "the Son can do nothing on his own initiative, but only
+  what he sees the Father doing"; "I do not seek my own will, but the will of
+  the one who sent me." -/
   | sonDoesNothingOfHimself
-  /-- John 14:28: "the Father is greater than I." -/
+  /-- John 14:28: "the Father is greater than I am." -/
   | fatherIsGreater
   /-- John 20:17: the risen Jesus says, "I am ascending to my Father and your
   Father, to my God and your God." -/
   | fatherIsGodOfTheRisenSon
-  /-- 1 Corinthians 11:3: "the head of Christ is God." -/
+  /-- 1 Corinthians 11:3: "God is the head of Christ." -/
   | headOfChristIsGod
-  /-- 1 Corinthians 15:28: "the Son himself will also be subjected to him who put
-  all things in subjection under him, that God may be all in all." -/
+  /-- 1 Corinthians 15:28: "the Son himself will be subjected to the one who
+  subjected everything to him, so that God may be all in all." -/
   | sonSubjectAtTheEnd
-  /-- Philippians 2:6: Christ Jesus, "though he was in the form of God, did not
-  count equality with God a thing to be grasped." -/
+  /-- Philippians 2:6: Christ Jesus, "though he existed in the form of God, did
+  not regard equality with God as something to be grasped." -/
   | sonInTheFormOfGod
   /-- **What every party grants.** There is a real order between the Father and
   the Son in the work of salvation: the Father sends, and the Son is sent, obeys,
@@ -142,40 +143,45 @@ inductive Claim
   authority and submission between the Father and the Son, as the persons are,
   not only in the work of salvation. -/
   | eternalAuthorityAndSubmission
-  /-- There is one God: "Hear, O Israel: The LORD our God, the LORD is one"
+  /-- There is one God: "Hear, O Israel: The LORD is our God, the LORD is one!"
   (Deuteronomy 6:4); "there is no God but one" (1 Corinthians 8:4). -/
   | oneGod
   /-- John 1:1: "In the beginning was the Word, and the Word was with God". -/
   | wordWithGod
-  /-- John 1:1: "and the Word was God" (καὶ θεὸς ἦν ὁ λόγος). The Greek word for
-  God, θεός, stands first and has no article. The New World Translation renders
-  it "and the Word was a god". -/
+  /-- John 1:1: "and the Word was fully God", in the NET. The Greek is καὶ θεὸς
+  ἦν ὁ λόγος, "and the Word was God" in the LSB: the word for God, θεός, stands
+  first and has no article, and no word in it answers to the NET's "fully",
+  which gives the NET's reading of what θεός without the article says. The New
+  World Translation renders it "and the Word was a god". -/
   | wordWasGod
-  /-- John 1:3: "All things were made through him, and without him was not any
-  thing made that was made." -/
+  /-- John 1:3: "All things were created by him, and apart from him not one
+  thing was created that has been created." -/
   | allThingsThroughTheWord
-  /-- John 20:28: "Thomas answered him, 'My Lord and my God!'" -/
+  /-- John 20:28: "Thomas replied to him, 'My Lord and my God!'" -/
   | thomasMyLordAndMyGod
   /-- Acts 5:3–4: "Ananias, why has Satan filled your heart to lie to the Holy
-  Spirit …? You have not lied to man but to God." -/
+  Spirit …? You have not lied to people but to God!" -/
   | lyingToTheSpirit
   /-- The Spirit speaks of himself as "I" and can be grieved: "the Holy Spirit
   said, 'Set apart for me Barnabas and Saul for the work to which I have called
   them'" (Acts 13:2); "do not grieve the Holy Spirit of God" (Ephesians 4:30). -/
   | spiritSpeaksAsHimself
-  /-- John 17:5: "Father, glorify me in your own presence with the glory that I
-  had with you before the world existed." -/
+  /-- John 17:5: "Father, glorify me at your side with the glory I had with you
+  before the world was created." -/
   | gloryBeforeTheWorld
-  /-- Matthew 28:19: "baptizing them in the name of the Father and of the Son and
-  of the Holy Spirit". -/
+  /-- Matthew 28:19: "baptizing them in the name of the Father and the Son and
+  the Holy Spirit". -/
   | oneNameOfThree
   /-- Colossians 1:15: the Son "is the image of the invisible God, the firstborn
-  of all creation." -/
+  over all creation". The Greek is πρωτότοκος πάσης κτίσεως, "the firstborn of
+  all creation" in the ESV, and the NET's "over" gives its reading of how the
+  firstborn stands to creation. -/
   | firstbornOfAllCreation
-  /-- **The Nicene reading of "the Word was God" (John 1:1).** "Nicene", here and
-  below, is named for the creed of Nicaea (325), which confessed the Son of one
-  being with the Father. God (θεός), without "the", says what the Word is: he has
-  the nature of the one God. Harner: "the logos [the Word] has the nature of theos
+  /-- **The Nicene reading of "and the Word was God" (καὶ θεὸς ἦν ὁ λόγος, John
+  1:1).** "Nicene", here and below, is named for the creed of Nicaea (325),
+  which confessed the Son of one being with the Father. God (θεός), without
+  "the", says what the Word is: he has the nature of the one God. Harner: "the
+  logos [the Word] has the nature of theos
   [God]" (as the New World Translation's reference edition quotes him). -/
   | wordIsGodByNature
   /-- **The Nicene reading of John 1:3.** Everything that was made was made through
@@ -183,29 +189,30 @@ inductive Claim
   which all things were made could not be made by itself". -/
   | wordIsUnmade
   /-- **The Nicene reading of Acts 5:3–4.** Peter names the Spirit that Ananias
-  lied to as God: to lie to the Holy Spirit is to lie, "not to man but to God".
-  Calvin: "the divinity of the Holy Ghost is manifestly proved by this form of
-  speech". -/
+  lied to as God: to lie to the Holy Spirit is to have "not lied to people but
+  to God". Calvin: "the divinity of the Holy Ghost is manifestly proved by this
+  form of speech". -/
   | spiritLiedToIsGod
   /-- **The Nicene reading of the Spirit's speech.** The Spirit who says "set apart
   for me" and can be grieved is a person, not a power or a force. -/
   | spiritIsAPerson
-  /-- **The Nicene reading of John 1:1 and 17:5.** "With God" and "the glory that
-  I had with you" speak of one person beside another before the world was made,
+  /-- **The Nicene reading of John 1:1 and 17:5.** "With God" and "the glory I
+  had with you" speak of one person beside another before the world was made,
   not of a thought or a plan in God's mind. -/
   | wordIsAnotherWithGod
   /-- **The Nicene reading of Matthew 28:19.** Three are named, the Father, the
   Son and the Holy Spirit, and the one "name" is theirs together. -/
   | threeNamedInOneName
-  /-- **The Witnesses' reading of "the Word was God" (John 1:1).** God (θεός),
-  without "the", means "a god": the Word is "'divine,' 'godlike,' 'a god,' but not
-  Almighty God" (*Should You Believe in the Trinity?*). -/
+  /-- **The Witnesses' reading of "and the Word was God" (καὶ θεὸς ἦν ὁ λόγος,
+  John 1:1).** God (θεός), without "the", means "a god": the Word is "'divine,'
+  'godlike,' 'a god,' but not Almighty God" (*Should You Believe in the
+  Trinity?*). -/
   | wordIsAGod
-  /-- **The Witnesses' reading of Colossians 1:15.** "Firstborn of all creation"
-  means that the Son is the first thing God created, through whom he made all
-  other things: "Jesus was created by God as the beginning of God's invisible
-  creations". The New World Translation renders Colossians 1:16 "all other
-  things were created". -/
+  /-- **The Witnesses' reading of Colossians 1:15.** "Firstborn of all
+  creation", as the New World Translation renders it, means that the Son is the
+  first thing God created, through whom he made all other things: "Jesus was
+  created by God as the beginning of God's invisible creations". The New World
+  Translation renders Colossians 1:16 "all other things were created". -/
   | firstbornIsFirstCreated
   /-- **The Witnesses' reading of the Spirit.** The holy spirit is God's active
   force, not a person; where Scripture has it speak or be grieved, it is
@@ -242,20 +249,21 @@ inductive Claim
   Spirit is God; they are personally distinct without being separate gods." -/
   | triuneGod
   /-- 1 Corinthians 8:6: "for us there is one God, the Father, from whom are all
-  things and for whom we exist, and one Lord, Jesus Christ". -/
+  things and for whom we live, and one Lord, Jesus Christ". -/
   | fatherIsGod
-  /-- John 8:17–18: "In your Law it is written that the testimony of two people is
-  true. I am the one who bears witness about myself, and the Father who sent me
-  bears witness about me." -/
+  /-- John 8:17–18: "It is written in your law that the testimony of two men is
+  true. I testify about myself and the Father who sent me testifies about
+  me." -/
   | twoWitnesses
-  /-- The Father speaks from heaven to the Son on earth: "This is my beloved Son,
-  with whom I am well pleased; listen to him" (Matthew 17:5); "'Father, glorify
-  your name.' Then a voice came from heaven: 'I have glorified it, and I will
-  glorify it again'" (John 12:28). -/
+  /-- The Father speaks from heaven to the Son on earth: "This is my one dear
+  Son, in whom I take great delight. Listen to him!" (Matthew 17:5), where "one
+  dear" renders ἀγαπητός, "beloved" in the LSB; "'Father, glorify your name.'
+  Then a voice came from heaven, 'I have glorified it, and I will glorify it
+  again'" (John 12:28). -/
   | voiceFromHeaven
-  /-- John 10:34–35: "Jesus answered them, 'Is it not written in your Law, "I said,
-  you are gods"? If he called them gods to whom the word of God came — and
-  Scripture cannot be broken'" (quoting Psalm 82:6). -/
+  /-- John 10:34–35: "Jesus answered, 'Is it not written in your law, "I said,
+  you are gods"? If those people to whom the word of God came were called "gods"
+  (and the scripture cannot be broken)'" (quoting Psalm 82:6). -/
   | othersCalledGods
   /-- **Tertullian's reading of John 8:17–18.** The two witnesses the law requires
   are two, the Son and the Father: "if He were one — being at once both the Son
@@ -309,19 +317,19 @@ inductive Claim
   ever'". The New World Translation renders it "God is your throne forever and
   ever". -/
   | throneOGod
-  /-- Titus 2:13: "waiting for our blessed hope, the appearing of the glory of our
-  great God and Savior Jesus Christ". The New World Translation renders it "the
-  great God and of our Savior, Jesus Christ". -/
+  /-- Titus 2:13: "as we wait for the happy fulfillment of our hope in the
+  glorious appearing of our great God and Savior, Jesus Christ". The New World
+  Translation renders it "the great God and of our Savior, Jesus Christ". -/
   | greatGodAndSavior
-  /-- Romans 9:5: "from their race, according to the flesh, is the Christ, who is
-  God over all, blessed forever. Amen." The New World Translation renders it "the
-  Christ descended according to the flesh. God, who is over all, be praised
+  /-- Romans 9:5: "from them, by human descent, came the Christ, who is God over
+  all, blessed forever! Amen." The New World Translation renders it "the Christ
+  descended according to the flesh. God, who is over all, be praised
   forever." -/
   | godOverAll
-  /-- Philippians 2:10–11: "so that at the name of Jesus every knee should bow …
+  /-- Philippians 2:10–11: "so that at the name of Jesus every knee will bow …
   and every tongue confess that Jesus Christ is Lord", which is what Isaiah
-  45:23 says of the LORD: "To me every knee shall bow, every tongue shall swear
-  allegiance." -/
+  45:23 says of the LORD: "Surely every knee will bow to me, every tongue will
+  solemnly affirm." -/
   | everyKneeToJesus
   /-- **What the Nicene case concludes of the Son.** The Son is a person other than
   the Father, not the Father himself under another name. -/

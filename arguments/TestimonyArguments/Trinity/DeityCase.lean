@@ -38,7 +38,7 @@ texts the same way, and the Witnesses have answered each:
 - "The Christ, who is God over all, blessed forever" (Romans 9:5). Calvin: "the
   words most evidently mean this". The New World Translation puts a full stop
   before "God" and reads a praise of the Father.
-- "At the name of Jesus every knee should bow" (Philippians 2:10–11), which is
+- "At the name of Jesus every knee will bow" (Philippians 2:10–11), which is
   what Isaiah 45:23 says of the LORD. Calvin: "everything may be accomplished in
   him that God, by the prophet Isaiah, exclusively claims to himself". The
   Witnesses read the honour as given "to the glory of God the Father", by one
@@ -53,19 +53,20 @@ of the six, and nothing less (`son_is_god_burden`).
 A modalist holds the Father, the Son and the Spirit to be one person showing
 himself in three ways, as Oneness does. Tertullian wrote *Against Praxeas* about
 213 against one, Praxeas, who, he says, "put to flight the Paraclete [the
-Helper, the Holy Spirit], and … crucified the Father". Two of his arguments answer
-the Oneness reading directly. When Jesus says the law asks for two witnesses and
-names himself and the Father (John 8:17–18), "if He were one — being at once both
-the Son and the Father — He certainly would not have quoted the sanction of the
-law, which requires not the testimony of one, but of two". And when the Son asks
-on earth and the Father answers from heaven (John 12:28; Matthew 17:5), "how many
-Persons do you discover, obstinate Praxeas? Are there not as many as there are
-voices?" Bernard answers both: the two witnesses, he says, are "the Father (the
-divine Spirit) and the man Jesus", and the voice is "only another manifestation of
-the omnipresent Spirit of God". Tertullian's own account comes close to the
-Oneness reading at one point: before creation, he says, the Word was God's "own
-Thought", what "the Greeks call λόγος [Word]" (*logos*, "word" or "reason") (ch. 5),
-and only at creation a second person (ch. 7). That concession is not encoded.
+Advocate, the Holy Spirit], and … crucified the Father". Two of his arguments
+answer the Oneness reading directly. When Jesus says the law asks for two
+witnesses and names himself and the Father (John 8:17–18), "if He were one —
+being at once both the Son and the Father — He certainly would not have quoted
+the sanction of the law, which requires not the testimony of one, but of two".
+And when the Son asks on earth and the Father answers from heaven (John 12:28;
+Matthew 17:5), "how many Persons do you discover, obstinate Praxeas? Are there
+not as many as there are voices?" Bernard answers both: the two witnesses, he
+says, are "the Father (the divine Spirit) and the man Jesus", and the voice is
+"only another manifestation of the omnipresent Spirit of God". Tertullian's own
+account comes close to the Oneness reading at one point: before creation, he
+says, the Word was God's "own Thought", what "the Greeks call λόγος [Word]"
+(*logos*, "word" or "reason") (ch. 5), and only at creation a second person (ch.
+7). That concession is not encoded.
 
 Arius, the Alexandrian priest who held the Son a creature, read "firstborn of all
 creation" (Colossians 1:15) much as the Witnesses do. Athanasius, writing against
