@@ -105,9 +105,17 @@ for no one is made just "by works but by the habit of faith, not acquired but
 infused", the faith "vivified by charity" (*charitate informatum*, "formed by
 charity"). And the law "commands that good be done and evils avoided, and by
 commanding it puts one under the obligation without giving the virtue to obey"
-(*Super Galatas* 3, lect. 4). So the charity that forms faith is, for Aquinas, not
-the law kept but a gift poured in, and justifying faith formed by it is not
-justification by the law.
+(*Super Galatas* 3, lect. 4). So for Aquinas the charity that forms faith is a gift
+poured in, not the law kept by our own strength. That answers where the charity
+comes from, which is the question of grace alone, and both sides grant that it is
+given. Luther's argument is about what the charity is: love is what the law
+commands, whoever supplies it. Calvin names the move. The Schoolmen, he says,
+interpret "divine grace to mean not the imputation of gratuitous righteousness,
+but the assistance of the Spirit in the study of holiness" (*Institutes*
+III.xi.15); and though "the only faith which justifies is that which works by
+love", "love does not give it its justifying power" (III.xi.20). So Aquinas's
+reason leaves Luther's step where it was, and it stays `disputed`: Aquinas still
+grants the step's starting points and denies its conclusion.
 
 Two limits. Removing Aquinas's reading does not establish Calvin's: "not formed
 by charity" is a weaker claim than "trust". And the Catholic reply rests on
