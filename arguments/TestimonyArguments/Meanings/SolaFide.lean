@@ -113,6 +113,14 @@ abbrev faithAlone : Content := rl .soleInstrumentOf (cn .faith) (cn .justificati
 /-- Matthew 4:17. -/
 @[nolint defsWithUnderscore] abbrev matt4_17 : PassageRange := vs .matthew 4 17
 
+/-- The tax collector of Luke 18:13, who stood far off and prayed for mercy: the
+same particular, by the same name, as in the canonical witness argument, so the
+two arguments' claims about him meet. -/
+abbrev taxCollector : Term := pt "the tax collector of Luke 18:13, who prayed for mercy" .agent
+
+/-- The Pharisee of Luke 18:11–12, who listed his fasting and his tithes. -/
+abbrev pharisee : Term := pt "the Pharisee of Luke 18:11–12, who listed his works" .agent
+
 /-- **Purgatory, as the Council of Florence defines it**: the cleansing after
 death is how the penitent who die owing temporal punishment have it remitted. -/
 abbrev purgatory : Content :=
@@ -246,7 +254,8 @@ def means : Claim → Statement
   | .christsWorkIsTheWholeGround =>
     .holds (rl .soleGroundOf (cn .christsDeath) (cn .justification))
   | .luke18_9_14TaxCollectorJustified =>
-    .opaque "Luke 18:9–14: the tax collector, not the Pharisee, went home justified"
+    .says luke18_9_14 <| .both (rl .isA taxCollector (wd .dikaioo (vs .luke 18
+    14))) (.not (rl .isA pharisee (wd .dikaioo (vs .luke 18 14))))
   | .luke18JustifiedIsVerdict => .means .dikaioo (.passage (vs .luke 18 14)) .verdict
   | .taxCollectorBringsNoWorks =>
     .teaches luke18_9_14 (rl .excludedFrom (cn .works) (wd .dikaioo (vs .luke 18 14)))
@@ -588,27 +597,27 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and forty-three of the two hundred are analysed.** Of the
-fifty-seven that are not, two are the claims of the chapter on what was read in
-Paul before Trent: what the fathers wrote of faith alone, and justification with
-no prior work earning it. One is the chapter on faith working through love: that
-the Abraham of Romans 4 was already a believer. Seventeen are the claims of the
-chapter on the Reformation's case: thirteen texts its voices argue from, the
-schoolmen's faith formed by love, the Regensburg article's faith efficacious
-through love, Contarini's righteousness inherent in us, and the resting on
-Christ's righteousness given, which need words the vocabulary lacks: a form, an
-efficacy, an inherence and a resting on. Fifteen are the claims of the chapters
-on whether justification has degrees and on Abraham, whose content (a verdict's
-degrees, a covenant rite, a grant, a testing) the vocabulary cannot yet state.
-Three are the claims of the chapter on what forgiveness left unpaid that need a
-word the vocabulary lacks: Matthew 12:32's "in the age to come" (a time), David
-forgiven and his son dying (a story's outcome), and the early church's offerings
-for the dead (a practice, as against a teaching). Of the other sixteen, four are
-Pius XII's and Trent's claims about the Vulgate and one is the textual
-principle, whose content is a rule about texts and translations the vocabulary
-cannot yet state; the other eleven are the narrative texts of the thief and the
-tax collector, John 3:36's "whoever does not obey" and the Reformed reading of
-the obedience it requires, Galatians 1:6–9, Christ's command to baptise, Trent's
+/-- **A hundred and forty-four of the two hundred are analysed.**
+Of the fifty-six that are not, two are the claims of the chapter on what was
+read in Paul before Trent: what the fathers wrote of faith alone, and
+justification with no prior work earning it. One is the chapter on faith working
+through love: that the Abraham of Romans 4 was already a believer. Seventeen are
+the claims of the chapter on the Reformation's case: thirteen texts its voices
+argue from, the schoolmen's faith formed by love, the Regensburg article's faith
+efficacious through love, Contarini's righteousness inherent in us, and the
+resting on Christ's righteousness given, which need words the vocabulary lacks:
+a form, an efficacy, an inherence and a resting on. Fifteen are the claims of
+the chapters on whether justification has degrees and on Abraham, whose content
+(a verdict's degrees, a covenant rite, a grant, a testing) the vocabulary cannot
+yet state. Three are the claims of the chapter on what forgiveness left unpaid
+that need a word the vocabulary lacks: Matthew 12:32's "in the age to come" (a
+time), David forgiven and his son dying (a story's outcome), and the early
+church's offerings for the dead (a practice, as against a teaching). Of the
+other fifteen, four are Pius XII's and Trent's claims about the Vulgate and one
+is the textual principle, whose content is a rule about texts and translations
+the vocabulary cannot yet state; the other ten are the narrative text of the
+thief, John 3:36's "whoever does not obey" and the Reformed reading of the
+obedience it requires, Galatians 1:6–9, Christ's command to baptise, Trent's
 "laver, or the desire thereof", Luke's law-observance, the texts that promise a
 reward, and 1 Peter 2:5 on sacrifices acceptable through Christ. Each needs a
 word the vocabulary lacks — a command, a curse, a disjunction, a story's
@@ -619,7 +628,7 @@ person judged in the state he dies in (a time and a state), light sins as
 against grave ones (a measure), and a favour earned in life (merit). Aquinas's
 account of justification as a change adds one claim, with a meaning: that the
 Latin West read *iustificare* as "make righteous". -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (143, 200) := by decide +kernel
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (144, 200) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
@@ -628,18 +637,19 @@ Matthew 3:11, three ways. Fifteen readings at six places; each pair is counted
 in both orders, so twenty-six ordered pairs. -/
 theorem contested_length : (HasMeanings.contested (α := Claim)).length = 28 := by decide
 
-/-- **Twenty-eight claims turn on δικαιόω ("justify")**: six Pauline texts that use it or name
-renewal beside it; the forensic reading of Paul's word, the renewal reading,
-Augustine's gloss, and the two senses he gives; that Titus 3:5–7 uses it in Paul's
-sense; that Romans 5:19's "righteous" bears on it; that it keeps one sense in Romans
-3:28 and Galatians 2:16; that the Latin *iustificare* bears its sense; the verdict
-and the tax collector of Luke 18; James 2:21–25, James 2:24, and whether 2:24 is
-compatible with Paul; the word outside Paul, Trent's reading of James's word, the
-claim that James's word is Paul's, the claim that it is the word as used outside
-Paul, and that it keeps one sense through James 2:21–25; Revelation 22:11 and
-Sirach 18:22, each in the Latin and in the Greek; and Acts 13:39, where everyone who
-believes is justified. -/
-theorem about_dikaioo : (HasMeanings.about (α := Claim) .dikaioo).length = 29 := by decide
+/-- **Thirty claims turn on δικαιόω ("justify")**: six Pauline texts that use it
+or name renewal beside it; the forensic reading of Paul's word, the renewal
+reading, Augustine's gloss, and the two senses he gives; that Titus 3:5–7 uses
+it in Paul's sense; that Romans 5:19's "righteous" bears on it; that it keeps
+one sense in Romans 3:28 and Galatians 2:16; that the Latin *iustificare* bears
+its sense; the verdict the tax collector of Luke 18 bringing no works, and that
+he, not the Pharisee, went home justified; James 2:21–25, James 2:24, and
+whether 2:24 is compatible with Paul; the word outside Paul, Trent's reading of
+James's word, the claim that James's word is Paul's, the claim that it is the
+word as used outside Paul, and that it keeps one sense through James 2:21–25;
+Revelation 22:11 and Sirach 18:22, each in the Latin and in the Greek; and Acts
+13:39, where everyone who believes is justified. -/
+theorem about_dikaioo : (HasMeanings.about (α := Claim) .dikaioo).length = 30 := by decide
 
 /-- The sola fide exclusions, as the joins below list them. -/
 def exclusionList : List (Claim × Claim) :=
