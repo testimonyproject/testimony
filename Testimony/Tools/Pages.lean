@@ -1000,11 +1000,21 @@ elab_rules : command
 def sectionsOf (catalogue : List Argument) (harvest : List Body) : List (Argument × Body) :=
   catalogue.filterMap fun a => (harvest.find? (·.ns == a.ns)).map (a, ·)
 
+/-- A draft notice (`draftNotice`), set as the abstract is in a document of
+several: a small quotation, under the heading it belongs to. -/
+def latexDraftNotice (notice : String) : String :=
+  "\\begin{quote}\\small\\noindent " ++ Logic.Latex.prose notice ++ "\\end{quote}\n\n"
+
+#guard (latexDraftNotice (draftNotice false)).startsWith
+  "\\begin{quote}\\small\\noindent \\textbf{Draft.} This argument is open for review."
+
 /-- An argument set as chapters, in print: each chapter a `\subsection*` in the
 table of contents, its modules' prose, the legend where the outline puts it,
 and the declarations behind the chapter under "How this is checked", as the
 site sets them. -/
 def latexChapters (a : Argument) (b : Body) : String :=
+  -- A draft argument's notice is set once, under its heading; a draft chapter of a
+  -- finished argument carries its own.
   String.join (a.chapters.map fun c =>
     let parts := c.modules.filterMap fun m => b.parts.find? (·.module == m)
     let heading := Logic.Latex.escape c.title
@@ -1017,6 +1027,7 @@ def latexChapters (a : Argument) (b : Body) : String :=
         "\\addcontentsline{toc}{subsection}{\\scshape " ++ t ++ "}\n"
     part ++ "\\subsection*{" ++ heading ++ "}\n\\addcontentsline{toc}{subsection}{" ++ heading ++
       "}\n" ++
+    (if c.draft && !a.draft then latexDraftNotice (draftNotice true) else "") ++
     String.join (parts.zipIdx.map fun (p, j) =>
       (if j == 0 || p.subtitle.isEmpty then ""
        else sub (match p.subtitle.toList with
@@ -1076,6 +1087,7 @@ def latexDocument (title note : String) (sections : List (Argument × Body))
     Logic.Latex.sectionHeading a.title ++
       (if credits && !alone then "\\creditline{" ++ a.ns.toString ++ "}\n\n" else "") ++
       (if alone then "" else latexAbstract a false) ++
+      (if a.draft && !alone then latexDraftNotice (draftNotice false) else "") ++
       (if a.chapters.isEmpty then b.latex else latexChapters a b))
   let (body, used) := Logic.Symbols.linkLatex body
   let licensed := (Logic.Latex.citedIn body works).filter (·.core.licence.isSome)
@@ -1083,7 +1095,8 @@ def latexDocument (title note : String) (sections : List (Argument × Body))
     Logic.Latex.preamble title ("\\credit{" ++ key ++ "}")
    else Logic.Latex.preamble title) ++
   (match sections with
-   | [(a, _)] => latexAbstract a true
+   | [(a, _)] => latexAbstract a true ++
+       (if a.draft then latexDraftNotice (draftNotice false) else "")
    | _ => "") ++
   note ++ Logic.Latex.contents ++ body ++
   Logic.Latex.postamble (Logic.Symbols.latexAppendix used ++
