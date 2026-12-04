@@ -1146,7 +1146,12 @@ def exchange (links : List Page.BecauseLink) (x : Page.Exchange) : String :=
     let names (l : List String) : String :=
       if l.isEmpty then "---" else
         String.intercalate ", " (l.map fun n => "\\emph{" ++ escape n ++ "}")
-    "\\begin{tabular}{lll}\nPosition & Defeats & Is defeated by \\\\\n\\hline\n" ++
+    -- Paragraph columns, so a long name or list wraps in its cell rather
+    -- than running off the page, and a `longtable`, so a table of many
+    -- parties breaks across pages.
+    "\\begin{longtable}{@{}" ++ pcol "0.28" ++ " " ++ pcol "0.33" ++ " " ++ pcol "0.33" ++
+      "@{}}\n\\toprule\n\\textbf{Position} & \\textbf{Defeats} & \\textbf{Is defeated by} " ++
+      "\\\\\n\\midrule\n\\endhead\n" ++
     String.join (ps.map fun a =>
       let beats := x.pairs.filterMap fun (p, q, pq, qp) =>
         if p == a && pq then some q else if q == a && qp then some p else none
@@ -1154,7 +1159,7 @@ def exchange (links : List Page.BecauseLink) (x : Page.Exchange) : String :=
         if p == a && qp then some q else if q == a && pq then some p else none
       "\\emph{" ++ escape a ++ "} & " ++ names beats ++ " & " ++ names beaten ++
         " \\\\\n") ++
-    "\\end{tabular}\n\n"
+    "\\bottomrule\n\\end{longtable}\n\n"
   let summary := Page.Exchange.summary x
   String.join (x.turns.map turn) ++
     (if summary.isEmpty then "" else segs summary ++ "\n\n") ++ table

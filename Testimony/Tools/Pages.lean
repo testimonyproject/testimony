@@ -228,13 +228,31 @@ def wrapStatement (s : String) : String :=
   let (lines, last) := ((s.splitOn " ").filter (· ≠ "")).foldl step (([] : List String), "")
   String.intercalate "\n" (lines ++ [last])
 
+/-- The words of a name written in camel case, `harmonyOnRewardAssessment` as
+`harmony`, `On`, `Reward`, `Assessment`: a new word starts at a capital that
+follows a lower-case letter. -/
+def camelWords (s : String) : List String :=
+  let (ws, cur, _) := s.toList.foldl (fun (ws, cur, prevLower) c =>
+    if c.isUpper && prevLower then (ws.push (String.ofList cur.reverse), [c], false)
+    else (ws, c :: cur, c.isLower)) ((#[] : Array String), ([] : List Char), false)
+  (ws.push (String.ofList cur.reverse)).toList.filter (· ≠ "")
+
 /-- An identifier set in mathematics: the last component of its name, in sans
-serif, its underscores escaped. -/
+serif, its underscores escaped. A long one may break between its words: a name
+like `harmonyOnRewardAssessment` is wider than the narrow column a statement is
+set in, and TeX cannot break inside a single `\mathsf{…}`, so each word is its
+own, with a break allowed between them. Set side by side they look the same. -/
 def mathIdent (n : Name) : String :=
   let s := match n with
     | .str _ s => s
     | _ => n.toString
-  "\\mathsf{" ++ s.replace "_" "\\_" ++ "}"
+  let words := if s.length ≤ 12 then [s] else camelWords s
+  String.intercalate "\\allowbreak " (words.map fun w => "\\mathsf{" ++ w.replace "_" "\\_" ++ "}")
+
+#guard mathIdent `calvinFarel == "\\mathsf{calvinFarel}"
+#guard mathIdent `harmonyOnRewardAssessment ==
+  "\\mathsf{harmony}\\allowbreak \\mathsf{On}\\allowbreak \\mathsf{Reward}\\allowbreak " ++
+    "\\mathsf{Assessment}"
 
 /-- A bound variable set in mathematics, in italics. -/
 def mathVar (n : Name) : String :=
@@ -270,9 +288,18 @@ library's own relations as argumentation theory writes them (Γ ⊨ φ for
 entailment, a ⇝ b for defeat, Pref and Gr for the preferred and grounded
 semantics), each claim of `atomTy` as its numbered variable, and each closed
 formula as a derivation sets it. Anything else is a function applied to its
-arguments, under its own name. -/
+arguments, under its own name.
+
+A term with no notation here is an error, not a fallback: the page is for a
+reader who does not read Lean, so a statement this cannot set stops the build
+rather than reaching the page as Lean's own printing of it. A `let` or `have`,
+which Lean's elaborator puts into a long list written out (`[a, b, …]` is built
+in chunks bound by `have`), is read through to the value it names. -/
 partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := do
   let e := (← instantiateMVars e).consumeMData
+  -- A `let` or `have` stands for its value; so does a function applied
+  -- where it is written.
+  let e ← if e.hasLooseBVars then pure e.headBeta else Meta.zetaReduce e
   let go := symOf atomTy
   let paren (x : Expr) : MetaM (TSyntax `term) := do
     if isCompound x then symSeq #[← symTex "(", ← go x, ← symTex ")"] else go x
@@ -295,7 +322,10 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
   match e with
   | .fvar id => symTex (mathVar (← id.getUserName))
   | .lit (.natVal k) => symTex (toString k)
-  | .lit (.strVal t) => symTex ("\\text{“" ++ Logic.Latex.escape t ++ "”}")
+  | .lit (.strVal t) =>
+    -- Word by word, so that a long quotation can break between its words.
+    let words := (t.splitOn " ").filter (· ≠ "") |>.map Logic.Latex.escape
+    symTex ("\\text{“" ++ String.intercalate " }\\allowbreak \\text{" words ++ "”}")
   | .lam .. =>
     lambdaTelescope e fun xs body => do
       let names ← xs.mapM fun x => do pure (mathVar (← x.fvarId!.getUserName))
@@ -409,8 +439,11 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
       symSeq #[← symTex "\\exists v.\\ v \\models \\Gamma_{", ← go args[n - 2]!,
         ← symTex "} \\cup \\{", ← go args[n - 1]!, ← symTex "\\}"]
     | ``Logic.Dispute.StandTogether, _ =>
-      symSeq #[← symTex "\\exists v.\\ v \\models \\bigcup_{i \\in ", ← go args[n - 1]!,
-        ← symTex "} (\\Gamma_{i} \\cup \\{\\varphi_{i}\\})"]
+      -- The parties are named after the union, not under it: a subscript
+      -- cannot break across lines, and a list of parties is often wider than
+      -- the column.
+      symSeq #[← symTex ("\\exists v.\\ v \\models \\bigcup_{i \\in S} (\\Gamma_{i} \\cup " ++
+          "\\{\\varphi_{i}\\}),\\ \\text{where } S = "), ← go args[n - 1]!]
     | ``Logic.Dispute.node, _ => go args[n - 1]!
     | ``Logic.ArgumentPackage.premises, _ =>
       symSeq #[← symTex "\\Gamma_{", ← go args[n - 1]!, ← symTex "}"]
@@ -443,13 +476,47 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
       let explicit := explicit ++ args.extract info.paramInfo.size n
       if explicit.isEmpty then symTex (mathIdent c)
       else call (mathIdent c) explicit
-  | _ => symTex ("\\text{" ++ Logic.Latex.escape (toString (← ppExpr e)) ++ "}")
+  | _ => unset e
 where
   /-- The name a bound function is set under. -/
   symTex' (f : Expr) : MetaM String := do
     match f with
     | .fvar id => pure (mathVar (← id.getUserName))
-    | _ => pure ("\\text{" ++ Logic.Latex.escape (toString (← ppExpr f)) ++ "}")
+    | _ => unset f
+  /-- A term this has no notation for: an error, so that Lean's own printing
+  of it never reaches a reader's page. -/
+  unset {β : Type} (x : Expr) : MetaM β :=
+    throwError "symOf: no reader's notation for this term, which would reach the page \
+      as Lean:{indentExpr x}\nAdd a case for it to `Testimony.Doc.symOf`."
+
+
+/-! The two cases the notation must get right. A long list written out reaches
+`symOf` with its chunks bound by `have`, and is set as the set it lists; a term
+it has no notation for stops the build, rather than reaching a page as Lean. -/
+
+/-- info: \{1,\allowbreak 2\} -/
+#guard_msgs in
+#eval show MetaM Unit from do
+  let nat := mkConst ``Nat
+  let lit (k : Nat) := mkNatLit k
+  let tail ← mkListLit nat [lit 2]
+  -- `have y := [2]; 1 :: y`, as the elaborator writes a long list.
+  let e := Expr.letE `y (← mkAppM ``List #[nat]) tail
+    (mkApp3 (.const ``List.cons [0]) nat (lit 1) (.bvar 0)) true
+  -- The LaTeX the statement is set in: its pieces of mathematics, in order.
+  let rec texts (stx : Syntax) : List String :=
+    match stx.isStrLit? with
+    | some t => [t]
+    | none => stx.getArgs.toList.flatMap texts
+  logInfo (String.join (texts (← symOf none e)))
+
+/--
+error: symOf: no reader's notation for this term, which would reach the page as Lean:
+  Prop
+Add a case for it to `Testimony.Doc.symOf`.
+-/
+#guard_msgs in
+#eval show MetaM Unit from do discard <| symOf none (.sort .zero)
 
 end Sym
 
