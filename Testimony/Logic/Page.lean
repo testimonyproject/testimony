@@ -455,6 +455,11 @@ inductive Sym (α : Type) where
   | tex (s : String)
   /-- Pieces set one after another. -/
   | seq (parts : List (Sym α))
+  /-- A statement whose positions are written short, and its key: each short
+  name with the full name of the position it stands for. A set of twenty pairs
+  of positions is unreadable with every name in full, so each is written as a
+  few letters, and the key under the statement says which is which. -/
+  | key (stmt : Sym α) (entries : List (String × String))
 
 namespace Sym
 
@@ -464,6 +469,13 @@ def atoms : Sym α → List α
   | .formula φ => atomsOf φ
   | .tex _ => []
   | .seq ps => ps.attach.flatMap fun ⟨p, _⟩ => atoms p
+  | .key st _ => atoms st
+
+/-- The key of a statement whose positions are written short; empty if they
+are written in full. -/
+def keyOf : Sym α → List (String × String)
+  | .key _ es => es
+  | _ => []
 
 end Sym
 

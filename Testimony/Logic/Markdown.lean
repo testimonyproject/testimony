@@ -799,12 +799,26 @@ def symMd [DecidableEq α] (order : List α) : Sym α → String
   | .formula φ => formula order φ
   | .tex t => mathEscape (t.replace "\\allowbreak " " ")
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symMd order p)
+  | .key st _ => symMd order st
+
+/-- The key under a statement whose positions are written short: each short
+name, then the position it stands for. Nothing for a statement written in
+full. -/
+def statedKey (st : Sym α) : String :=
+  match st.keyOf with
+  | [] => ""
+  | es =>
+    "\n\nWhere " ++
+      String.intercalate "; " (es.map fun (k, full) =>
+        inlineMath ("\\mathsf{" ++ mathEscape k ++ "}") ++ " is *" ++ escape full ++ "*") ++
+      "."
 
 /-- A result stated twice, side by side, as print sets it (`Latex.stated`): the
 logic notation on the left, the docstring on the right. -/
 def stated [DecidableEq α] (order : List α) (st : Sym α) (doc : String) : String :=
   "<div class=\"testimony-stated\">\n<div class=\"testimony-stated-logic\">\n\n" ++
-  inlineMath (symMd order st) ++ "\n\n</div>\n<div class=\"testimony-stated-words\">\n\n" ++
+  inlineMath (symMd order st) ++ statedKey st ++
+  "\n\n</div>\n<div class=\"testimony-stated-words\">\n\n" ++
   doc ++ "\n\n</div>\n</div>\n"
 
 /-- Render one item against the page's atom ordering, and the legend's citations

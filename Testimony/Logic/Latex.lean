@@ -964,6 +964,19 @@ def symTex [DecidableEq α] (n : Numbering α) : Page.Sym α → String
   | .formula φ => linked n φ
   | .tex t => t
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symTex n p)
+  | .key st _ => symTex n st
+
+/-- The key under a statement whose positions are written short: each short
+name, then the position it stands for. Nothing for a statement written in
+full. -/
+def statedKey (st : Page.Sym α) : String :=
+  match st.keyOf with
+  | [] => ""
+  | es =>
+    "\\par\\smallskip{\\footnotesize\\noindent Where\n" ++
+      String.intercalate ";\n" (es.map fun (k, full) =>
+        "\\(\\mathsf{" ++ escape k ++ "}\\) is \\emph{" ++ escape full ++ "}") ++
+      ".\\par}\n"
 
 /-- **A result, stated twice, side by side**: on the left in logic notation, on
 the right in the docstring's English, so a reader who does not read the symbols
@@ -971,7 +984,7 @@ reads the sentence beside them, and one who does can check that the two say the
 same. The columns run on together across a page break. -/
 def stated [DecidableEq α] (n : Numbering α) (st : Page.Sym α) (doc : String) : String :=
   "\\begin{paracol}{2}\n\\raggedright\\noindent\\(" ++ symTex n st ++ "\\)\n" ++
-  "\\switchcolumn\n" ++ prose doc ++ "\\end{paracol}\n"
+    statedKey st ++ "\\switchcolumn\n" ++ prose doc ++ "\\end{paracol}\n"
 
 /-- Which of a package's premises are readings taken from the text alone
 (`AtomMeta.readsScriptureAlone`), as a note under its derivation; nothing when

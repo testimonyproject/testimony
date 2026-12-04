@@ -254,6 +254,45 @@ def mathIdent (n : Name) : String :=
   "\\mathsf{harmony}\\allowbreak \\mathsf{On}\\allowbreak \\mathsf{Reward}\\allowbreak " ++
     "\\mathsf{Assessment}"
 
+/-- The constructors of an enumeration, a type whose values are its
+constructors and nothing else (the parties of a dispute, say); `none` for any
+other type. -/
+def enumCtors (env : Environment) (t : Name) : Option (List Name) :=
+  match env.find? t with
+  | some (.inductInfo v) =>
+    let bare := v.ctors.all fun c => match env.find? c with
+      | some (.ctorInfo cv) => cv.numFields == 0
+      | _ => false
+    if v.numParams == 0 && v.numIndices == 0 && v.ctors.length ≥ 2 && bare then some v.ctors
+    else none
+  | _ => none
+
+/-- A name written short: the first `k` letters of its first word, capitalised,
+and the first letter of each word after it, so `aquinas` is `Aq` at two and
+`calvinFarel` is `CaF`. -/
+def shortCandidate (s : String) (k : Nat) : String :=
+  match camelWords s with
+  | [] => s
+  | w :: ws => (String.ofList (w.toList.take k)).capitalize ++
+      String.join (ws.map fun x => (String.ofList (x.toList.take 1)).capitalize)
+
+/-- Each name of a list written as short as it can be, two letters at least,
+while no other name of the list could be written the same way: `contarini` and
+`confutation` become `Cont` and `Conf`, `aquinas` stays `Aq`. A name no length
+tells apart is written in full. -/
+def shortNames (names : List String) : List String :=
+  names.map fun s =>
+    let taken := (names.filter (· != s)).flatMap fun o =>
+      (List.range (o.length + 1)).map (shortCandidate o ·)
+    match (List.range' 2 s.length).find? (fun k => !taken.contains (shortCandidate s k)) with
+    | some k => shortCandidate s k
+    | none => s
+
+#guard shortNames ["aquinas", "clement", "florence", "leo", "luther", "gregory"] ==
+  ["Aq", "Cl", "Fl", "Le", "Lu", "Gr"]
+#guard shortNames ["confutation", "contarini", "calvin", "calvinFarel", "cajetan", "eck"] ==
+  ["Conf", "Cont", "Cal", "CaF", "Caj", "Ec"]
+
 /-- A bound variable set in mathematics, in italics. -/
 def mathVar (n : Name) : String :=
   "\\mathit{" ++ (n.eraseMacroScopes.toString).replace "_" "\\_" ++ "}"
@@ -295,12 +334,13 @@ reader who does not read Lean, so a statement this cannot set stops the build
 rather than reaching the page as Lean's own printing of it. A `let` or `have`,
 which Lean's elaborator puts into a long list written out (`[a, b, …]` is built
 in chunks bound by `have`), is read through to the value it names. -/
-partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := do
+partial def symOf (atomTy : Option Name) (e : Expr) (short : List (Name × String) := []) :
+    MetaM (TSyntax `term) := do
   let e := (← instantiateMVars e).consumeMData
   -- A `let` or `have` stands for its value; so does a function applied
   -- where it is written.
   let e ← if e.hasLooseBVars then pure e.headBeta else Meta.zetaReduce e
-  let go := symOf atomTy
+  let go := fun x => symOf atomTy x short
   let paren (x : Expr) : MetaM (TSyntax `term) := do
     if isCompound x then symSeq #[← symTex "(", ← go x, ← symTex ")"] else go x
   let bin (a : Expr) (op : String) (b : Expr) : MetaM (TSyntax `term) := do
@@ -361,7 +401,9 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
     else
       let ty ← inferType e
       if atomTy.isSome && ty.constName? == atomTy then `(Logic.Page.Sym.atom $(mkIdent c))
-      else symTex (mathIdent c)
+      else match short.lookup c with
+        | some k => symTex ("\\mathsf{" ++ k ++ "}")
+        | none => symTex (mathIdent c)
   | .app .. =>
     let f := e.getAppFn
     let args := e.getAppArgs
@@ -489,6 +531,48 @@ where
     throwError "symOf: no reader's notation for this term, which would reach the page \
       as Lean:{indentExpr x}\nAdd a case for it to `Testimony.Doc.symOf`."
 
+
+/-- The parties a statement names, written short, and the key that says which
+is which. A statement naming two or more values of one enumeration (the
+parties of a dispute) writes each as `shortNames` gives it, shortened against
+every value of the type, so a party is written the same way in every statement
+on the page. The key gives each short name the full name of the position it
+stands for, the dispute's own name for it when the statement names a dispute
+over those parties, and the value's name otherwise. -/
+def shortKey (atomTy : Option Name) (ty : Expr) :
+    MetaM (List (Name × String) × Array (TSyntax `term)) := do
+  let env ← getEnv
+  let ty ← instantiateMVars ty
+  let used := (ty.foldConsts #[] fun c acc => acc.push c).toList
+  -- The enumerations the statement names values of, and the values.
+  let mut found : Array (Name × Name) := #[]
+  for c in used do
+    if let some (.ctorInfo cv) := env.find? c then
+      if some cv.induct != atomTy && (enumCtors env cv.induct).isSome then
+        found := found.push (cv.induct, c)
+  let types := (found.map (·.1)).toList.eraseDups
+  let mut short : List (Name × String) := []
+  let mut key : Array (TSyntax `term) := #[]
+  for t in types do
+    let vals := (found.filter (·.1 == t)).map (·.2)
+    if vals.size < 2 then continue
+    let ctors := (enumCtors env t).getD []
+    let names := shortNames (ctors.map fun c => c.getString!)
+    -- A dispute over these parties, which names each one's position.
+    let mut dispute : Option Name := none
+    for d in used do
+      let some info := env.find? d | continue
+      let dty ← whnfR info.type
+      if dty.isAppOf ``Logic.Dispute && dty.getAppArgs.back? == some (mkConst t) then
+        dispute := some d
+    for (c, k) in ctors.zip names do
+      if !vals.contains c then continue
+      short := short ++ [(c, k)]
+      let full ← match dispute with
+        | some d => `(($(mkIdent d).node $(mkIdent c)).name)
+        | none => pure (quote c.getString!)
+      key := key.push (← `(($(quote k), $full)))
+  return (short, key)
 
 /-! The two cases the notation must get right. A long list written out reaches
 `symOf` with its chunks bound by `have`, and is set as the set it lists; a term
@@ -801,7 +885,9 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
         let headIs (c : Name) : Bool := headOf info.type == some c
         let term ←
           if info matches .thmInfo _ then do
-            let st ← liftTermElabM (symOf claimTy info.type)
+            let (short, key) ← liftTermElabM (shortKey claimTy info.type)
+            let st ← liftTermElabM (symOf claimTy info.type short)
+            let st ← if key.isEmpty then pure st else `(Logic.Page.Sym.key $st [$(key),*])
             if headIs ``Logic.PositionTable.Settles then
               -- What a table of positions settles is set out with the table.
               `(Logic.Page.Item.helper $(quote dname) $(quote doc))
