@@ -249,3 +249,13 @@ details.testimony-checked[open] > summary {
   .testimony-community { margin-right: 0.25rem; gap: 0.25rem; }
   #menu-bar .testimony-community-link { padding: 0.15rem 0.55rem; font-size: 1.2rem; }
 }
+
+/* Grids (Testimony.Logic.Markdown.graphGrid, dilemmaGrid): a numbered row per
+   position or reading, named beside its number, and a column per position. */
+.testimony-grid th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.testimony-grid th.name { text-align: left; font-weight: 400; min-width: 10rem; }
+.testimony-grid td { min-width: 1.8rem; }
+.testimony-grid td.self { color: #8a8f98; }
+.testimony-grid .part { color: #1f4fa0; font-weight: 700; }
+.testimony-grid .derived { color: #8a8f98; }
+.testimony-grid .kept, .testimony-grid .broken { white-space: nowrap; }
