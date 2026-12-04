@@ -1269,15 +1269,29 @@ def cm (x : Float) : String :=
   (if neg then "-" else "") ++ toString (n / 100) ++ "." ++
     (if n % 100 < 10 then "0" else "") ++ toString (n % 100)
 
-/-- A dispute's graph drawn in TikZ, on the same circle as the web page:
-defeats solid, supports dashed, each edge bent a little to its left. -/
+/-- A box's label for TikZ: its lines, broken where the layout broke them, the
+party's number in bold. -/
+def boxLabel (k : Nat) (b : Page.Graph.Box) : String :=
+  let num := toString (k + 1) ++ ". "
+  let first (l : String) : String :=
+    if l.startsWith num then
+      "\\textbf{" ++ toString (k + 1) ++ ".} " ++ escape (l.drop num.length).toString
+    else escape l
+  "\\\\".intercalate (b.lines.zipIdx.map fun (l, i) => if i == 0 then first l else escape l)
+
+/-- A dispute's graph drawn in TikZ, laid out as on the web page: each party a
+box with its number and name, defeats solid, supports dashed, each edge bent a
+little to its left. The boxes are drawn again over the edges, so that an arrow
+passing behind a box does not cross its words; the whole is shrunk to the width
+of the page if it is wider. -/
 def graphTikz (g : Page.Graph) : String :=
-  let n := g.nodes.length
-  let radius := 3.2
-  let node (k : Nat) : String :=
-    let (x, y) := Page.Graph.position n k
-    "\\node[draw,circle,minimum size=6mm,inner sep=0pt] (n" ++ toString k ++ ") at (" ++
-      cm (radius * x) ++ "," ++ cm (radius * y) ++ ") {" ++ toString (k + 1) ++ "};\n"
+  let unit := 0.34
+  let boxes := Page.Graph.layout g
+  let node (k : Nat) (b : Page.Graph.Box) : String :=
+    "\\node[draw,rounded corners=2pt,fill=white,align=center,font=\\footnotesize," ++
+      "inner sep=2pt] (n" ++ toString k ++ ") at (" ++ cm (unit * b.x) ++ "," ++
+      cm (unit * b.y) ++ ") {" ++ boxLabel k b ++ "};\n"
+  let nodes := String.join (boxes.zipIdx.map fun (b, k) => node k b)
   let edge (i j : Nat) (kind : Page.EdgeKind) : String :=
     let style := match kind with
       | .defeat => "->,red!70!black,thick"
@@ -1285,11 +1299,14 @@ def graphTikz (g : Page.Graph) : String :=
       | _ => "->,green!40!black,thick,dashed"
     "\\draw[" ++ style ++ "] (n" ++ toString i ++ ") to[bend left=10] (n" ++ toString j ++
       ");\n"
-  "\\begin{center}\n\\begin{tikzpicture}[>={Stealth[length=2mm]}]\n" ++
-  String.join ((List.range n).map node) ++
+  "\\begin{center}\n" ++
+  "\\begin{adjustbox}{max width=\\linewidth,max totalheight=0.8\\textheight}\n" ++
+  "\\begin{tikzpicture}[>={Stealth[length=2mm]}]\n" ++
+  nodes ++
   String.join (g.edges.filterMap fun (i, j, k) =>
     if Page.Graph.EdgeKind.drawn k then some (edge i j k) else none) ++
-  "\\end{tikzpicture}\n\\end{center}\n"
+  nodes ++
+  "\\end{tikzpicture}\n\\end{adjustbox}\n\\end{center}\n"
 
 /-- A dispute's graph: drawn, then its parties in a grid (`graphGrid`), then
 what the derived attacks and the conflicts come to. -/
@@ -1727,7 +1744,7 @@ def style : String :=
   "\\NeedsTeXFormat{LaTeX2e}\n" ++
   "\\ProvidesPackage{testimony}[Testimony house style, written by the generators]\n" ++
   "\\usepackage{amsmath,amssymb,array,booktabs,longtable,fontspec,xcolor,alltt}\n" ++
-  "\\usepackage{tikz}\\usetikzlibrary{arrows.meta}\n" ++
+  "\\usepackage{tikz}\\usetikzlibrary{arrows.meta}\\usepackage{adjustbox}\n" ++
   -- A truth table's colours (`tableWords`): what follows shaded blue, a test
   -- proposed here shaded gold, a struck row in grey.
   "\\usepackage{colortbl}\n" ++
