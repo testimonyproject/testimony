@@ -852,19 +852,79 @@ def mathEscape (t : String) : String :=
   if pending then out ++ "\\" else out
 
 /-- A statement in logic notation, as the site sets it: `Latex.symTex`, each
-claim linked to its legend row. The browser wraps a long statement itself, so
-print's break points (`\allowbreak`) are left out. -/
+claim linked to its legend row, set whole with print's break points
+(`\allowbreak`) left out. A stated result is cut at them instead (`symPieces`). -/
 def symMd [DecidableEq α] (order : List α) : Sym α → String
   | .atom a => varLink (order.idxOf a)
   | .formula φ => formula order φ
-  | .tex t => mathEscape (t.replace "\\allowbreak " " ")
+  | .tex t => mathEscape ((t.replace "\\allowbreak{}" "").replace "\\allowbreak " " ")
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symMd order p)
+  | .key st _ => symMd order st
 
-/-- A result stated twice, side by side, as print sets it (`Latex.stated`): the
-logic notation on the left, the docstring on the right. -/
+/-- The key under a statement whose positions are written short: each short
+name, then the position it stands for. Nothing for a statement written in
+full. -/
+def statedKey (st : Sym α) : String :=
+  match st.keyOf with
+  | [] => ""
+  | es =>
+    "\n\nWhere " ++
+      String.intercalate "; " (es.map fun (k, full) =>
+        inlineMath ("\\mathsf{" ++ mathEscape k ++ "}") ++ " is *" ++ escape full ++ "*") ++
+      "."
+
+/-- Pieces set one after another: the last of the first runs on into the first
+of the second, since nothing breaks between them. -/
+private def joinPieces : List String → List String → List String
+  | [], ys => ys
+  | xs, [] => xs
+  | xs, y :: ys => xs.dropLast ++ [xs.getLast! ++ y] ++ ys
+
+/-- A statement cut at each of print's break points (`\\allowbreak`). -/
+private def cutPieces [DecidableEq α] (order : List α) : Sym α → List String
+  | .atom a => [varLink (order.idxOf a)]
+  | .formula φ => [formula order φ]
+  | .tex t => ((t.replace "\\allowbreak{}" "").splitOn "\\allowbreak ").map mathEscape
+  | .seq ps => ps.attach.foldl (fun acc ⟨p, _⟩ => joinPieces acc (cutPieces order p)) []
+  | .key st _ => cutPieces order st
+
+/-- How many groups a piece of escaped mathematics leaves open: its `{` less
+its `}`, a brace after a backslash, `\\{` or `\\\\{` once escaped, not counted. -/
+private def openGroups (s : String) : Int :=
+  (s.foldl (fun (d, prev) c =>
+    if prev == '\\' then (d, c)
+    else if c == '{' then (d + 1, c)
+    else if c == '}' then (d - 1, c)
+    else (d, c)) ((0 : Int), ' ')).1
+
+/-- A statement as pieces of inline mathematics the browser may wrap between:
+it is cut at each of print's break points that is not inside a group, so a
+long set breaks between its elements as it does in print. MathJax does not
+break an inline formula itself, so set whole a long one runs off the page. -/
+def symPieces [DecidableEq α] (order : List α) (st : Sym α) : String :=
+  -- A piece that leaves a group open joins the next, so every piece balances.
+  let (done, rest) := (cutPieces order st).foldl (fun (done, cur) p =>
+      let cur := cur ++ p
+      if openGroups cur == 0 then (done.push cur, "") else (done, cur))
+    ((#[] : Array String), "")
+  let pieces := if rest.isEmpty then done else done.push rest
+  -- A space between pieces: every break point follows a comma or an operator,
+  -- where print sets a space too.
+  " ".intercalate (pieces.toList.filter (· ≠ "") |>.map inlineMath)
+
+#guard symPieces ([] : List Nat) (.seq [.tex "\\{a,\\allowbreak ", .tex "b\\}"]) ==
+  "\\\\(\\\\{a,\\\\) \\\\(b\\\\}\\\\)"
+#guard symPieces ([] : List Nat) (.tex "\\Gamma_{x\\allowbreak y}") ==
+  "\\\\(\\Gamma_{xy}\\\\)"
+
+
+/-- A result stated twice, as print sets it (`Latex.stated`): the logic
+notation centred on lines of its own, its key under it, then the docstring at
+full width. -/
 def stated [DecidableEq α] (order : List α) (st : Sym α) (doc : String) : String :=
   "<div class=\"testimony-stated\">\n<div class=\"testimony-stated-logic\">\n\n" ++
-  inlineMath (symMd order st) ++ "\n\n</div>\n<div class=\"testimony-stated-words\">\n\n" ++
+  symPieces order st ++ statedKey st ++
+  "\n\n</div>\n<div class=\"testimony-stated-words\">\n\n" ++
   doc ++ "\n\n</div>\n</div>\n"
 
 /-- Render one item against the page's atom ordering, and the legend's citations
