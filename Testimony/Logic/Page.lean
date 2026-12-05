@@ -365,6 +365,26 @@ def conflicted (g : Graph) : Nat :=
     | .support true => true
     | _ => false).length
 
+/-- What one cell of the grid shows: the marks for every edge from party `i` to
+party `j`, in a fixed order. `✗` defeats; `+` supports; `⊂` is part of; `→` an
+attack derived through support or parts that is not itself a defeat (a derived
+attack that is already a defeat shows only as `✗`). Empty if there is none. -/
+def marks (g : Graph) (i j : Nat) : List String :=
+  let ks := (g.edges.filter fun (a, b, _) => a == i && b == j).map (·.2.2)
+  let has (p : EdgeKind → Bool) := ks.any p
+  (if has (fun | .defeat => true | _ => false) then ["✗"] else []) ++
+  (if has (fun | .support _ => true | _ => false) then ["+"] else []) ++
+  (if has (fun | .partOf => true | _ => false) then ["⊂"] else []) ++
+  (if has (fun
+      | .supportedAttack false | .secondaryAttack false | .partAttack false => true
+      | _ => false) then ["→"] else [])
+
+/-- The grid's key, in words, shared by both renderings. -/
+def gridKey : String :=
+  "Read along a row: what the position named on the left does to the position " ++
+  "numbered at the top. ✗ defeats it; + supports it; ⊂ is part of its case; " ++
+  "→ attacks it through a party it supports or is part of, without defeating it."
+
 end Graph
 
 #guard Graph.wrap "The treasury of merits (Clement VI, Unigenitus)" 20 ==
@@ -379,6 +399,23 @@ end Graph
   let bs := Graph.layout g
   bs.length == 17 && bs.zipIdx.all fun (a, i) => bs.zipIdx.all fun (b, j) =>
     i ≥ j || !a.crowds 0 b
+
+/-- A dilemma's grid: the positions its readings are set against, in the order
+the first reading meets them, so each column is one position. -/
+def Dilemma.positions (d : Dilemma α) : List String :=
+  (d.horns.flatMap fun h => h.fates.map (·.against)).eraseDups
+
+/-- A dilemma grid's key, in words, shared by both renderings. -/
+def Dilemma.gridKey : String :=
+  "✗ falls: the reading cannot be held against that position, and where it breaks " ++
+  "is set out below. ✓ stands: the position does not reach it. A blank cell: the " ++
+  "reading is not set against that position."
+
+/-- Whether reading `h` falls against position `p`: `some true` if it cannot be
+held against it, `some false` if it is not reached, `none` if it is not set
+against `p`. -/
+def DilemmaHorn.fallsAgainst (h : DilemmaHorn α) (p : String) : Option Bool :=
+  (h.fates.find? (·.against == p)).map (·.falls.isSome)
 
 /-- One turn of an exchange, as a page shows it: the data of a bundle's `Turn`
 (`Testimony.Logic.Bundle`), in words. -/

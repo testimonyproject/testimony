@@ -1024,6 +1024,57 @@ def explanation [DecidableEq α] (n : Numbering α) (e : Page.Explanation α) : 
              "\\emph{" ++ confidence s.confidence ++ "}: " ++ source s)) ++ "\n") ++
   "\\end{itemize}\n\\end{itemize}\n"
 
+/-- **A dispute's grid**, as print sets it (`Markdown.graphGrid`): one row per
+position, its number in a column of its own beside its name, and one narrow
+column per position headed by its number. Each cell holds the marks of
+`Page.Graph.marks`, coloured as the site colours them. -/
+def graphGrid (g : Page.Graph) : String :=
+  let n := g.nodes.length
+  let mark (m : String) : String := match m with
+    | "✗" => "\\textcolor{tablebroken}{✗}"
+    | "+" => "\\textcolor{tablekept}{+}"
+    | "⊂" => "\\textcolor{blue!60!black}{\\(\\subset\\)}"
+    | _ => "\\textcolor{tablestruck}{\\(\\to\\)}"
+  let cell (i j : Nat) : String :=
+    if i == j then "\\textcolor{tablestruck}{---}" else
+    String.join ((Page.Graph.marks g i j).map mark)
+  let key := ((escape Page.Graph.gridKey).replace "⊂" "\\(\\subset\\)").replace "→"
+    "\\(\\to\\)"
+  "\\begin{center}\\small\n\\begin{longtable}{@{}r>{\\raggedright\\arraybackslash}" ++
+    "p{0.34\\textwidth}" ++ String.join ((List.range n).map fun _ => "c") ++ "@{}}\n" ++
+  "\\toprule\n\\multicolumn{2}{@{}l}{\\textbf{Position}} & " ++
+    " & ".intercalate ((List.range n).map fun j => "\\textbf{" ++ toString (j + 1) ++ "}") ++
+    " \\\\\n\\midrule\n\\endhead\n" ++
+  String.join ((List.range n).map fun i =>
+    "\\textbf{" ++ toString (i + 1) ++ "} & " ++ escape (g.nodes.getD i "") ++ " & " ++
+      " & ".intercalate ((List.range n).map (cell i)) ++ " \\\\\n") ++
+  "\\bottomrule\n\\end{longtable}\n\\end{center}\n" ++
+  "{\\footnotesize\\noindent " ++ key ++ "\\par}\n"
+
+/-- **A dilemma's grid**, as print sets it (`Markdown.dilemmaGrid`): one row per
+reading, one column per position the readings are set against; ✗ where the
+reading cannot be held against it, ✓ where the position does not reach it. -/
+def dilemmaGrid (d : Page.Dilemma α) : String :=
+  let ps := d.positions
+  let w := 0.6 / (Float.ofNat (max ps.length 1))
+  let width := toString ((w * 100).round / 100)
+  let cell (h : Page.DilemmaHorn α) (p : String) : String :=
+    match h.fallsAgainst p with
+    | some true => "\\textcolor{tablebroken}{✗ falls}"
+    | some false => "\\textcolor{tablekept}{✓ stands}"
+    | none => ""
+  "\\begin{center}\\small\n\\begin{tabular}{@{}r>{\\raggedright\\arraybackslash}" ++
+    "p{0.3\\textwidth}" ++ String.join (ps.map fun _ =>
+      ">{\\raggedright\\arraybackslash}p{" ++ width ++ "\\textwidth}") ++ "@{}}\n" ++
+  "\\toprule\n\\multicolumn{2}{@{}l}{\\textbf{Reading}} & " ++
+    " & ".intercalate (ps.map fun p => "\\textbf{Against " ++ escape p ++ "}") ++
+    " \\\\\n\\midrule\n" ++
+  String.join (d.horns.zipIdx.map fun (h, k) =>
+    "\\textbf{" ++ toString (k + 1) ++ "} & Read " ++ escape h.reading ++ " & " ++
+      " & ".intercalate (ps.map (cell h)) ++ " \\\\\n") ++
+  "\\bottomrule\n\\end{tabular}\n\\end{center}\n" ++
+  "{\\footnotesize\\noindent " ++ escape Page.Dilemma.gridKey ++ "\\par}\n\n"
+
 /-- Every reading of a rival's claim, answered: each horn with what the claim
 commits the rival to, who reads it that way, and what happens to it against
 each position. -/
@@ -1045,6 +1096,7 @@ def dilemma [DecidableEq α] (n : Numbering α) (d : Page.Dilemma α) : String :
     "} holds " ++ claim ++ ". It is read " ++ toString ways ++
     (if ways == 1 then " way" else " ways") ++
     " here, and each reading is checked; none can be left out.\n\n" ++
+  dilemmaGrid d ++
   String.join (d.horns.zipIdx.map fun (h, k) =>
     "\\paragraph{" ++ toString (k + 1) ++ ". Read " ++ escape h.reading ++
       ".} The claim commits \\emph{" ++ escape d.rival ++ "} to \\(" ++
@@ -1256,10 +1308,9 @@ def graphTikz (g : Page.Graph) : String :=
   nodes ++
   "\\end{tikzpicture}\n\\end{adjustbox}\n\\end{center}\n"
 
-/-- A dispute's graph: drawn, then its parties by number, then every edge in a
-table, then what the derived attacks and the conflicts come to. -/
+/-- A dispute's graph: drawn, then its parties in a grid (`graphGrid`), then
+what the derived attacks and the conflicts come to. -/
 def graph (g : Page.Graph) (defeatTable supportTable partTable : String) : String :=
-  let name (k : Nat) := "\\emph{" ++ escape (g.nodes.getD k "") ++ "}"
   let ref (t fallback : String) :=
     if t.isEmpty then fallback else "\\texttt{" ++ codeEscape t ++ "}"
   if g.edges.isEmpty then
@@ -1271,17 +1322,7 @@ def graph (g : Page.Graph) (defeatTable supportTable partTable : String) : Strin
   graphTikz g ++
   "\\noindent Solid: defeats. Dashed: supports. Dotted: one party's case is part of " ++
   "another's.\n" ++
-  "\\begin{enumerate}\n" ++
-  String.join (g.nodes.map fun nm => "\\item " ++ escape nm ++ "\n") ++
-  "\\end{enumerate}\n" ++
-  "\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.3\\textwidth} " ++
-    ">{\\raggedright\\arraybackslash}p{0.3\\textwidth} " ++
-    ">{\\raggedright\\arraybackslash}p{0.3\\textwidth}@{}}\n" ++
-  "\\toprule\n\\textbf{From} & \\textbf{To} & \\textbf{Edge} \\\\\n\\midrule\n\\endhead\n" ++
-  String.join (g.edges.map fun (i, j, k) =>
-    toString (i + 1) ++ " " ++ name i ++ " & " ++ toString (j + 1) ++ " " ++ name j ++ " & " ++
-    escape (Page.Graph.EdgeKind.describe k) ++ " \\\\\n") ++
-  "\\bottomrule\n\\end{longtable}\n" ++
+  graphGrid g ++
   "\\noindent The defeats are the cells of " ++ ref defeatTable "the defeat table" ++
   ", the supports the cells of " ++ ref supportTable "the support table" ++
   " and the parts the cells of " ++ ref partTable "the part-of table" ++

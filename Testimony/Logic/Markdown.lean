@@ -332,6 +332,61 @@ def explanation [DecidableEq α] (order : List α) (e : Page.Explanation α) : S
            String.intercalate "; " (e.inferences.map fun s =>
              "*" ++ confidence s.confidence ++ "*: " ++ source s))) ++ "\n"
 
+/-- Text for an HTML element: the three characters HTML reserves. -/
+def html (s : String) : String :=
+  s.foldl (init := "") fun acc c =>
+    acc ++ match c with
+      | '<' => "&lt;" | '>' => "&gt;" | '&' => "&amp;" | '"' => "&quot;"
+      | c => c.toString
+
+/-- **A dispute's grid** (`Latex.graphGrid`): one row per position, its number
+in a cell of its own beside its name, and one column per position headed by its
+number, so the grid stays narrow however long the names. Each cell holds the
+marks of `Page.Graph.marks`: what the row's position does to the column's. A
+row's number and name are anchors, `party-k`, so prose can point to one.
+
+The grid is a raw HTML block, which Markdown passes through only up to the
+first blank line; it therefore contains none. -/
+def graphGrid (g : Page.Graph) : String :=
+  let n := g.nodes.length
+  let cls (m : String) : String := match m with
+    | "✗" => "broken" | "+" => "kept" | "⊂" => "part" | _ => "derived"
+  let cell (i j : Nat) : String :=
+    if i == j then "<td class=\"self\">—</td>" else
+    "<td>" ++ String.join ((Page.Graph.marks g i j).map fun m =>
+      "<span class=\"" ++ cls m ++ "\">" ++ m ++ "</span>") ++ "</td>"
+  "<div class=\"testimony-table testimony-grid\">\n<table>\n<thead>\n<tr>" ++
+  "<th colspan=\"2\">Position</th>" ++
+  String.join ((List.range n).map fun j =>
+    "<th title=\"" ++ html (g.nodes.getD j "") ++ "\">" ++ toString (j + 1) ++ "</th>") ++
+  "</tr>\n</thead>\n<tbody>\n" ++
+  String.join ((List.range n).map fun i =>
+    "<tr><th class=\"num\">" ++ toString (i + 1) ++ "</th><th class=\"name\">" ++
+      html (g.nodes.getD i "") ++ "</th>" ++
+      String.join ((List.range n).map (cell i)) ++ "</tr>\n") ++
+  "</tbody>\n</table>\n</div>\n\n" ++ Page.Graph.gridKey ++ "\n"
+
+/-- **A dilemma's grid** (`Latex.dilemmaGrid`): one row per reading, numbered as
+the readings below are, and one column per position the readings are set
+against. ✗ where the reading cannot be held against that position, ✓ where the
+position does not reach it, and a blank where the two are not set against each
+other. Each horn's explanation follows the grid. -/
+def dilemmaGrid (d : Page.Dilemma α) : String :=
+  let ps := d.positions
+  let cell (h : Page.DilemmaHorn α) (p : String) : String :=
+    match h.fallsAgainst p with
+    | some true => "<td><span class=\"broken\">✗ falls</span></td>"
+    | some false => "<td><span class=\"kept\">✓ stands</span></td>"
+    | none => "<td></td>"
+  "<div class=\"testimony-table testimony-grid\">\n<table>\n<thead>\n<tr>" ++
+  "<th colspan=\"2\">Reading</th>" ++
+  String.join (ps.map fun p => "<th>Against " ++ html p ++ "</th>") ++
+  "</tr>\n</thead>\n<tbody>\n" ++
+  String.join (d.horns.zipIdx.map fun (h, k) =>
+    "<tr><th class=\"num\">" ++ toString (k + 1) ++ "</th><th class=\"name\">Read " ++
+      html h.reading ++ "</th>" ++ String.join (ps.map (cell h)) ++ "</tr>\n") ++
+  "</tbody>\n</table>\n</div>\n\n" ++ Page.Dilemma.gridKey ++ "\n\n"
+
 /-- Every reading of a rival's claim, answered: each horn with what the claim
 commits the rival to, who reads it that way, and what happens to it against
 each position — the explanation where it cannot be held, and a sentence where
@@ -349,6 +404,7 @@ def dilemma [DecidableEq α] (order : List α) (d : Page.Dilemma α) : String :=
     claim ++ ". It is read " ++ toString d.horns.length ++
     (if d.horns.length == 1 then " way" else " ways") ++
     " here, and each reading is checked; none can be left out.\n\n" ++
+  dilemmaGrid d ++
   String.intercalate "\n" (d.horns.zipIdx.map fun (h, k) =>
     "**" ++ toString (k + 1) ++ ". Read " ++ escape h.reading ++ ".** The claim commits *" ++
       escape d.rival ++ "* to " ++ inlineMath (formula order h.commits) ++
@@ -462,13 +518,6 @@ def verdict (v : Page.Verdict) (links : List Page.BecauseLink) (table : String) 
 
 /-- A coordinate, rounded to a whole pixel. -/
 def px (x : Float) : String := toString x.round.toUInt64.toNat
-
-/-- Text for an HTML element: the three characters HTML reserves. -/
-def html (s : String) : String :=
-  s.foldl (init := "") fun acc c =>
-    acc ++ match c with
-      | '<' => "&lt;" | '>' => "&gt;" | '&' => "&amp;" | '"' => "&quot;"
-      | c => c.toString
 
 /-- **A truth table, set out** (`Latex.tableWords`): a column for each claim,
 one for each test, whether the row is allowed, and one for each statement that
@@ -648,10 +697,9 @@ def graphSvg (g : Page.Graph) : String :=
   String.join (boxes.zipIdx.map fun (b, k) => rect k b) ++
   "</svg>\n</div>\n\n"
 
-/-- A dispute's graph: drawn, then its parties by number, then every edge in a
-table, then what the derived attacks and the conflicts come to. -/
+/-- A dispute's graph: drawn, then its parties in a grid (`graphGrid`), then
+what the derived attacks and the conflicts come to. -/
 def graph (g : Page.Graph) (defeatTable supportTable partTable : String) : String :=
-  let name (k : Nat) := "*" ++ escape (g.nodes.getD k "") ++ "*"
   let ref (t : String) (fallback : String) :=
     if t.isEmpty then fallback else "[`" ++ t ++ "`](#" ++ t ++ ")"
   if g.edges.isEmpty then
@@ -663,13 +711,7 @@ def graph (g : Page.Graph) (defeatTable supportTable partTable : String) : Strin
   graphSvg g ++
   "Solid red: defeats. Dashed green: supports. Dotted blue: one party's case is " ++
   "part of another's.\n\n" ++
-  "| # | Party |\n|---|---|\n" ++
-  String.join (g.nodes.zipIdx.map fun (nm, k) =>
-    "| " ++ toString (k + 1) ++ " | " ++ escape nm ++ " |\n") ++
-  "\n| From | To | Edge |\n|---|---|---|\n" ++
-  String.join (g.edges.map fun (i, j, k) =>
-    "| " ++ toString (i + 1) ++ " " ++ name i ++ " | " ++ toString (j + 1) ++ " " ++ name j ++
-    " | " ++ Page.Graph.EdgeKind.describe k ++ " |\n") ++
+  graphGrid g ++
   "\nThe defeats are the cells of " ++ ref defeatTable "the defeat table" ++
   ", the supports the cells of " ++ ref supportTable "the support table" ++
   " and the parts the cells of " ++ ref partTable "the part-of table" ++
