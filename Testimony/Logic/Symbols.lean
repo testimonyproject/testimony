@@ -109,6 +109,11 @@ def table : List Symbol := [
     commands := ["\\cup"], shown := "\\cup", readAs := "together with"
     sample := "A \\cup B"
     words := "Everything in A together with everything in B." },
+  { key := "product", kind := "\\mathbin",
+    commands := ["\\times"], shown := "\\times", readAs := "each paired with each"
+    sample := "A \\times B"
+    words := "Every pair made of one member of A and one member of B, the member of A first: " ++
+      "\\(\\{a, b\\} \\times \\{c\\}\\) is \\(\\{(a, c), (b, c)\\}\\)." },
   { key := "bigunion", kind := "\\mathop",
     commands := ["\\bigcup"], shown := "\\bigcup",
     readAs := "all of these together"

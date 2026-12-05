@@ -797,7 +797,7 @@ claim linked to its legend row, set whole with print's break points
 def symMd [DecidableEq α] (order : List α) : Sym α → String
   | .atom a => varLink (order.idxOf a)
   | .formula φ => formula order φ
-  | .tex t => mathEscape (t.replace "\\allowbreak " " ")
+  | .tex t => mathEscape ((t.replace "\\allowbreak{}" "").replace "\\allowbreak " " ")
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symMd order p)
   | .key st _ => symMd order st
 
@@ -824,7 +824,7 @@ private def joinPieces : List String → List String → List String
 private def cutPieces [DecidableEq α] (order : List α) : Sym α → List String
   | .atom a => [varLink (order.idxOf a)]
   | .formula φ => [formula order φ]
-  | .tex t => (t.splitOn "\\allowbreak ").map mathEscape
+  | .tex t => ((t.replace "\\allowbreak{}" "").splitOn "\\allowbreak ").map mathEscape
   | .seq ps => ps.attach.foldl (fun acc ⟨p, _⟩ => joinPieces acc (cutPieces order p)) []
   | .key st _ => cutPieces order st
 
@@ -848,10 +848,12 @@ def symPieces [DecidableEq α] (order : List α) (st : Sym α) : String :=
       if openGroups cur == 0 then (done.push cur, "") else (done, cur))
     ((#[] : Array String), "")
   let pieces := if rest.isEmpty then done else done.push rest
-  "<wbr>".intercalate (pieces.toList.filter (· ≠ "") |>.map inlineMath)
+  -- A space between pieces: every break point follows a comma or an operator,
+  -- where print sets a space too.
+  " ".intercalate (pieces.toList.filter (· ≠ "") |>.map inlineMath)
 
 #guard symPieces ([] : List Nat) (.seq [.tex "\\{a,\\allowbreak ", .tex "b\\}"]) ==
-  "\\\\(\\\\{a,\\\\)<wbr>\\\\(b\\\\}\\\\)"
+  "\\\\(\\\\{a,\\\\) \\\\(b\\\\}\\\\)"
 #guard symPieces ([] : List Nat) (.tex "\\Gamma_{x\\allowbreak y}") ==
   "\\\\(\\Gamma_{xy}\\\\)"
 

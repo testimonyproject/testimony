@@ -241,17 +241,19 @@ def camelWords (s : String) : List String :=
 serif, its underscores escaped. A long one may break between its words: a name
 like `harmonyOnRewardAssessment` is wider than the narrow column a statement is
 set in, and TeX cannot break inside a single `\mathsf{…}`, so each word is its
-own, with a break allowed between them. Set side by side they look the same. -/
+own, with a break allowed between them (`\\allowbreak{}`, which the site, unlike
+a break between the parts of a statement, drops). Set side by side they look
+the same. -/
 def mathIdent (n : Name) : String :=
   let s := match n with
     | .str _ s => s
     | _ => n.toString
   let words := if s.length ≤ 12 then [s] else camelWords s
-  String.intercalate "\\allowbreak " (words.map fun w => "\\mathsf{" ++ w.replace "_" "\\_" ++ "}")
+  String.intercalate "\\allowbreak{}" (words.map fun w => "\\mathsf{" ++ w.replace "_" "\\_" ++ "}")
 
 #guard mathIdent `calvinFarel == "\\mathsf{calvinFarel}"
 #guard mathIdent `harmonyOnRewardAssessment ==
-  "\\mathsf{harmony}\\allowbreak \\mathsf{On}\\allowbreak \\mathsf{Reward}\\allowbreak " ++
+  "\\mathsf{harmony}\\allowbreak{}\\mathsf{On}\\allowbreak{}\\mathsf{Reward}\\allowbreak{}" ++
     "\\mathsf{Assessment}"
 
 /-- The constructors of an enumeration, a type whose values are its
@@ -320,6 +322,74 @@ partial def listElems (e : Expr) : Option (List Expr) :=
   else if e.isAppOfArity ``List.cons 3 then
     (listElems (e.getArg! 2)).map (e.getArg! 1 :: ·)
   else none
+
+/-- A list of pairs written out, as the pairs of names it holds; `none` unless
+every element is a pair of constants. -/
+def constPairs (xs : List Expr) : Option (List (Name × Name)) :=
+  xs.mapM fun x =>
+    if x.isAppOfArity ``Prod.mk 4 then
+      match (x.getArg! 2).constName?, (x.getArg! 3).constName? with
+      | some a, some b => some (a, b)
+      | _, _ => none
+    else none
+
+/-- **A relation given as pairs, set out compactly.** The pairs that run both
+ways, `(a, b)` and `(b, a)`, are written once each as products `A × B`, every
+member of A paired with every member of B, so that a table of parties who all
+meet each other across two sides is two sets rather than every pair twice; the
+pairs that run one way only are listed as they are.
+
+The products are found greedily: for each party, the parties it meets both
+ways, and every party that meets all of them, taking the product that covers
+most pairs not yet covered, less any member none of whose pairs is new, until
+none is left. Each product holds only pairs
+that run both ways, so the result says exactly what the list says; the caller
+checks that too. Each product is written with its smaller set first. `none`
+when no pair runs both ways, or the products would be no shorter than the list.
+-/
+def compactPairs (ps : List (Name × Name)) :
+    Option (List (List Name × List Name) × List (Name × Name)) := Id.run do
+  let both := ps.filter fun (a, b) => ps.contains (b, a)
+  let oneWay := ps.filter fun (a, b) => !ps.contains (b, a)
+  let verts := (ps.flatMap fun (a, b) => [a, b]).eraseDups
+  let meets (v w : Name) : Bool := both.contains (v, w)
+  let mut remaining := both
+  let mut prods : Array (List Name × List Name) := #[]
+  for _ in [0 : both.length + 1] do
+    if remaining.isEmpty then break
+    let mut best : Option (List Name × List Name × Nat) := none
+    for u in verts do
+      let bs := verts.filter (meets u)
+      if bs.isEmpty then continue
+      let as := verts.filter fun v => bs.all (meets v)
+      let new := (remaining.filter fun (a, b) => as.contains a && bs.contains b).length
+      match best with
+      | some (_, _, n) => if new > n then best := some (as, bs, new)
+      | none => if new > 0 then best := some (as, bs, new)
+    let some (as, bs, _) := best | return none
+    -- Leave out a member whose every pair is already covered, so products
+    -- overlap as little as they can.
+    let isNew (a b : Name) := remaining.contains (a, b)
+    let as := as.filter fun a => bs.any (isNew a)
+    let bs := bs.filter fun b => as.any (isNew · b)
+    prods := prods.push (if bs.length < as.length then (bs, as) else (as, bs))
+    remaining := remaining.filter fun (a, b) =>
+      !((as.contains a && bs.contains b) || (as.contains b && bs.contains a))
+  if both.isEmpty || !remaining.isEmpty || 2 * prods.size ≥ both.length / 2 then return none
+  return some (prods.toList, oneWay)
+
+/-- Whether products and one-way pairs, read back, are exactly the list: a
+pair is in the list iff it runs either way in a product or is listed one way. -/
+def compactSound (ps : List (Name × Name))
+    (r : List (List Name × List Name) × List (Name × Name)) : Bool :=
+  let inProd (a b : Name) := r.1.any fun (as, bs) => as.contains a && bs.contains b
+  let holds (a b : Name) := inProd a b || inProd b a || r.2.contains (a, b)
+  let verts := (ps.flatMap fun (a, b) => [a, b]).eraseDups
+  verts.all fun a => verts.all fun b => holds a b == ps.contains (a, b)
+
+#guard (compactPairs [(`a, `x), (`x, `a), (`b, `x), (`x, `b), (`a, `y), (`y, `a),
+    (`b, `y), (`y, `b), (`c, `a)]).map (·.1) == some [([`a, `b], [`x, `y])]
+#guard compactPairs [(`a, `x), (`c, `a)] == none
 
 /-- **A statement in logic notation**, as `Sym` syntax to elaborate: the
 statement's connectives as logic writes them (∀, →, ↔, ∧, ∨, ¬, =, ∈), the
@@ -429,7 +499,47 @@ partial def symOf (atomTy : Option Name) (e : Expr) (short : List (Name × Strin
     | ``Ne, 3 => bin args[1]! "\\neq" args[2]!
     | ``LT.lt, 4 => bin args[2]! "<" args[3]!
     | ``LE.le, 4 => bin args[2]! "\\leq" args[3]!
-    | ``Membership.mem, 5 => bin args[4]! "\\in" args[3]!
+    | ``Membership.mem, 5 =>
+      -- A pair in a table of pairs, many of which run both ways: the table as
+      -- products, `(i, j) ∈ S ∨ (j, i) ∈ S`, with the one-way pairs beside it.
+      let pair := args[4]!
+      let compact := do
+        let xs ← listElems args[3]!
+        let ps ← constPairs xs
+        guard (pair.isAppOfArity ``Prod.mk 4)
+        let r ← compactPairs ps
+        guard (compactSound ps r)
+        some r
+      match compact with
+      | some (prods, oneWay) =>
+        let i := pair.getArg! 2
+        let j := pair.getArg! 3
+        let set (ns : List Name) : MetaM (TSyntax `term) := do
+          let mut parts : Array (TSyntax `term) := #[← symTex "\\{"]
+          for (c, k) in ns.zipIdx do
+            if k > 0 then parts := parts.push (← symTex ",\\allowbreak ")
+            parts := parts.push (← go (mkConst c))
+          symSeq (parts.push (← symTex "\\}"))
+        let mut s : Array (TSyntax `term) := #[]
+        for ((as, bs), k) in prods.zipIdx do
+          if k > 0 then s := s.push (← symTex " \\cup\\allowbreak ")
+          let (l, r) := if prods.length > 1 then ("(", ")") else ("", "")
+          s := s ++ #[← symTex l, ← set as, ← symTex " \\times ", ← set bs, ← symTex r]
+        let pr (a b : Expr) : MetaM (TSyntax `term) := do
+          symSeq #[← symTex "(", ← go a, ← symTex ", ", ← go b, ← symTex ")"]
+        let mut parts : Array (TSyntax `term) :=
+          #[← symTex "(", ← pr i j, ← symTex " \\in S \\vee\\allowbreak ", ← pr j i,
+            ← symTex " \\in S"]
+        unless oneWay.isEmpty do
+          let mut ow : Array (TSyntax `term) := #[← symTex "\\{"]
+          for ((a, b), k) in oneWay.zipIdx do
+            if k > 0 then ow := ow.push (← symTex ",\\allowbreak ")
+            ow := ow.push (← pr (mkConst a) (mkConst b))
+          parts := parts ++ #[← symTex " \\vee\\allowbreak ", ← pr i j, ← symTex " \\in ",
+            ← symSeq (ow.push (← symTex "\\}"))]
+        parts := parts ++ #[← symTex "),\\allowbreak \\text{where } S = "] ++ s
+        symSeq parts
+      | none => bin args[4]! "\\in" args[3]!
     | ``Prod.mk, 4 => symSeq #[← symTex "(", ← go args[2]!, ← symTex ", ", ← go args[3]!,
         ← symTex ")"]
     | ``HAppend.hAppend, 6 => bin args[4]! "\\cup" args[5]!
