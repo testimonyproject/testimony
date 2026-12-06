@@ -246,7 +246,7 @@ solver then says whether it can be defended — as it says of every party. -/
 
 open Testimony.Logic.Framework
 open TestimonyArguments.SolaFide (Claim baseCite partyNode solaFideDispute
-  solaFideDispute_defeats)
+  solaFideDispute_defeats_list)
 
 /-- Howell's step, rated: from the verse, read with James's words in Paul's
 senses, to "not by faith alone". Rated `disputed` pending an audit of who grants
@@ -397,7 +397,7 @@ theorem hearing_defeats : ∀ i j, hearing.defeats i j ↔ defeatsTable i j := b
     | faith =>
       refine Horn.defeats_iff_of_certified (node_strength (.sola q)) (node_strength .faith) ?_
       cases q <;> horn_certify
-    | sola r => exact solaFideDispute_defeats q r
+    | sola r => exact solaFideDispute_defeats_list q r
 
 /-- The hearing in the form the verdict solver computes with. -/
 def hearingFinite : Solver.Finite hearing.defeats where
