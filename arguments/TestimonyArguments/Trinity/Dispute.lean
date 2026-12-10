@@ -87,7 +87,8 @@ declare_dispute processionDispute := partyNode using trinityDefs
   /-- **Who defeats whom**, all 9 pairs: one standoff, the West and the East over
   "and the Son", and nothing else. Neither attacks LST, because each holds every
   premise LST holds. Every cell is checked by the kernel. -/
-  defeats [(.western, .eastern), (.eastern, .western)]
+  defeats
+    both [.western] × [.eastern]
   /-- **Nothing supports anything**, in all 9 pairs: no party's conclusion is a
   premise another party states. LST's relation is derived inside the other two
   positions, not assumed by them. Every cell is checked by the kernel. -/

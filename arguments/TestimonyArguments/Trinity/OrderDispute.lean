@@ -89,9 +89,9 @@ declare_dispute orderDispute := orderPartyNode using trinityDefs
   is Augustine's reading. Grudem and Ware and Giles defeat each other. Nothing
   attacks LST. Every cell is checked by the kernel. -/
   defeats
-    [ (.arian, .augustine), (.augustine, .arian), (.arian, .athanasius)
-    , (.athanasius, .arian), (.arian, .calvin), (.calvin, .arian)
-    , (.augustine, .calvin), (.calvin, .augustine), (.eternal, .equal), (.equal, .eternal) ]
+    both [.arian] × [.augustine, .athanasius, .calvin],
+         [.augustine] × [.calvin],
+         [.eternal] × [.equal]
   /-- **Nothing supports anything**, in all 49 pairs. Every cell is checked by the
   kernel. -/
   supports []
