@@ -1071,29 +1071,10 @@ declare_dispute reformationDispute := reformationNode using solaFideDefs
   and Contarini. The Regensburg article, read in its own words, meets no one and
   is met by no one. Nothing on one side defeats anything on its own side. Every
   cell is checked by the kernel. -/
-  defeats [ (.melanchthon, .confutation), (.confutation, .melanchthon)
-          , (.tyndale, .confutation), (.confutation, .tyndale)
-          , (.augsburg, .confutation), (.confutation, .augsburg)
-          , (.apology, .confutation), (.confutation, .apology)
-          , (.barnes, .confutation), (.confutation, .barnes)
-          , (.luther, .confutation), (.confutation, .luther)
-          , (.melanchthon, .eck), (.eck, .melanchthon), (.tyndale, .eck), (.eck, .tyndale)
-          , (.augsburg, .eck), (.eck, .augsburg), (.apology, .eck), (.eck, .apology)
-          , (.barnes, .eck), (.eck, .barnes)
-          , (.luther, .cajetan), (.cajetan, .luther), (.luther, .sadoleto), (.sadoleto, .luther)
-          , (.luther, .contarini), (.contarini, .luther)
-          , (.calvin, .confutation), (.confutation, .calvin), (.calvin, .cajetan)
-          , (.cajetan, .calvin), (.calvin, .sadoleto), (.sadoleto, .calvin)
-          , (.calvin, .contarini), (.contarini, .calvin)
-          , (.calvinFarel, .confutation), (.confutation, .calvinFarel)
-          , (.calvinFarel, .cajetan), (.cajetan, .calvinFarel)
-          , (.calvinFarel, .sadoleto), (.sadoleto, .calvinFarel)
-          , (.calvinFarel, .contarini), (.contarini, .calvinFarel)
-          , (.proposed, .confutation), (.confutation, .proposed)
-          , (.proposed, .cajetan), (.cajetan, .proposed)
-          , (.proposed, .sadoleto), (.sadoleto, .proposed)
-          , (.proposed, .contarini), (.contarini, .proposed)
-          , (.zwingli, .eck), (.eck, .zwingli), (.zwingli, .confutation), (.confutation, .zwingli) ]
+  defeats
+    both [.luther, .calvin, .calvinFarel, .proposed]
+           × [.confutation, .cajetan, .sadoleto, .contarini],
+         [.confutation, .eck] × [.melanchthon, .tyndale, .augsburg, .apology, .barnes, .zwingli]
   /-- **Nothing supports anything.** Every cell is checked by the kernel. -/
   supports []
   /-- **Cajetan's case is part of the Confutation's**, which argues from the same

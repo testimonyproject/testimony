@@ -264,8 +264,8 @@ declare_dispute trentAnswersDispute := trentAnswerNode using solaFideDefs
   that the faith which justifies is not formed by love, and the council's
   ch. 7 that faith does not suffice without hope and charity, and neither
   claim denies the other. Every cell is checked by the kernel. -/
-  defeats [ (.augsburg, .trentOnBaptism), (.apology, .trentOnBaptism)
-          , (.trentOnBaptism, .augsburg), (.trentOnBaptism, .apology) ]
+  defeats
+    both [.trentOnBaptism] × [.augsburg, .apology]
   /-- **Nothing supports anything.** Every cell is checked by the kernel. -/
   supports []
   /-- Each party's case is part of its own and of no other's. Every cell is

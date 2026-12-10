@@ -739,10 +739,11 @@ declare_dispute faithAndCharityDispute := charityNode using solaFideDefs
   any reader's. Calvin, Lightfoot and the reading of love as faith's means each
   defeat both of them, and nothing defeats that reading. Every cell is checked by
   the kernel. -/
-  defeats [ (.aquinas, .calvin), (.aquinas, .lightfoot), (.trent, .calvin)
-          , (.calvin, .aquinas), (.calvin, .trent), (.calvin, .rheims), (.calvin, .bellarmine)
-          , (.lightfoot, .aquinas), (.lightfoot, .rheims), (.lightfoot, .bellarmine)
-          , (.means, .rheims), (.means, .bellarmine) ]
+  defeats
+    both [.aquinas] × [.calvin, .lightfoot],
+         [.calvin] × [.trent]
+    oneWay [(.calvin, .rheims), (.calvin, .bellarmine), (.lightfoot, .rheims),
+            (.lightfoot, .bellarmine), (.means, .rheims), (.means, .bellarmine)]
   /-- **Nothing supports anything.** Every cell is checked by the kernel. -/
   supports []
   /-- **Aquinas's case is part of the Rheims note's, and both are part of

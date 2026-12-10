@@ -865,13 +865,10 @@ declare_dispute jamesDispute := jamesPartyNode using solaFideDefs
 
   Every answer is worked out from the positions' premises and checked by machine. -/
   defeats
-    [ (.lexical, .trentOnTheWord), (.trentOnTheWord, .lexical)
-    , (.harmony, .trentOnWorks), (.trentOnWorks, .harmony)
-    , (.revelationText, .trentOnRevelation), (.sirachText, .trentOnSirach)
-    , (.harmony, .trentOnReward), (.trentOnReward, .harmony)
-    , (.lexical, .renewalOnTheWord), (.renewalOnTheWord, .lexical)
-    , (.westminsterOnReward, .trentOnReward), (.trentOnReward, .westminsterOnReward)
-    , (.harmony, .renewalOnTheWord), (.renewalOnTheWord, .harmony) ]
+    both [.harmony] × [.trentOnWorks, .trentOnReward, .renewalOnTheWord],
+         [.lexical] × [.trentOnTheWord, .renewalOnTheWord],
+         [.trentOnReward] × [.westminsterOnReward]
+    oneWay [(.revelationText, .trentOnRevelation), (.sirachText, .trentOnSirach)]
 
 /-! ### What the debate decides -/
 

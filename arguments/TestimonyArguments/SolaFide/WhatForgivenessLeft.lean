@@ -463,7 +463,8 @@ declare_dispute forgivenessDispute := forgivenessNode using solaFideDefs
   /-- **Who defeats whom.** Luther and each of the two popes defeat each other
   over the treasury; nothing else attacks anything. Each pair is checked by the
   proof checker. -/
-  defeats [ (.clement, .luther), (.luther, .clement), (.luther, .leo), (.leo, .luther) ]
+  defeats
+    both [.luther] × [.clement, .leo]
   /-- Aquinas lends the debt after forgiveness that he concludes to Clement, to
   Florence and to Leo, each of whom builds on it. Each pair is checked by the
   proof checker. -/
@@ -681,7 +682,8 @@ def historyNode : HistoryParty → ArgumentPackage Claim
 declare_dispute historyDispute := historyNode using solaFideDefs
   /-- **Who defeats whom.** Chemnitz and Newman defeat each other. Each pair is
   checked by the proof checker. -/
-  defeats [(.chemnitz, .newman), (.newman, .chemnitz)]
+  defeats
+    both [.chemnitz] × [.newman]
   /-- Neither lends the other a premise. Each pair is checked by the proof
   checker. -/
   supports []
