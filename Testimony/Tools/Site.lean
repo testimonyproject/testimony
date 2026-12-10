@@ -215,10 +215,24 @@ def chapterText (a : Argument) (b : Body) (i : Nat) (c : Chapter) : String :=
           relativeLink (chapterFile a 0 ch) (chapterFile a k ch) ++ ")\n", inPart))
         ("", false)).1 ++ "\n"
     else ""
+  let guide := if i == 0 then
+      match Doc.toolGuide a b with
+      | [] => ""
+      | g =>
+        "\n## The library's tools, and where each is used\n\n" ++
+        "Each chapter is made of a few kinds of checked work, and each kind answers a " ++
+        "question a reader brings. This table is read off the chapters themselves.\n\n" ++
+        "| Tool | The question it answers | Chapters |\n| --- | --- | --- |\n" ++
+        String.join (g.map fun (t, cs) =>
+          "| " ++ t.name ++ " | " ++ t.question ++ " | " ++
+          ", ".intercalate (cs.map fun (ch, k) =>
+            "[" ++ ch.title ++ "](" ++ relativeLink (chapterFile a 0 c) (chapterFile a k ch) ++
+              ")") ++ " |\n")
+    else ""
   let notice := match a.noticeFor (some c) with
     | some n => n ++ "\n\n"
     | none => ""
-  "# " ++ title ++ "\n\n" ++ notice ++ contents ++ prose ++ legend ++ checked
+  "# " ++ title ++ "\n\n" ++ notice ++ contents ++ prose ++ guide ++ legend ++ checked
 
 /-- The modules of an argument's harvest that no chapter names, and those two
 chapters both name: what an outline that has fallen behind its source misses. -/

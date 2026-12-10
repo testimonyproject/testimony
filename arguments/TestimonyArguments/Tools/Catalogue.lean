@@ -13,12 +13,14 @@ namespace TestimonyArguments.Doc
 
 open Lean Testimony.Doc
 
-/-- Sola fide, set as a book. After the opening chapter come two parts: the
-story of the doctrine, told in the order its voices wrote, each group hearing
-the voices of its own time with the earlier voices they answer; and then one
-chapter for each question a reader
-brings to it, in the order a reader would ask them. The claims and their
-sources, which every chapter's formulas point to, are an appendix. -/
+/-- Sola fide, set as a book, and the library's showcase. After the opening
+chapter, which lists the library's tools and the chapters that use each, come
+four parts: the story of the doctrine, told in the order its voices wrote, each
+group hearing the voices of its own time with the earlier voices they answer;
+then the questions a reader brings, in three parts by the kind of answer each
+needs: what follows from what, where the positions part, and how the evidence
+is weighed. The claims and their sources, which every chapter's formulas point
+to, are an appendix. -/
 def solaFideChapters : List Chapter :=
   [ { slug := "sola-fide", title := "What sola fide claims"
     , modules := [`TestimonyArguments.SolaFide] }
@@ -38,32 +40,34 @@ def solaFideChapters : List Chapter :=
   , { slug := "four-witnesses", title := "Four witnesses: Paul, Luke, Acts and John"
     , modules := [ `TestimonyArguments.SolaFide.Lines, `TestimonyArguments.SolaFide.Packages
                  , `TestimonyArguments.SolaFide.Results ]
-    , part := "The questions, one at a time" }
+    , part := "What follows from what" }
   , { slug := "john", title := "John: \"this is the work of God, that you believe\""
     , modules := [`TestimonyArguments.SolaFide.Johannine] }
+  , { slug := "abraham", title := "Abraham, counted righteous"
+    , modules := [`TestimonyArguments.SolaFide.Abraham] }
   , { slug := "trent-and-paul", title := "Where Trent parts from Paul"
-    , modules := [`TestimonyArguments.SolaFide.Gospel] }
-  , { slug := "faith-and-charity", title := "Faith working through love"
-    , modules := [ `TestimonyArguments.SolaFide.FaithAndCharity
-                 , `TestimonyArguments.SolaFide.Rebuttals ] }
+    , modules := [`TestimonyArguments.SolaFide.Gospel]
+    , part := "Where the positions part" }
   , { slug := "trents-definition", title := "What Trent means by justification"
     , modules := [`TestimonyArguments.SolaFide.Definition] }
   , { slug := "what-each-side-must-deny", title := "What each side must deny about Paul's word"
     , modules := [`TestimonyArguments.SolaFide.Burdens] }
+  , { slug := "faith-and-charity", title := "Faith working through love"
+    , modules := [ `TestimonyArguments.SolaFide.FaithAndCharity
+                 , `TestimonyArguments.SolaFide.Rebuttals ] }
+  , { slug := "where-they-part", title := "Where the positions part, row by row"
+    , modules := [`TestimonyArguments.SolaFide.WhereTheyPart] }
   , { slug := "degrees", title := "Does justification have degrees?"
-    , modules := [`TestimonyArguments.SolaFide.Verdict] }
+    , modules := [`TestimonyArguments.SolaFide.Verdict]
+    , part := "How the evidence is weighed" }
   , { slug := "james", title := "James 2:24: \"not by faith alone\""
     , modules := [`TestimonyArguments.SolaFide.James] }
-  , { slug := "abraham", title := "Abraham, counted righteous"
-    , modules := [`TestimonyArguments.SolaFide.Abraham] }
   , { slug := "latin-texts", title := "Trent's two Latin texts"
     , modules := [`TestimonyArguments.SolaFide.Vulgate] }
   , { slug := "jesus-words", title := "What Jesus' own words say about faith and works"
     , modules := [`TestimonyArguments.SolaFide.JesusWords] }
   , { slug := "baptism", title := "Is baptism how we are justified?"
     , modules := [`TestimonyArguments.SolaFide.Baptism] }
-  , { slug := "where-they-part", title := "Where the positions part, row by row"
-    , modules := [`TestimonyArguments.SolaFide.WhereTheyPart] }
   , { slug := "weighing", title := "Weighing the positions"
     , modules := [`TestimonyArguments.SolaFide.Dispute, `TestimonyArguments.SolaFide.Hearings] }
   , { slug := "ratings", title := "Why each step is rated as it is"

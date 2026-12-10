@@ -87,6 +87,10 @@ structure Part where
   proseTex : String := ""
   /-- The declarations, as LaTeX. -/
   notesTex : String := ""
+  /-- The tools of the library its items show a reader (`Logic.Page.Item.tool`),
+  each once. Read off the items, so a chapter is never said to use a tool it
+  does not. -/
+  tools : List Logic.Page.Tool := []
 deriving Inhabited
 
 /-- One argument's harvest, rendered for both media.
@@ -184,7 +188,8 @@ def render [DecidableEq α] (ns : Name) (allAtoms : List α)
     , proseTex := String.join ((prose.map fun
         | .prose md => .prose (promoteHeadings 1 md)
         | i => i).map (Logic.Latex.item n))
-    , notesTex := String.join (notes.map (Logic.Latex.item n)) : Part }
+    , notesTex := String.join (notes.map (Logic.Latex.item n))
+    , tools := Logic.Page.toolsOf mine : Part }
   { ns := ns
   , markdown := Logic.Markdown.body allAtoms intro items
   , latex := Logic.Latex.body ns.toString allAtoms intro items
@@ -1008,6 +1013,54 @@ def latexDraftNotice (notice : String) : String :=
 #guard (latexDraftNotice (draftNotice false)).startsWith
   "\\begin{quote}\\small\\noindent \\textbf{Draft.} This argument is open for review."
 
+/-- **Where each tool is used**: for an argument set as chapters, every tool of
+the library some chapter shows, in the order of `Logic.Page.Tool.all`, with the
+chapters that show it, each with its index in the outline. Read off each
+chapter's items, so it is the same in print and on the site and cannot list a
+tool a chapter does not use. -/
+def toolGuide (a : Argument) (b : Body) : List (Logic.Page.Tool × List (Chapter × Nat)) :=
+  let uses (c : Chapter) : List Logic.Page.Tool :=
+    c.modules.flatMap fun m => match b.parts.find? (·.module == m) with
+      | some p => p.tools
+      | none => []
+  (Logic.Page.Tool.all.map fun t =>
+    (t, a.chapters.zipIdx.filter fun (c, _) => (uses c).contains t)).filter
+    (!·.2.isEmpty)
+
+/-- Two chapters, one module each, for the guard below. -/
+private def guideArgument : Argument :=
+  { ns := `X, slug := "x", title := "X",
+    chapters := [{ slug := "a", title := "A", modules := [`M] },
+                 { slug := "b", title := "B", modules := [`N] }] }
+
+/-- What the two modules of `guideArgument` show, for the guard below. -/
+private def guideBody : Body :=
+  { ns := `X, markdown := "", latex := "",
+    parts := [{ module := `M, tools := [.position] },
+              { module := `N, tools := [.position, .crux] }] }
+
+-- A tool is listed under the chapters whose modules show it, and a tool no
+-- chapter shows is left out.
+#guard (toolGuide guideArgument guideBody).map (fun (t, cs) => (t, cs.map (·.1.title))) ==
+  [(.position, ["A", "B"]), (.crux, ["B"])]
+
+/-- The tool guide in print: each tool by name, the question it answers, and the
+chapters that use it, set under the opening chapter. Empty when no chapter uses
+a tool. -/
+def latexToolGuide (a : Argument) (b : Body) : String :=
+  match toolGuide a b with
+  | [] => ""
+  | guide =>
+    "\\subsubsection*{The library's tools, and where each is used}\n" ++
+    "Each chapter is made of a few kinds of checked work, and each kind answers a " ++
+    "question a reader brings. This list is read off the chapters themselves.\n" ++
+    "\\begin{description}\n" ++
+    String.join (guide.map fun (t, cs) =>
+      "\\item[" ++ Logic.Latex.escape t.name ++ "] \\emph{" ++
+        Logic.Latex.escape t.question ++ "} " ++
+        "; ".intercalate (cs.map fun (c, _) => Logic.Latex.escape c.title) ++ ".\n") ++
+    "\\end{description}\n"
+
 /-- An argument set as chapters, in print: each chapter a `\subsection*` in the
 table of contents, its modules' prose, the legend where the outline puts it,
 and the declarations behind the chapter under "How this is checked", as the
@@ -1033,6 +1086,7 @@ def latexChapters (a : Argument) (b : Body) : String :=
        else sub (match p.subtitle.toList with
          | ch :: cs => String.ofList (ch.toUpper :: cs)
          | [] => "")) ++ p.proseTex) ++
+    (if a.chapters.head?.map (·.slug) == some c.slug then latexToolGuide a b else "") ++
     (if c.legend && !b.legendTex.isEmpty then sub "The claims, numbered" ++ b.legendTex
      else "") ++
     (let notes := String.join (parts.map (·.notesTex))
