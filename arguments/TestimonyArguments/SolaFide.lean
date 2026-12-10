@@ -25,6 +25,7 @@ import TestimonyArguments.SolaFide.Ratings
 import TestimonyArguments.SolaFide.Verdict
 import TestimonyArguments.SolaFide.Abraham
 import TestimonyArguments.SolaFide.Burdens
+import TestimonyArguments.SolaFide.TheCaseToday
 
 /-!
 # TestimonyArguments.SolaFide — justified by grace, through faith, not by works
@@ -316,6 +317,21 @@ reached.
   ("Weighing the positions").
 - **How firm are the ratings?** Each rating a verdict depends on is recomputed
   under three standards ("Why each step is rated as it is").
+
+## The case today
+
+After the questions comes the case as it is argued now. The philosopher William Lane
+Craig and the historical theologian Gavin Ortlund both answer the oldest charge
+against faith alone, that it makes good works unnecessary, by one distinction:
+works are necessary as the fruit of faith, and are no cause of being justified.
+Set beside the Council of Trent and E. P. Sanders as rules over the same facts,
+that distinction is checked case by case. Craig's and Ortlund's rules grant that
+the justified do good works, so the charge fails against them; and that rule
+cannot decide between Rome and the Reformers, because Sanders keeps it with
+either side. On the justified believer who does good works they part on one
+question, whether those works increase his justification. That turns on the step
+from the courtroom sense of "justify" to "and nothing more", which is rated
+`disputed` ("Necessary, or a cause? The case today").
 
 The claims themselves, each with its number, its source and its rating, are
 listed in the appendix, "The claims and their sources".

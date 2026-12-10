@@ -204,6 +204,45 @@ only Trent:
   2, 3, 4, 6, 8
 only Calvin:
   5
+theCaseToday, settled by the_case_today_settled:
+Trent allows:
+  1, 4, 5, 6, 8, 12, 16
+Sanders allows:
+  1, 2, 4, 8, 12, 16
+Craig allows:
+  2, 12, 16
+Ortlund allows:
+  2, 4, 8, 12, 16
+Trent is overlapping with Sanders.
+only Trent:
+  5, 6
+only Sanders:
+  2
+Trent is overlapping with Craig.
+only Trent:
+  1, 4, 5, 6, 8
+only Craig:
+  2
+Trent is overlapping with Ortlund.
+only Trent:
+  1, 5, 6
+only Ortlund:
+  2
+Sanders is wider than Craig.
+only Sanders:
+  1, 4, 8
+only Craig:
+  none
+Sanders is wider than Ortlund.
+only Sanders:
+  1
+only Ortlund:
+  none
+Craig is narrower than Ortlund.
+only Craig:
+  none
+only Ortlund:
+  4, 8
 thiefAndBaptism, settled by thief_and_baptism_settled:
 Trent allows:
   1, 3, 4, 5, 7, 8, 9, 11, 12, 15, 16, 33
