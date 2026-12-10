@@ -153,17 +153,8 @@ declare_dispute solaGratiaDispute := partyNode using solaGratiaDefs
   what every party holds. Dort and the Thomists defeat neither each other.
   Nothing attacks what every party holds. Every cell is checked by the kernel. -/
   defeats
-    [ (.reformed, .trent), (.reformed, .remonstrant), (.reformed, .lutheran)
-    , (.reformed, .wesleyan), (.reformed, .objection)
-    , (.trent, .reformed), (.trent, .lutheran), (.trent, .wesleyan), (.trent, .thirdWay)
-    , (.trent, .thomist)
-    , (.remonstrant, .reformed), (.remonstrant, .thomist)
-    , (.lutheran, .reformed), (.lutheran, .trent), (.lutheran, .thomist)
-    , (.wesleyan, .reformed), (.wesleyan, .trent), (.wesleyan, .thomist)
-    , (.thirdWay, .trent), (.thirdWay, .thomist)
-    , (.objection, .reformed), (.objection, .thomist)
-    , (.thomist, .trent), (.thomist, .remonstrant), (.thomist, .lutheran)
-    , (.thomist, .wesleyan), (.thomist, .thirdWay), (.thomist, .objection) ]
+    both [.reformed, .thomist] × [.trent, .remonstrant, .lutheran, .wesleyan, .objection],
+         [.trent, .thomist] × [.lutheran, .wesleyan, .thirdWay]
 
 /-! ### What the dispute decides -/
 
