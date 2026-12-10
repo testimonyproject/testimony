@@ -141,10 +141,12 @@ who contradicts whom.
 - **Paul's gospel and Trent defeat each other**, over Trent's definition. The
   gospel line concludes that justification is not the renewal of the inward
   person. Both rest on something rated `disputed`.
-- **Paul's word and Trent taken as a claim about it defeat each other**
-  (`lexical_defeats_trent_on_pauls_word`, `trent_on_pauls_word_defeats_lexical`).
-  Taken that way, Trent's case derives that "justify" means renewal. The
-  argument from the word denies it. Both rest on something rated `disputed`.
+- **Paul's word defeats Trent taken as a claim about it, and is not defeated in
+  return** (`lexical_defeats_trent_on_pauls_word`,
+  `trent_on_pauls_word_does_not_defeat_lexical`). Taken that way, Trent's case
+  derives that "justify" means renewal. The argument from the word denies it, and
+  it is the stronger: every cited reading that denies its step gives the verb a
+  sense its own uses do not show, and those steps are struck.
   Romans 4, read for the word, meets Trent the same way, from one passage.
   Neither argument conflicts with anything else. In particular neither
   conflicts with Trent's case as Trent states it, whose definition,
@@ -155,20 +157,24 @@ who contradicts whom.
 
 ## What follows
 
-### Nothing prevails outright
+### Paul's word prevails
 
-The checking finds that nothing is forced (`sola_fide_dispute_forces_nothing`),
-not even the meaning of Paul's word. Every position is attacked by one the
-debate cannot rule out, and none loses: every position can be defended.
+Of the seventeen positions, two are forced: the argument for the meaning of
+Paul's word from Romans 4, and the argument from the word's usage
+(`pauls_word_prevails`). Romans 4, read for the word, is attacked by nothing the
+debate cannot answer, so it stands first. Trent's reading of the word attacks
+the argument from usage and is attacked back, but Romans 4 defeats Trent's
+reading and nothing defends it, so the argument from usage stands in its turn.
 
-### Paul's word and Trent's reading of it tie
+### Trent's reading of Paul's word cannot be defended
 
-The two arguments about Paul's word can be defended, and are not forced
-(`pauls_word_defensible`, `pauls_word_not_forced`). Trent, taken as a claim
-about Paul's word, can be defended too (`trent_on_pauls_word_defensible`). They
-tie at one step: from the courtroom sense of "justify" to "and it means nothing
-more". Whether that step can rise above `disputed` turns on Romans 5:19, 6:7
-and 1 Corinthians 6:11, which readers take both ways.
+Trent, taken as a claim about what Paul's word means, cannot be defended
+(`trent_on_pauls_word_indefensible`). Its step from the Latin "make righteous"
+(*iustificare*) to the Greek word takes the sense from no use of the Greek word
+in Paul, so the step does not count against the reading from Paul's own uses,
+and the step from the courtroom sense to "and it means nothing more" rises to
+`wellSupported`. The same rule binds every side: a step that reads a word through
+a kindred word, or gives it a sense from outside its own uses, stops counting.
 
 ### Nor does anything else win outright
 
@@ -650,20 +656,20 @@ Chrysostom denies it, because "though a man believe rightly on the Father, the
 Son, and the Holy Ghost, yet if he lead not a right life, his faith will avail
 nothing towards his salvation" (*Homilies on John* 31). -/
 theorem sanctificationCase_strength : sanctificationCase.strength = 1 := by decide
-/-- **The argument from Paul's word rests on one disputed step.** That the verb is a
-courtroom word, and the rule of least meaning, are `wellSupported`. That Paul
-has other words for renewal is `consensus`. The step from them to "and so it
-does not mean renewal" is `disputed`, because Trent grants those starting points
-and denies it: the justified "are truly called, and are, just" (Session VI,
-ch. 7). So its weakest link ranks at the bottom. -/
-theorem lexicalCase_strength : lexicalCase.strength = 1 := by decide
+/-- **The argument from Paul's word is well supported throughout.** That the verb
+is a courtroom word, and the rule of least meaning, are `wellSupported`. That
+Paul has other words for renewal is `consensus`. The step from them to "and so it
+does not mean renewal" is `wellSupported`: Trent and Fitzmyer deny it, but each
+reaches "renewal" by giving the verb a sense its own uses do not show, from the
+Latin, from the adjective of Romans 5:19 or from what God's verdict does, and
+those steps are struck (`the_word_step_after_the_strike`). -/
+theorem lexicalCase_strength : lexicalCase.strength = 2 := by decide
 /-- Trent, taken as a claim about Paul's word, rests on everything Trent rests on. -/
 theorem tridentineOnPaulsWord_strength : tridentineOnPaulsWord.strength = 1 := by decide
-/-- **So does Romans 4, read for Paul's word.** Its texts are rated `wellSupported`
-or better. So are the sense of "count" (λογίζομαι), Paul's explanation and the
-rule of least meaning. But it takes the same step from the rule of least
-meaning, rated `disputed`. -/
-theorem romansFourOnTheWord_strength : romansFourOnTheWord.strength = 1 := by decide
+/-- **So is Romans 4, read for Paul's word.** Its texts are rated `wellSupported`
+or better. So are the sense of "count" (λογίζομαι), Paul's explanation, the rule
+of least meaning, and the same step from it, now `wellSupported`. -/
+theorem romansFourOnTheWord_strength : romansFourOnTheWord.strength = 2 := by decide
 
 /-! #### The defeats
 
@@ -910,16 +916,16 @@ theorem lexical_defeats_trent_on_pauls_word : Defeats lexicalCase tridentineOnPa
   Horn.defeats_of_certified lexicalCase_strength tridentineOnPaulsWord_strength
     (by horn_certify)
 
-/-- **And Trent defeats it in return.** Trent, taken as a claim about Paul's word,
-attacks the argument from the word in turn. Trent's weakest link is its
-definition, rated `disputed`, and so is the argument's: the step from the
-courtroom sense to "and nothing more" is `disputed`, because Trent grants its
-starting points and denies what it draws from them: the justified "are not only
-reputed, but are truly called, and are, just" (Session VI, ch. 7). Between two
-positions at the bottom no rating blocks an attack, so the two defeat each
-other. -/
-theorem trent_on_pauls_word_defeats_lexical : Defeats tridentineOnPaulsWord lexicalCase :=
-  Horn.defeats_of_certified tridentineOnPaulsWord_strength lexicalCase_strength
+/-- **Trent does not defeat it in return.** Trent, taken as a claim about Paul's
+word, contradicts the argument from the word, but its attack fails. Its weakest
+link is its definition, rated `disputed`. The argument's weakest link is
+`wellSupported`, because every cited reading that denies its step about the word
+gives the verb a sense its own uses do not show, and those steps are struck
+(`the_word_step_after_the_strike`). A weaker position does not defeat a stronger
+one. -/
+theorem trent_on_pauls_word_does_not_defeat_lexical :
+    ¬ Defeats tridentineOnPaulsWord lexicalCase :=
+  Horn.not_defeats_of_certified tridentineOnPaulsWord_strength lexicalCase_strength
     (by horn_certify)
 
 /-! #### Why these do not conflict
@@ -1129,10 +1135,14 @@ declare_dispute solaFideDispute := partyNode using solaFideDefs pruned rows 6
   Paul's gospel and Trent defeat each other, over Trent's definition. John's case
   meets Trent, the apocalyptic reading and Aquinas, each in both directions, and
   Aquinas and Luther defeat each other. Trent taken as a claim about Paul's word
-  meets every position Trent meets, in both directions, and two more: it and the
-  two arguments about Paul's word defeat each other. Nothing else. Every defeat in
-  the table runs both ways, so no position here defeats another without being
-  defeated by it in return.
+  meets every position Trent meets, in both directions, and the argument from
+  how Paul uses the word, in both directions too. Romans 4, read for the word,
+  defeats it, and it does not defeat Romans 4 in return, because Romans 4 is the
+  stronger: every cited reading that denies its step about the word gives the
+  verb a sense its own uses do not show. The argument from usage is heard with
+  the Reformed answers to the Catholic readings of Romans 5:19 and of the
+  verdict, each rated `disputed`, so it is no stronger than Trent's reading and
+  the two meet. Nothing else. Every other defeat in the table runs both ways.
 
   Every one of the 289 answers, the defeats and the absences alike, is worked out
   from the positions' premises and checked by machine. The table above is what
@@ -1142,11 +1152,12 @@ declare_dispute solaFideDispute := partyNode using solaFideDefs pruned rows 6
            × [.pauline, .dominical, .apostolic, .johannine, .sanctification],
          [.trent, .trentOnPaulsWord] × [.apocalyptic, .gospel],
          [.pauline] × [.apocalyptic, .sanders],
-         [.trentOnPaulsWord] × [.lexical, .romansOnTheWord],
          [.johannine] × [.apocalyptic, .aquinas],
          [.apostolic] × [.jervell],
          [.sanders] × [.critics],
+         [.trentOnPaulsWord] × [.lexical],
          [.aquinas] × [.luther]
+    oneWay [(.romansOnTheWord, .trentOnPaulsWord)]
   /-- **No position supports another** in this debate, in any of the 289 pairs. One
   position supports another when its conclusion gives the other a claim it rests
   on. Paul's case contains the critics' whole line (`paulineCase`), which is the
@@ -1257,69 +1268,70 @@ declare_bundle trentsDefinitionExchange in solaFideDispute.finite dated where
   1 Corinthians 6:11), and a word contributes the least meaning its context
   requires (Joos, 1972; Silva). Hodge (1864) and Ziesler (1972) had already
   answered the readings of Romans 5:19 that Fitzmyer relies on, and Calvin the
-  verdict that renews. The step to "and nothing more" is rated `disputed`,
-  because Trent grants where it starts and denies where it ends: the justified
-  "are not only reputed, but are truly called, and are, just" (Session VI,
-  ch. 7). -/
+  verdict that renews. The step to "and nothing more" is rated `wellSupported`.
+  Trent grants where it starts and denies where it ends, but each road it takes
+  to "renewal" gives the verb a sense its own uses do not show: from the Latin
+  *iustificare*, from the adjective of Romans 5:19, or from what God's verdict
+  does, and those steps are struck. The argument is heard with its answers to
+  those readings, Hodge's, Ziesler's and Calvin's, and each answer is rated
+  `disputed`, so Trent's reading and the argument still meet. -/
   turn Party.lexical meets Party.trentOnPaulsWord from silvaBiblicalWords
   /-- Douglas Moo reads Romans 4 the same way. Paul explains the righteousness
   God counts to the ungodly as sin not counted (4:6–8), and by the same rule the
   verb he explains that way does not also mean renewal. Augustine reads the
-  passage the other way, so this step too is rated `disputed`. -/
-  turn Party.romansOnTheWord meets Party.trentOnPaulsWord from mooRomans
+  passage the other way, from the Latin, and that step is struck as Trent's is,
+  so this argument too answers Trent's reading. -/
+  turn Party.romansOnTheWord answers Party.trentOnPaulsWord from mooRomans
 
 /-! ### What the dispute decides -/
 
-/-- Why nothing is forced: every position has an attacker that no rating rules out.
-Each Reformed strand has Trent. Trent has Paul's case. The apocalyptic reading
-has Paul's case. Sanders has the critics, and the critics have Sanders. Jervell
-has Peter's case. Paul's gospel has Trent. Aquinas has Luther, and Luther has
-Aquinas. Trent taken as a claim about Paul's word has the argument from the
-word, and the two arguments about the word have Trent taken that way. Every one
-of these is a tie, or meets one: each attacked position answers its attacker,
-or is answered by a position that does. -/
-declare_verdict nothingForcedUnanswered for solaFideDispute :
-    .nothingGrounded
+/-- How the debate is settled as far as it can be, in two stages: nothing defeats
+Romans 4 read for Paul's word, so it comes first; it defeats Trent taken as a
+claim about the word, the one attacker of the argument from usage, which comes
+second; and nothing joins them.
+Every other position has an attacker it leaves unanswered. Each Reformed strand
+has Trent, and Trent has Paul's case. The apocalyptic reading has Paul's case.
+Sanders has the critics, and the critics have Sanders. Jervell has Peter's case.
+Paul's gospel has Trent. Aquinas has Luther, and Luther has Aquinas. Trent taken
+as a claim about Paul's word has the argument from the word. -/
+declare_verdict paulsWordUnanswered for solaFideDispute :
+    .groundedExactly [[.romansOnTheWord], [.lexical]]
       [ (.pauline, .trent), (.dominical, .trent), (.apostolic, .trent), (.trent, .pauline)
       , (.apocalyptic, .pauline), (.sanders, .critics), (.critics, .sanders)
-      , (.jervell, .apostolic), (.gospel, .trent), (.trentOnPaulsWord, .lexical)
-      , (.lexical, .trentOnPaulsWord), (.romansOnTheWord, .trentOnPaulsWord)
+      , (.jervell, .apostolic), (.gospel, .trent), (.trentOnPaulsWord, .romansOnTheWord)
       , (.johannine, .trent), (.aquinas, .luther), (.luther, .aquinas)
       , (.chrysostom, .pauline), (.sanctification, .trent) ]
-  /-- **Nothing prevails outright.** Heard together, the debate forces no position,
-  not even the meaning of Paul's word. Every position is attacked by one the
-  debate cannot rule out, and every weakest link is rated `disputed` or denies a
-  claim, so no rating breaks a tie.
 
-  The two arguments about Paul's word, from how the word is used and from
-  Romans 4, take the same step: from the courtroom
-  sense of "justify" (δικαιόω), and the rule that a word means no more than its
-  context requires, to "and so it does not mean renewal". That step is rated
-  `disputed`, because a cited reader grants its starting points and denies its
-  conclusion. Trent keeps the verdict, for the justified "are not only reputed,
-  but are truly called, and are, just" (Session VI, ch. 7), and Augustine gives
-  the courtroom sense himself, "deemed, or reckoned as just" (*On the Spirit and
-  the Letter* 26.45), beside "made righteous". So Trent, taken as a claim about
-  Paul's word, and the arguments about the word defeat each other, and the
-  debate cannot choose between them.
+/-- **What Paul's word means prevails outright, and nothing else does.** Heard
+together, the debate forces exactly two positions: Romans 4 read for the word,
+and the argument from how Paul uses "justify" (δικαιόω). Both conclude that the
+verb does not mean renewal. Nothing defeats Romans 4, and it defeats the one
+position that attacks the argument from usage.
 
-  The tie leaves every position defensible, and none loses (`pauls_word_defensible`,
-  `trent_on_pauls_word_defensible`). What would move the verdict is an argument
-  that answers Trent at that step from evidence both sides accept, such as a
-  reading of Romans 6:7 or 1 Corinthians 6:11, verses readers take both ways.
+They take the same step, from the courtroom sense of the verb and the rule that a
+word means no more than its context requires to "and so it does not mean
+renewal", rated `wellSupported`. Trent, taken as a claim about Paul's word, denies
+it, and at its strongest it has three roads to "renewal": Augustine's Latin, read
+as Paul's Greek; Fitzmyer's Romans 5:19, "the many will be made righteous", read
+as the verb; and Kertelge's verdict that does what it says. Each gives the verb a
+sense its own uses do not show, and the build strikes each such step from a
+dissent, whichever side takes it (`the_word_step_after_the_strike`). With them
+struck, no cited reader is left who grants the step's starting points and denies
+it. So Trent's reading, resting on its definition rated `disputed`, attacks
+Romans 4 and fails, and Romans 4 defeats it. The argument from usage is heard
+with its answers to Fitzmyer's and Kertelge's readings, each rated `disputed`,
+so it and Trent's reading still defeat each other; it prevails because Romans 4
+answers its attacker.
 
-  Both sides are heard here at their strongest. Trent on Paul's word has, beside
-  Augustine's explanation, Fitzmyer's two roads from the Greek: Romans 5:19, "the
-  many will be made righteous", and Kertelge's effective verdict
-  (`tridentineOnPaulsWordAtItsStrongest`). The argument from Paul's word has the
-  Reformed answer to each: Hodge and Calvin read 5:19 as a standing, Ziesler
-  holds that its adjective does not settle the verb, and Calvin that the renewal
-  comes with the verdict and not from it (`lexicalCaseAnsweringTheGreek`). Every
-  one of those readings has a cited reader who denies it, so those attacks are
-  ties too. -/
-  proves @[headline] sola_fide_dispute_forces_nothing
+Everything else is still open. Trent as Trent states it says nothing about the
+word, and every Reformed strand is in a tie with it (`trent_defensible`,
+`trent_not_forced`). -/
+@[headline]
+theorem pauls_word_prevails :
+    Framework.grounded solaFideDispute.defeats = {.lexical, .romansOnTheWord} :=
+  Eq.trans paulsWordUnanswered.holds (by ext x; cases x <;> simp [Solver.toSet])
 
-#print axioms sola_fide_dispute_forces_nothing
+#print axioms pauls_word_prevails
 
 /-- Why the argument from Paul's word can be defended: with Romans 4, read for the
 word, it answers its one attacker, Trent taken as a claim about Paul's word,
@@ -1329,45 +1341,26 @@ declare_verdict paulsWordStandsWithRomansFour for solaFideDispute :
   /-- **The argument from Paul's word can be defended.** A consistent set of
   positions holds it with Romans 4, read for the word, and answers every attack.
   Its one attacker is Trent taken as a claim about Paul's word, and both
-  arguments defeat that in return. -/
+  arguments defeat that, Romans 4 without being defeated in return. -/
   proves @[headline] pauls_word_defensible
 
 #print axioms pauls_word_defensible
 
-/-- Why the argument from Paul's word is not forced: a set of positions that can be
-defended holds Trent, taken as a claim about Paul's word, with Trent as Trent
-states it, Sanders and Jervell, and that reading of Trent defeats the
-argument. -/
-declare_verdict paulsWordAnsweredByTrent for solaFideDispute :
-    .notSkeptical .lexical .trentOnPaulsWord [.trentOnPaulsWord, .trent, .sanders, .jervell]
-  /-- **Nor is the argument from Paul's word forced.** A consistent set of positions
-  that answers every attack holds Trent, taken as a claim about Paul's word, and
-  cannot hold the argument from the word with it. The two are in a tie at the
-  step from the courtroom sense to "and nothing more", which Trent grants the
-  starting points of and denies, because the justified "are truly called, and
-  are, just" (Session VI, ch. 7). -/
-  proves @[headline] pauls_word_not_forced
-
-#print axioms pauls_word_not_forced
-
-/-- Why Trent, taken as a claim about Paul's word, can be defended: it can be held
-with Trent as Trent states it, Sanders and Jervell, and it answers every
-position that defeats it. -/
-declare_verdict trentsWordReadingStands for solaFideDispute :
-    .credulous .trentOnPaulsWord [.trentOnPaulsWord, .trent, .sanders, .jervell]
-  /-- **Trent, taken as a claim about Paul's word, can be defended.** A consistent set
-  of positions includes it, with Trent as Trent states it, Sanders and Jervell,
-  and answers every attack. The two arguments about Paul's word defeat it, and it
-  defeats both in return, because the step they share is rated `disputed`.
+/-- Why Trent, taken as a claim about Paul's word, cannot be defended: Romans 4,
+read for the word, defeats it, and nothing defeats Romans 4. -/
+declare_verdict trentsWordReadingAnswered for solaFideDispute :
+    .indefensible .trentOnPaulsWord [(.trentOnPaulsWord, .romansOnTheWord)]
+  /-- **Trent, taken as a claim about Paul's word, cannot be defended.** No
+  consistent set of positions that answers its attackers can hold it: Romans 4,
+  read for what Paul's "justify" means, defeats it, and nothing answers Romans 4.
 
   Trent's definition can be taken two ways. This is the first, weighed in the
   debate (`whatTrentsDefinitionClaims`): the definition read as saying what
-  Paul's "justify" means. Read so, it is defensible and no more: it is in a tie
-  with each position that attacks it, and a defended set can leave it out
-  (`pauls_word_defensible`). -/
-  proves @[headline] trent_on_pauls_word_defensible
+  Paul's "justify" means. Read so, it falls. Read as a claim about what God does
+  in justifying, nothing about the word reaches it. -/
+  proves @[headline] trent_on_pauls_word_indefensible
 
-#print axioms trent_on_pauls_word_defensible
+#print axioms trent_on_pauls_word_indefensible
 
 /-- Why Trent can be defended: it can be held with Sanders and Jervell, and it
 answers every position that attacks it. Those are each Reformed strand, Paul's
@@ -1464,9 +1457,10 @@ declare_verdict lukeAnsweredByTrent for solaFideDispute :
   settles that. `whyTheDominicalCaseStandsAgainstTrent` places Luke's disagreement
   with Trent at Trent's definition. `whereTrentPartsFromPaul`, in the chapter
   "Where Trent parts from Paul", places Paul's at one step: that a verdict on
-  Christ's finished work excludes the renewal worked in us. The ratings do not
-  decide even the meaning of Paul's word: Trent's reading of it ties with the
-  arguments from the word (`trent_on_pauls_word_defensible`). -/
+  Christ's finished work excludes the renewal worked in us. The meaning of
+  Paul's word is decided, and Trent's reading of it cannot be defended
+  (`trent_on_pauls_word_indefensible`), but that settles the word, not what God
+  does when He justifies. -/
   proves @[headline] dominical_case_not_forced
 
 #print axioms dominical_case_not_forced

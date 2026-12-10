@@ -79,6 +79,7 @@ docstring is the manual; read that before the code.
 | How is every reading of a claim answered? | `Testimony/Logic/Dilemma.lean` |
 | How is an exchange told in order, with dates? | `Testimony/Logic/Bundle.lean` |
 | Which fallacies are checked, and how? | `Testimony/Semantics/Fallacy.lean`, `Testimony/Semantics/Finding.lean` |
+| Which dissents are struck for a made-up sense? | `Testimony/Semantics/MadeUp.lean`, `Testimony/Checks/MadeUpCases.lean` |
 | Is a rating's dissent credible? | `Testimony/Logic/Credibility.lean` |
 | How does a side say we know? | `Testimony/Logic/Epistemology.lean` |
 | Which reading of a variant does a claim take? | `Testimony/Variants.lean`, `Testimony/Variants/Units.lean` |

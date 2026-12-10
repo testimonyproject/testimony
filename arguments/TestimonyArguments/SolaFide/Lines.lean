@@ -683,19 +683,23 @@ def verdictExcludesRenewal : Formula Claim :=
 
 /-! ### What Paul's word means -/
 
-/-- Rated `disputed`, because Trent grants where this step starts and denies where
-it ends. The step runs from three things to "Paul's 'justify' does not mean
-renewal": the verb is a courtroom word; Paul has other words for renewal; and a
-word contributes the least meaning its context requires. The method is Silva's,
-applied as Moo applies it to Romans.
+/-- Rated `wellSupported`. Every cited reader who denies where this step ends
+reaches "renewal" by giving Paul's verb a sense its own uses do not show, and
+the build strikes each such step from the dissent, so no dissent is left that
+denies the step (`the_word_step_after_the_strike`). The step runs from three
+things to "Paul's 'justify' does not mean renewal": the verb is a courtroom
+word; Paul has other words for renewal; and a word contributes the least
+meaning its context requires. The method is Silva's, applied as Moo applies it
+to Romans.
 
 Trent keeps the first starting point, the verdict, for the
 justified "are not only reputed, but are truly called, and are, just" (Session
 VI, ch. 7), and denies that the word means no more; Augustine himself gives the
 forensic sense beside "made righteous", "deemed, or reckoned as just" (*On the
 Spirit and the Letter* 26.45). So a cited reader grants the starting points and
-denies the conclusion, and the checks count Trent's reading a credible critique
-of this step under every standard (`trent_dissents_from_the_definition_steps`).
+denies the conclusion. But Trent reaches it from Augustine's Latin, reading the
+Greek verb off the Latin *iustificare*, which is to read one word by a kindred
+one: so the step is struck, and Trent's reading no longer denies this one.
 
 A modern Catholic exegete does the same, from the text rather than the council.
 Fitzmyer grants that in the Septuagint the verb "seems normally to have a
@@ -714,9 +718,15 @@ of being in Christ" (*The Meaning of Righteousness in Paul*, 199). At 6:7, "he
 who has died is justified from sin", he weighs "freed from sin", which gives the
 verb "an unusual meaning, virtually amounting to 'make righteous'", and prefers
 "acquitted", which "retains the normal Pauline sense for the verb" (200). So he
-supports the step, and his reading of 5:19 is an answer to Fitzmyer's. It does
-not overrule him: whether 5:19 bears on the verb at all is the point Fitzmyer
-and Ziesler divide on, and Trent's dissent stands untouched by it.
+supports the step, and his reading of 5:19 is an answer to Fitzmyer's.
+
+Both of Fitzmyer's roads give the verb a sense its own uses do not show. The
+first reads it off the adjective of 5:19, as Ziesler says; the second, Kertelge's,
+takes it from what God's verdict does, not from any use of the word. The build
+strikes both steps, as it strikes Trent's step from the Latin, and with all
+three struck the strongest Catholic reading of the word no longer denies this
+step (`the_word_step_after_the_strike`). Every cited reader is still heard: what
+is struck is a step that makes up a word's sense, whichever side takes it.
 
 The third verse readers cite for renewal is 1 Corinthians 6:11, "ye are washed,
 but ye are sanctified, but ye are justified". Ziesler grants that the context
@@ -736,9 +746,9 @@ the inseparable renewal to be part of justification itself.
 
 The texts that prove the verdict sense (Proverbs 17:15, Isaiah 5:23,
 Deuteronomy 25:1, Luke 10:29) support the first starting point, which Trent and
-Fitzmyer already grant, not the "and nothing more". Whether the step can rise
-above `disputed` turns on Romans 5:19, 6:7 and 1 Corinthians 6:11, which readers
-take both ways.
+Fitzmyer already grant, not the "and nothing more". The "nothing more" rests on
+the verb's own uses, Romans 6:7 and 1 Corinthians 6:11 among them, which Ziesler
+reads as forensic.
 
 Those who deny the first starting point itself, VanLandingham among them, are
 weighed in that premise's rating. Those who hold that God's verdict renews,
@@ -750,7 +760,7 @@ def leastMeaningSource : Source :=
       [ .work mooRomans (.sectionRef "p. 80"), .work barrSemantics .whole
       , .work zieslerRighteousnessInPaul (.pageList [156, 157, 158, 162, 163, 199, 200, 212]) ]
   , tradition := .christianHistoricalGrammatical
-  , confidence := .disputed }
+  , confidence := .wellSupported }
 
 /-- **Paul's word**, read by the rule that a word means no more than its context
 requires.

@@ -193,8 +193,10 @@ No single denial overturns it, and no other set does. Trent's reading of Paul's
 word takes the second way: it meets the case at the two steps that apply the
 rule of least meaning (`whereTrentsWordReadingFalls`,
 `whereRomansFourMeetsTheWordReading`), and accepts the reading of Romans 4:6–8,
-as Augustine does. Both steps are rated `disputed`, because Trent and Fitzmyer
-grant their grounds and deny what they conclude. Trent's reason is that the
+as Augustine does. Trent and Fitzmyer grant the grounds of both steps and deny
+what they conclude, but each reaches "renewal" by a sense of the verb that no
+use of the Greek word shows, so the build strikes their steps from the dissent
+and both steps are rated `wellSupported`. Trent's reason is that the
 justified "are not only reputed, but are truly called, and are, just, receiving
 justice within us" (Session VI, ch. 7). Fitzmyer's is Romans 5:19: "many
 instances are ambiguous, and the effective sense seems to be supported by 5:19,

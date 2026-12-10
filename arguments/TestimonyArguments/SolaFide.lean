@@ -191,16 +191,19 @@ apocalyptic reading; Sanders and his critics; Jervell; Aquinas on John, and
 Luther's answer; Chrysostom on John 3:36, and the Reformed answer; Paul's gospel
 in Galatians; and three positions on what Paul's word "justify" means.
 
-Nothing prevails outright (`sola_fide_dispute_forces_nothing`). Not even the
-meaning of Paul's verb "justify" (δικαιόω) is forced. It is argued two ways,
-from the word's usage and from Romans 4, and both take one step rated
-`disputed`: from the courtroom sense of the verb to "and it means nothing more".
-Trent grants the courtroom sense and denies the "nothing more". So Trent's
-definition, taken as a claim about what Paul's word means, ties with them
-(`trent_on_pauls_word_defensible`).
+The meaning of Paul's verb "justify" (δικαιόω) is forced
+(`pauls_word_prevails`). It is argued two ways, from the word's usage and from
+Romans 4, and both take the step from the courtroom sense of the verb to "and it
+means nothing more". Trent grants the courtroom sense and denies the "nothing
+more", but its reason reads the Greek word through the Latin *iustificare*,
+"make righteous", a sense found in no use of the Greek word. A step like that
+does not count as a dissent, whichever side takes it, so the step is rated
+`wellSupported`, and Trent's definition, taken as a claim about what Paul's word
+means, cannot be defended (`trent_on_pauls_word_indefensible`).
 
-Everything ties. Every position rests on something rated `disputed`, and every
-attack between Trent and a Reformed strand runs in both directions.
+Everything else ties. Every other position rests on something rated `disputed`,
+and every other attack between Trent and a Reformed strand runs in both
+directions.
 Luke's case, Paul's gospel and Trent can each be defended, and none is forced.
 John's case ties with Trent, the apocalyptic reading, Aquinas and Chrysostom, as
 the other strands tie with their rivals.

@@ -2,6 +2,7 @@ import Testimony.Logic.Declare
 import TestimonyArguments.SolaFide.Vulgate
 import Testimony.Logic.Credibility
 import Testimony.Logic.Contest
+import Testimony.Semantics.MadeUp
 import TestimonyArguments.Meanings.SolaFide
 import TestimonyArguments.SolaFide.Definition
 import TestimonyArguments.SolaFide.JesusWords
@@ -798,18 +799,20 @@ its conclusion from Augustine's explanation: Paul's "justify" means making
 righteous. It can be held with every starting point of the step, the courtroom
 sense among them, because Trent keeps the verdict: the justified "are not only
 reputed, but are truly called, and are, just" (Session VI, ch. 7). So it grants
-the step's grounds and argues against what the step draws from them, and under
-every standard it is an argument against the step: against the step from the
-verdict to "nothing more", which is where Trent's own words put it. -/
+the step's grounds. But it argues from Augustine's Latin to Paul's Greek: it reads
+the verb δικαιόω ("justify") off the Latin *iustificare*, a kindred word, which
+gives the Greek a sense its own uses do not show. That step is struck
+(`Testimony.Semantics.MadeUp`), and without it the reading no longer denies the
+step about Paul's word. -/
 def trentWordOnLexicalAssessment : Assessment Claim where
   dissenter := "Trent, with Augustine (ch. 8)"
   against := lexicalLine.name
   dissent :=
-    { claim := notP .paulsJustifyDenotesRenewal
-    , grounds := lexicalLine.grounds
-    , position := trentOnTheWordOfPaul }
+    ({ claim := notP .paulsJustifyDenotesRenewal
+     , grounds := lexicalLine.grounds
+     , position := trentOnTheWordOfPaul } : Dissent Claim).strikingMadeUpSenses
   findings :=
-    { consistent := true, denies := true, grants := true, argued := true, bareDenial := false
+    { consistent := true, denies := false, grants := true, argued := true, bareDenial := false
     , unadmitted :=
         [ (.evidence, [.latinWordBearsPaulsSense])
         , (.tradition, [])
@@ -854,53 +857,93 @@ def trentSufficiencyOnLuke18Assessment : Assessment Claim where
         , (.scriptural, [.justificationIncludesSanctification]) ] }
   checked := by horn_certify
 
-/-- **The step about Paul's word, with the objection to it**: Trent's reading of the
-word, the strongest known. -/
+/-- **Trent on Paul's word at its strongest, against the step about the word.**
+Trent's reading with both of the roads a modern Catholic exegete gives it:
+Fitzmyer's from Romans 5:19 and Kertelge's from God's effective verdict
+(`tridentineOnPaulsWordAtItsStrongest`). Each road ends by giving the verb a
+sense its own uses do not show: Fitzmyer's reads it off the adjective
+"righteous" (δίκαιοι) in 5:19, and Kertelge's takes it from what God's verdict
+does. So the two roads are struck as Trent's step from the Latin is, and what is
+left no longer denies the step about Paul's word. -/
+def strongestWordOnLexicalAssessment : Assessment Claim where
+  dissenter := "Trent, with Fitzmyer and Kertelge (Romans, 118–19)"
+  against := lexicalLine.name
+  dissent :=
+    ({ claim := notP .paulsJustifyDenotesRenewal
+     , grounds := lexicalLine.grounds
+     , position := tridentineOnPaulsWordAtItsStrongest } : Dissent Claim).strikingMadeUpSenses
+  findings :=
+    { consistent := true, denies := false, grants := true, argued := true, bareDenial := false
+    , unadmitted :=
+        [ (.evidence, [.justificationIncludesSanctification, .renewalGrowsThroughGoodWorks])
+        , (.tradition, [])
+        , (.scriptural, [.justificationIncludesSanctification, .renewalGrowsThroughGoodWorks]) ] }
+  checked := by horn_certify
+
+/-- **The step about Paul's word, with the objections to it**: Trent's reading of
+the word, and the same with Fitzmyer's and Kertelge's roads, the strongest
+known. -/
 def lexicalWordStep : RatedStep Claim where
   step := lexicalLine.name
   support := leastMeaningSource
-  register := [trentWordOnLexicalAssessment]
-  strongest := some 0
+  register := [trentWordOnLexicalAssessment, strongestWordOnLexicalAssessment]
+  strongest := some 1
 
 /-- **The same checks, from Trent's side.** Trent objects three times to the
 Reformed steps over its definition.
 
-- Its reading of Paul's word is argued. Trent keeps the courtroom sense, since
-  the justified "are not only reputed, but are truly called, and are, just"
+- Its reading of Paul's word misses. Trent keeps the courtroom sense, since the
+  justified "are not only reputed, but are truly called, and are, just"
   (Session VI, ch. 7), and argues from Augustine that the word means making
-  righteous too. So it grants the step's starting points and denies what the
-  step draws from them. But Augustine wrote of the Latin *iustificare*, and the
-  argument needs the Latin word to bear the sense of Paul's Greek one, δικαιόω ("justify").
-  Trent says it does (ch. 7–8), and Melanchthon and Calvin deny it, because the
-  Greek word is a courtroom word. Melanchthon: "to justify signifies, according
-  to forensic usage, to acquit a guilty one and declare him righteous" (*Apology*
-  IV, on Romans 5:1). Calvin: "To justify, therefore, is nothing else than to
-  acquit from the charge of guilt" (*Institutes* III.xi.3). So the
-  objection rests at that premise on the council's word, and it is an argument
-  under the tradition standard only.
+  righteous too. But Augustine wrote of the Latin *iustificare*, and the argument
+  reads Paul's Greek δικαιόω ("justify") off that Latin word, which Melanchthon
+  and Calvin deny, because the Greek word is a courtroom word. Melanchthon: "to
+  justify signifies, according to forensic usage, to acquit a guilty one and
+  declare him righteous" (*Apology* IV, on Romans 5:1). Calvin: "To justify,
+  therefore, is nothing else than to acquit from the charge of guilt"
+  (*Institutes* III.xi.3). Reading one word off a kindred one gives it a sense
+  its own uses do not show, so that step is struck, and what is left of Trent's
+  reading does not deny the step about the word.
 - Its definition, taken as a claim about what God does, is stated and not argued
   against Paul's gospel.
 - Its denial that faith suffices is an argument against Luke 18's step under the
   tradition standard only, because its one starting point is the definition.
 
-So the step about Paul's word is disputed by Trent's reading of the word under
-the tradition standard. Under the evidence and the Scripture standards it stands
-at its cited rating, which is `disputed` already. `disputed` means there is an
-argued objection, still to be weighed, and the step's cited rating agrees with
-this check: it is `disputed`, and the dispute weighs it so. -/
+So of Trent's three objections, only the one against Luke 18 counts, and only
+under the tradition standard. -/
 @[headline]
 theorem trent_dissents_from_the_definition_steps :
-    trentWordOnLexicalAssessment.findings.kind = .argued ∧
+    trentWordOnLexicalAssessment.findings.kind = .offTarget ∧
       trentGraceOnGospelAssessment.findings.kind = .asserted ∧
       trentSufficiencyOnLuke18Assessment.profile = [(.evidence, false), (.tradition, true)
-      , (.scriptural, false)] ∧
-      lexicalWordStep.ratings =
-        [(.evidence, .stands .disputed)
-        , (.tradition, .disputedBy ["Trent, with Augustine (ch. 8)"])
-        , (.scriptural, .stands .disputed)] := by
+      , (.scriptural, false)] := by
   decide +kernel
 
 #print axioms trent_dissents_from_the_definition_steps
+
+/-- **The step about Paul's word, after the strike.** Trent's reading of the word,
+and the same reading at its strongest with Fitzmyer's road from Romans 5:19 and
+Kertelge's from God's effective verdict, each reach "renewal" by a step that
+gives the verb δικαιόω ("justify") a sense its own uses do not show: read off the
+Latin *iustificare*, off the adjective "righteous" (δίκαιοι) of Romans 5:19, or
+from what God's verdict does. The build strikes each such step from a dissent
+(`Testimony.Semantics.MadeUp`), whichever side takes it, and what is left of
+either reading does not deny the step. So neither is a credible objection under
+any standard, and the step stands at its cited rating, `wellSupported`, under
+the evidence, tradition and Scripture standards alike. The strongest known
+objection is the one entered, so nothing is left out to raise the rating. -/
+@[headline]
+theorem the_word_step_after_the_strike :
+    trentWordOnLexicalAssessment.profile =
+        [(.evidence, false), (.tradition, false), (.scriptural, false)] ∧
+      strongestWordOnLexicalAssessment.profile =
+        [(.evidence, false), (.tradition, false), (.scriptural, false)] ∧
+      lexicalWordStep.ratings =
+        [(.evidence, .stands .wellSupported), (.tradition, .stands .wellSupported)
+        , (.scriptural, .stands .wellSupported)] := by
+  decide +kernel
+
+#print axioms the_word_step_after_the_strike
 
 /-! ### The debate heard under each standard -/
 

@@ -52,6 +52,7 @@ import Testimony.Semantics.Meaning
 import Testimony.Semantics.Rebuttal
 import Testimony.Semantics.Discourse
 import Testimony.Semantics.Fallacy
+import Testimony.Semantics.MadeUp
 import Testimony.Semantics.Finding
 import Testimony.Logic.Bundle
 import Testimony.Checks.BundleCases
@@ -69,6 +70,7 @@ import Testimony.Checks.Meanings
 import Testimony.Checks.Fallacies
 import Testimony.Checks.Maturity
 import Testimony.Checks.FallacyCases
+import Testimony.Checks.MadeUpCases
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Prose
