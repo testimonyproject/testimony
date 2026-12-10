@@ -443,9 +443,8 @@ declare_dispute reformersAnswerDispute := reformersAnswerNode using solaFideDefs
   draws from Romans 4. The three
   answers deny nothing of one another.
   Each pair is checked by the proof checker. -/
-  defeats [ (.calvin, .trentOnIncrease), (.chemnitz, .trentOnIncrease)
-          , (.westminster, .trentOnIncrease), (.trentOnIncrease, .chemnitz)
-          , (.trentOnIncrease, .calvin), (.trentOnIncrease, .westminster) ]
+  defeats
+    both [.trentOnIncrease] × [.calvin, .chemnitz, .westminster]
   /-- None of the four positions lends another a premise. Each pair is checked
   by the proof checker. -/
   supports []

@@ -519,9 +519,9 @@ declare_dispute jesusWordsDispute := wordsPartyNode using solaFideDefs
   defeated in return. Every answer is worked out from the positions' premises and
   checked by machine. -/
   defeats
-    [ (.luke7, .trent), (.trent, .luke7), (.luke18, .trent), (.trent, .luke18)
-    , (.matthew7Obedience, .matthew7Faith), (.matthew7Faith, .matthew7Obedience)
-    , (.matthew19Way, .matthew19Legal), (.matthew19Legal, .matthew19Way) ]
+    both [.trent] × [.luke7, .luke18],
+         [.matthew7Obedience] × [.matthew7Faith],
+         [.matthew19Way] × [.matthew19Legal]
   /-- **No position supports another, and no position's case is contained in
   another's**, in any of the 49 pairs. Every answer is worked out and checked by
   machine. -/

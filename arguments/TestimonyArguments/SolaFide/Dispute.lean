@@ -1138,27 +1138,15 @@ declare_dispute solaFideDispute := partyNode using solaFideDefs pruned rows 6
   from the positions' premises and checked by machine. The table above is what
   that working is checked against. None of it is assumed. -/
   defeats
-    [ (.trent, .pauline), (.trent, .dominical), (.trent, .apostolic), (.pauline, .trent)
-    , (.dominical, .trent), (.apostolic, .trent), (.apocalyptic, .trent)
-    , (.trent, .apocalyptic), (.apocalyptic, .pauline), (.pauline, .apocalyptic)
-    , (.sanders, .pauline), (.pauline, .sanders), (.sanders, .critics), (.critics, .sanders)
-    , (.jervell, .apostolic), (.apostolic, .jervell), (.gospel, .trent), (.trent, .gospel)
-    , (.gospel, .trentOnPaulsWord), (.trentOnPaulsWord, .gospel)
-    , (.lexical, .trentOnPaulsWord), (.romansOnTheWord, .trentOnPaulsWord)
-    , (.trentOnPaulsWord, .lexical), (.trentOnPaulsWord, .romansOnTheWord)
-    , (.pauline, .trentOnPaulsWord), (.dominical, .trentOnPaulsWord)
-    , (.apostolic, .trentOnPaulsWord), (.apocalyptic, .trentOnPaulsWord)
-    , (.trentOnPaulsWord, .pauline), (.trentOnPaulsWord, .dominical)
-    , (.trentOnPaulsWord, .apostolic), (.trentOnPaulsWord, .apocalyptic)
-    , (.trent, .johannine), (.johannine, .trent), (.trentOnPaulsWord, .johannine)
-    , (.johannine, .trentOnPaulsWord), (.apocalyptic, .johannine)
-    , (.johannine, .apocalyptic), (.aquinas, .johannine), (.johannine, .aquinas)
-    , (.luther, .aquinas), (.aquinas, .luther), (.chrysostom, .pauline)
-    , (.pauline, .chrysostom), (.chrysostom, .dominical), (.dominical, .chrysostom)
-    , (.chrysostom, .apostolic), (.apostolic, .chrysostom), (.chrysostom, .johannine)
-    , (.johannine, .chrysostom), (.chrysostom, .sanctification)
-    , (.sanctification, .chrysostom), (.trent, .sanctification), (.sanctification, .trent)
-    , (.trentOnPaulsWord, .sanctification), (.sanctification, .trentOnPaulsWord) ]
+    both [.trent, .trentOnPaulsWord, .chrysostom]
+           × [.pauline, .dominical, .apostolic, .johannine, .sanctification],
+         [.trent, .trentOnPaulsWord] × [.apocalyptic, .gospel],
+         [.pauline] × [.apocalyptic, .sanders],
+         [.trentOnPaulsWord] × [.lexical, .romansOnTheWord],
+         [.johannine] × [.apocalyptic, .aquinas],
+         [.apostolic] × [.jervell],
+         [.sanders] × [.critics],
+         [.aquinas] × [.luther]
   /-- **No position supports another** in this debate, in any of the 289 pairs. One
   position supports another when its conclusion gives the other a claim it rests
   on. Paul's case contains the critics' whole line (`paulineCase`), which is the
