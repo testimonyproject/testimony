@@ -5,6 +5,7 @@ import Testimony.Ontology.Time
 import Testimony.Ontology.Usage
 import Testimony.Ontology.Sense
 import Testimony.Ontology.Voice
+import Testimony.Ontology.Either
 import Testimony.Ontology.Kinds
 
 /-!
@@ -43,6 +44,9 @@ are read under it.
   another has the same sense at the other as at the first.
 - `Testimony.Ontology.Voice` — a word of the Greek text in one voice is in no
   other.
+- `Testimony.Ontology.Either` — an alternative that is not necessary has no
+  necessary part, and one that suffices has parts that suffice: what "baptism,
+  or the desire thereof" commits a reader to.
 - `Testimony.Ontology.Kinds` — what kind of thing each concept is, by DOLCE's
   categories, and the concepts whose kind is the dispute.
 -/

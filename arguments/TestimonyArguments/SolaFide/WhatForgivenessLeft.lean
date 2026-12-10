@@ -488,7 +488,7 @@ theorem forgiveness_heard_before_1521 :
 /-- **What forgiveness left unpaid, told in the order it was written.** Where a
 turn meets an earlier one, the two defeat each other, as the solver computes
 from their premises. -/
-declare_bundle forgivenessExchange in forgivenessDispute.finite where
+declare_bundle forgivenessExchange in forgivenessDispute.finite dated where
   /-- In 593 or 594 Gregory writes that "we must believe that before the day of
   judgment there is a Purgatory fire for certain small sins", from Matthew
   12:32. -/
@@ -692,7 +692,7 @@ declare_dispute historyDispute := historyNode using solaFideDefs
   map historyMap
 
 /-- **The two readings, in the order they were written.** -/
-declare_bundle historyExchange in historyDispute.finite where
+declare_bundle historyExchange in historyDispute.finite dated where
   /-- Chemnitz: what Rome teaches of purgatory is "not ancient, but first
   revealed in Gregory's time". -/
   turn HistoryParty.chemnitz from chemnitzExamen

@@ -58,6 +58,25 @@ chapter, "The Reformers answer the council, 1547–1647", hears it with their
 answers, and the chapters "What Trent means by justification" and
 "Does justification have degrees?" weigh it at length.
 
+The decree also reads James the other way from the table that ends the chapter
+on the Reformation, where ① says that whoever believes is justified, ② that
+whoever does not believe is not, and ③ that works follow faith. Chapter 10
+cites James 2:24, "a person is justified by works and not by faith alone", for
+the increase of justification by works, and canon 9, which condemns the teaching
+that the ungodly is justified by faith alone, denies ① as Paul's texts are read
+there. The council grants ②: faith is "the beginning of human salvation …
+without which it is impossible to please God" (ch. 8, quoting Hebrews 11:6). The
+Latin is not the cause of the difference. The Vulgate renders both verses of
+James word for word, *fides cooperabatur operibus illius, et ex operibus fides
+consummata est* and *ex operibus iustificatur homo, et non ex fide tantum*. The
+two readings part at what "justify" means, to declare righteous or to make
+righteous. They do not part at who justifies. James's verb is passive,
+δικαιοῦται, "is justified", and his "by works" is ἐξ ἔργων, "out of works",
+which marks where the verdict comes from, not who gives it, for Greek names the
+doer of a passive with ὑπό ("by"). Paul names Him: "It is God who justifies"
+(Romans 8:33). The council says the same, naming "a merciful God" the efficient
+cause of justification (ch. 7).
+
 ## Who stands
 
 Every position here cites, for what it holds, only Scripture and works written
@@ -290,7 +309,7 @@ theorem trent_answers_hear_no_later_voice :
 Reformation voices come first, in the order they wrote, and the council's two
 answers after them. Where a turn is said to meet an earlier one, the two defeat
 each other, as the solver computes from their premises. -/
-declare_bundle trentAnswersExchange in trentAnswersDispute.finite where
+declare_bundle trentAnswersExchange in trentAnswersDispute.finite dated where
   /-- In June 1530 the Augsburg Confession confesses that people "are freely
   justified for Christ's sake, through faith", citing Romans 3 and 4. -/
   turn TrentAnswerParty.augsburg from augsburgConfession

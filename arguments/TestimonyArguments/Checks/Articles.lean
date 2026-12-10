@@ -50,7 +50,7 @@ and 0 hearings, drawn with the disputes they restrict
 /--
 info: every dispute, its lines' conditions stated:
 Howell2003.hearingFinite:
-  hidden premises: 0; lines not read: 6
+  hidden premises: 0; lines not read: 4
 -/
 #guard_msgs in
 #check_conditions under TestimonyArguments.Articles

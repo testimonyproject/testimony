@@ -246,7 +246,7 @@ solver then says whether it can be defended — as it says of every party. -/
 
 open Testimony.Logic.Framework
 open TestimonyArguments.SolaFide (Claim baseCite partyNode solaFideDispute
-  solaFideDispute_defeats)
+  solaFideDispute_defeats_list)
 
 /-- Howell's step, rated: from the verse, read with James's words in Paul's
 senses, to "not by faith alone". Rated `disputed` pending an audit of who grants
@@ -397,7 +397,7 @@ theorem hearing_defeats : ∀ i j, hearing.defeats i j ↔ defeatsTable i j := b
     | faith =>
       refine Horn.defeats_iff_of_certified (node_strength (.sola q)) (node_strength .faith) ?_
       cases q <;> horn_certify
-    | sola r => exact solaFideDispute_defeats q r
+    | sola r => exact solaFideDispute_defeats_list q r
 
 /-- The hearing in the form the verdict solver computes with. -/
 def hearingFinite : Solver.Finite hearing.defeats where
@@ -435,19 +435,19 @@ declare_bundle howellExchange in hearingFinite where
   law", and "we have come to believe in Christ Jesus, so that we may be justified
   … and not by the works of the law" (Galatians 2:16). The case from
   Paul concludes that justification is by faith alone. -/
-  turn (Party.sola .pauline)
+  turn (Party.sola .pauline) telling howellSavedByFaithAlone
   /-- Howell answers from the phrase itself: "The phrase 'faith alone' does occur
   in the New Testament: one time, in James 2:24. There the inspired apostle
   denies that justification is from faith alone." The move needs James's
   "faith" to be the faith the Reformers say alone justifies, and it does not say
   so (`faithAlone_unstated`). -/
-  turn Party.howell meets (Party.sola .pauline)
+  turn Party.howell meets (Party.sola .pauline) from howellSavedByFaithAlone
   /-- James's own words answer the move. The faith he denies justifies is the
   faith without works that he calls dead (2:17, 2:26). Trent reads it so
   (Session VI, ch. 7), and Westminster calls the faith that justifies "no dead
   faith" (XI.2). So the phrase James denies is not the formula the Reformers
   affirm. -/
-  turn Party.faith answers Party.howell
+  turn Party.faith answers Party.howell proposed
 
 /-- James's faith derives that the faith James denies is not the Reformers'. -/
 theorem faith_holds :

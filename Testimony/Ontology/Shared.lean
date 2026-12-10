@@ -3,6 +3,7 @@ import Testimony.Ontology.Time.Definitions
 import Testimony.Ontology.Usage.Definitions
 import Testimony.Ontology.Sense.Definitions
 import Testimony.Ontology.Voice.Definitions
+import Testimony.Ontology.Either.Definitions
 
 /-!
 # Testimony.Ontology.Shared — the definitions every check holds
@@ -23,6 +24,6 @@ namespace Testimony.Ontology
 /-- **The shared ontology**: every article's definitions. -/
 def shared : Semantics.Ontology :=
   Relations.definitions ++ Time.definitions ++ Usage.definitions ++ Sense.definitions ++
-    Voice.definitions
+    Voice.definitions ++ Either.definitions
 
 end Testimony.Ontology

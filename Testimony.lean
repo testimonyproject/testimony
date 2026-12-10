@@ -25,6 +25,7 @@ import Testimony.Logic.Positions
 import Testimony.Logic.Tactic
 import Testimony.Logic.Framework
 import Testimony.Logic.Dispute
+import Testimony.Logic.Pairs
 import Testimony.Logic.Horn
 import Testimony.Logic.Certificate
 import Testimony.Logic.Solver

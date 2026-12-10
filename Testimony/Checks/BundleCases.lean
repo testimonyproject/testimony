@@ -3,6 +3,7 @@ import Testimony.Logic.Bundle
 import Testimony.Semantics.Finding
 import Testimony.Checks.FallacyCases
 import Testimony.Logic.Markdown
+import Testimony.Bib.Works
 
 /-!
 # Testimony.Checks.BundleCases — what a bundle must refuse, and what it lets through
@@ -25,14 +26,53 @@ open Testimony.Logic Testimony.Checks.Fixture
 the minutes answer it. -/
 declare_bundle meetingLength in finite where
   /-- The clock says the meeting ran two hours. -/
-  turn Party.clock
+  turn Party.clock proposed
   /-- The minutes say it ran one, and they answer the clock: they defeat it, and
   its attack on them is refused. -/
-  turn Party.minutes answers Party.clock
+  turn Party.minutes answers Party.clock proposed
 
 /-- The exchange has two turns, and the second answers the first. -/
 theorem meetingLength_turns :
     meetingLength.turns.map (·.relation) = [.enters, .answers .clock] := rfl
+
+/-- **A turn with no date is allowed**: dating orders the turns that have it, and
+a bundle need not date any. The clock's turn has no date, and the bundle builds. -/
+declare_bundle anUndatedTurn in finite where
+  /-- The clock says two hours. -/
+  turn Party.clock
+  /-- The minutes answer it. -/
+  turn Party.minutes answers Party.clock proposed
+
+/-- The undated turn enters the exchange where it is written. -/
+theorem anUndatedTurn_turns :
+    anUndatedTurn.turns.map (·.relation) = [.enters, .answers .clock] := rfl
+
+/-! **A bundle declared `dated`, with a turn that has no date and is not marked as
+the library's own proposal**: the build refuses it, since the bundle asked that every
+turn be placed in the story and nothing places this one. -/
+
+/--
+error: declare_bundle: the bundle is declared `dated`, and a turn names no work it comes from
+and is not marked `proposed`. An undated turn cannot be placed in the story, so the
+exchange could be told in any order: name the work the turn's position cites (`from w`),
+the work that tells it (`telling w`), or say `proposed` for the library's own.
+-/
+#guard_msgs in
+/-- The minutes answer the clock, but the clock's turn has no date. -/
+declare_bundle anUndatedTurnInADatedBundle in finite dated where
+  /-- The clock says two hours. -/
+  turn Party.clock
+  /-- The minutes answer it. -/
+  turn Party.minutes answers Party.clock proposed
+
+/-- **A proposal comes after every dated turn**: a turn dated 1547 cannot follow
+the library's own proposal, nor can one of a later year precede one of an
+earlier. -/
+theorem proposals_come_last :
+    Turn.chronological [({ party := Party.clock, proposed := true } : Turn Party),
+      { party := .minutes, told := some Testimony.Bib.na28 }] = false ∧
+    Turn.chronological [({ party := Party.clock, told := some Testimony.Bib.na28 } :
+      Turn Party), { party := .minutes, proposed := true }] = true := by decide
 
 /-! **Said to be a standoff, where the solver finds an answer**: the build
 refuses it. -/
@@ -47,9 +87,9 @@ Change what the bundle says, not the encoding.
 /-- Not an exchange the dispute has. -/
 declare_bundle aStandoff in finite where
   /-- The clock. -/
-  turn Party.clock
+  turn Party.clock proposed
   /-- The minutes, said to meet the clock. -/
-  turn Party.minutes meets Party.clock
+  turn Party.minutes meets Party.clock proposed
 
 /-! **A turn quoting a declared fallacy, left unanswered**: the build refuses
 it. The line quoted is a test case's, which declares the straw man it answers
@@ -64,14 +104,14 @@ to be answered there.
 /-- Not an exchange a bundle may tell. -/
 declare_bundle unanswered in finite where
   /-- The clock, quoting a straw man. -/
-  turn Party.clock quoting Testimony.Checks.FallacyCases.Declared.strawMan
+  turn Party.clock quoting Testimony.Checks.FallacyCases.Declared.strawMan proposed
 
 /-- **The same turn, answered**, is let through. -/
 declare_bundle answered in finite where
   /-- The clock, quoting a straw man. -/
-  turn Party.clock quoting Testimony.Checks.FallacyCases.Declared.strawMan
+  turn Party.clock quoting Testimony.Checks.FallacyCases.Declared.strawMan proposed
   /-- The minutes answer it. -/
-  turn Party.minutes answers Party.clock
+  turn Party.minutes answers Party.clock proposed
 
 /-- The quoting turn is marked as declaring a fallacy. -/
 theorem answered_declares : answered.turns.map (·.findings) = [["straw man"], []] := rfl
@@ -105,11 +145,11 @@ joins it to the turn it names, in the solver's words, and what the line it quote
 declares. The pairs a turn has already joined are not said again. -/
 
 #guard Markdown.exchange [] answered.view ==
-  "**By the clock.** The clock, quoting a straw man.\n\n" ++
+  "**By the clock** (*proposed here, by this library*). The clock, quoting a straw man.\n\n" ++
   "It quotes [`strawMan`](#strawMan). The line it quotes commits a straw man, and " ++
     "says so where it is written. It is set out here to be answered by " ++
     "*By the minutes*.\n\n" ++
-  "**By the minutes.** The minutes answer it.\n\n" ++
+  "**By the minutes** (*proposed here, by this library*). The minutes answer it.\n\n" ++
   "This answers *By the clock*: it defeats it, and *By the clock* does not defeat it " ++
     "in return.\n\n"
 
@@ -160,11 +200,11 @@ theorem relevant_reply :
 minutes**, evades them, and the second meeting's minutes answer it. -/
 declare_bundle aRedHerring in TwoMeetings.finite where
   /-- The first meeting's minutes say it ran an hour. -/
-  turn (Sum.inl Party.minutes)
+  turn (Sum.inl Party.minutes) proposed
   /-- The second meeting's clock says that meeting ran two hours. -/
-  turn (Sum.inr Party.clock) evades (Sum.inl Party.minutes)
+  turn (Sum.inr Party.clock) evades (Sum.inl Party.minutes) proposed
   /-- The second meeting's minutes say it ran one. -/
-  turn (Sum.inr Party.minutes) answers (Sum.inr Party.clock)
+  turn (Sum.inr Party.minutes) answers (Sum.inr Party.clock) proposed
 
 /-- The evading turn is charged with a red herring. -/
 theorem aRedHerring_charges :
@@ -181,9 +221,9 @@ to be answered there.
 /-- Not an exchange a bundle may tell. -/
 declare_bundle unansweredHerring in TwoMeetings.finite where
   /-- The first meeting's minutes. -/
-  turn (Sum.inl Party.minutes)
+  turn (Sum.inl Party.minutes) proposed
   /-- The second meeting's clock, evading them. -/
-  turn (Sum.inr Party.clock) evades (Sum.inl Party.minutes)
+  turn (Sum.inr Party.clock) evades (Sum.inl Party.minutes) proposed
 
 /-! **A red herring told as a reply** is refused, and the refusal names it. -/
 
@@ -196,9 +236,9 @@ answer it in a later turn.
 /-- Not an exchange a bundle may tell. -/
 declare_bundle aDisguisedHerring in TwoMeetings.finite where
   /-- The first meeting's minutes. -/
-  turn (Sum.inl Party.minutes)
+  turn (Sum.inl Party.minutes) proposed
   /-- The second meeting's clock, said to reply to them. -/
-  turn (Sum.inr Party.clock) responds (Sum.inl Party.minutes)
+  turn (Sum.inr Party.clock) responds (Sum.inl Party.minutes) proposed
 
 /-! **A defeat told as a reply** is refused: where the solver finds a defeat, the
 turn answers or meets, and the bundle must say which. -/
@@ -213,19 +253,22 @@ Change what the bundle says, not the encoding.
 /-- Not an exchange a bundle may tell. -/
 declare_bundle aDefeatToldAsAReply in TwoMeetings.finite where
   /-- The first meeting's clock. -/
-  turn (Sum.inl Party.clock)
+  turn (Sum.inl Party.clock) proposed
   /-- The first meeting's minutes, said only to reply to it. -/
-  turn (Sum.inl Party.minutes) responds (Sum.inl Party.clock)
+  turn (Sum.inl Party.minutes) responds (Sum.inl Party.clock) proposed
 
 -- On the page, the red herring is named, with the turn that answers it. Both
 -- meetings' packages carry the same names, so the page names them alike.
 #guard Markdown.exchange [] aRedHerring.view ==
-  "**By the minutes.** The first meeting's minutes say it ran an hour.\n\n" ++
-  "**By the clock.** The second meeting's clock says that meeting ran two hours.\n\n" ++
+  "**By the minutes** (*proposed here, by this library*). " ++
+    "The first meeting's minutes say it ran an hour.\n\n" ++
+  "**By the clock** (*proposed here, by this library*). " ++
+    "The second meeting's clock says that meeting ran two hours.\n\n" ++
   "It is told as a reply, but it shares no claim with *By the minutes*, and no meaning: " ++
     "it is a red herring, a reply that changes the subject. It is set out here to be " ++
     "answered by *By the minutes*.\n\n" ++
-  "**By the minutes.** The second meeting's minutes say it ran one.\n\n" ++
+  "**By the minutes** (*proposed here, by this library*). " ++
+    "The second meeting's minutes say it ran one.\n\n" ++
   "This answers *By the clock*: it defeats it, and *By the clock* does not defeat it " ++
     "in return.\n\n" ++
   "No other pair of these positions defeats either way.\n\n"
@@ -240,13 +283,13 @@ giving the first conclusion up, the same turn concedes, and nothing is charged. 
 /-- **A shift, after an answer**, set out and answered. -/
 declare_bundle movedGoalposts in TwoMeetings.finite where
   /-- The first meeting's clock says it ran two hours. -/
-  turn (Sum.inl Party.clock)
+  turn (Sum.inl Party.clock) proposed
   /-- The first meeting's minutes answer it. -/
-  turn (Sum.inl Party.minutes) answers (Sum.inl Party.clock)
+  turn (Sum.inl Party.minutes) answers (Sum.inl Party.clock) proposed
   /-- The clock again, now of the second meeting. -/
-  turn (Sum.inr Party.clock) shifts (Sum.inl Party.clock)
+  turn (Sum.inr Party.clock) shifts (Sum.inl Party.clock) proposed
   /-- The second meeting's minutes answer that too. -/
-  turn (Sum.inr Party.minutes) answers (Sum.inr Party.clock)
+  turn (Sum.inr Party.minutes) answers (Sum.inr Party.clock) proposed
 
 /-- The shifting turn is charged with moving the goalposts. -/
 theorem movedGoalposts_charges :
@@ -256,11 +299,11 @@ theorem movedGoalposts_charges :
 nothing. -/
 declare_bundle aConcession in TwoMeetings.finite where
   /-- The first meeting's clock says it ran two hours. -/
-  turn (Sum.inl Party.clock)
+  turn (Sum.inl Party.clock) proposed
   /-- The first meeting's minutes answer it. -/
-  turn (Sum.inl Party.minutes) answers (Sum.inl Party.clock)
+  turn (Sum.inl Party.minutes) answers (Sum.inl Party.clock) proposed
   /-- The clock gives up the first meeting, and speaks of the second. -/
-  turn (Sum.inr Party.clock) concedes (Sum.inl Party.clock)
+  turn (Sum.inr Party.clock) concedes (Sum.inl Party.clock) proposed
 
 /-- The conceding turn is charged with nothing. -/
 theorem aConcession_charges : aConcession.turns.map (·.charges) = [[], [], []] := rfl
@@ -276,11 +319,11 @@ in a later turn. If the turn gives the earlier conclusion up, say `concedes`.
 /-- Not an exchange a bundle may tell. -/
 declare_bundle aDisguisedShift in TwoMeetings.finite where
   /-- The first meeting's clock. -/
-  turn (Sum.inl Party.clock)
+  turn (Sum.inl Party.clock) proposed
   /-- The first meeting's minutes answer it. -/
-  turn (Sum.inl Party.minutes) answers (Sum.inl Party.clock)
+  turn (Sum.inl Party.minutes) answers (Sum.inl Party.clock) proposed
   /-- The clock of the second meeting, said to restate the first. -/
-  turn (Sum.inr Party.clock) restates (Sum.inl Party.clock)
+  turn (Sum.inr Party.clock) restates (Sum.inl Party.clock) proposed
 
 /-! **A shift before any answer** is refused: the goalposts move only once a
 position has been answered. -/
@@ -294,11 +337,11 @@ answer the position first.
 /-- Not an exchange a bundle may tell. -/
 declare_bundle anEarlyShift in TwoMeetings.finite where
   /-- The first meeting's clock. -/
-  turn (Sum.inl Party.clock)
+  turn (Sum.inl Party.clock) proposed
   /-- The clock of the second meeting, said to shift from it. -/
-  turn (Sum.inr Party.clock) shifts (Sum.inl Party.clock)
+  turn (Sum.inr Party.clock) shifts (Sum.inl Party.clock) proposed
   /-- The second meeting's minutes answer it. -/
-  turn (Sum.inr Party.minutes) answers (Sum.inr Party.clock)
+  turn (Sum.inr Party.minutes) answers (Sum.inr Party.clock) proposed
 
 -- On the page, a shift names both conclusions and the turn that answered the
 -- first. The two meetings' packages share their labels, so the case is set by hand.
@@ -323,13 +366,13 @@ and the minutes answer it again. -/
 /-- **A rebuttal ignored**, set out and answered. -/
 declare_bundle anIgnoredRebuttal in finite where
   /-- The clock says the meeting ran two hours. -/
-  turn Party.clock
+  turn Party.clock proposed
   /-- The minutes answer it. -/
-  turn Party.minutes answers Party.clock
+  turn Party.minutes answers Party.clock proposed
   /-- The clock says it again. -/
-  turn Party.clock ignores Party.clock
+  turn Party.clock ignores Party.clock proposed
   /-- The minutes answer it again. -/
-  turn Party.minutes answers Party.clock
+  turn Party.minutes answers Party.clock proposed
 
 /-- The restating turn is charged with ignoring the rebuttal. -/
 theorem anIgnoredRebuttal_charges :
@@ -347,11 +390,11 @@ answer it in a later turn. A restatement that defeats every rebuttal says `resta
 /-- Not an exchange a bundle may tell. -/
 declare_bundle aRebuttalPassedOver in finite where
   /-- The clock. -/
-  turn Party.clock
+  turn Party.clock proposed
   /-- The minutes answer it. -/
-  turn Party.minutes answers Party.clock
+  turn Party.minutes answers Party.clock proposed
   /-- The clock, said only to restate itself. -/
-  turn Party.clock restates Party.clock
+  turn Party.clock restates Party.clock proposed
 
 /-- The clock, answered by the minutes, then told again under `r`. -/
 def rebutted (r : Relation Party) : List (Turn Party) :=
