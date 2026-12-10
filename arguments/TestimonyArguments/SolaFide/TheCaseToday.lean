@@ -93,8 +93,7 @@ whether those works are a cause: no row satisfies both, because canon 24 makes
 the works a cause of increase and Craig says justification is complete and has
 none. So on that believer the quarrel is over one claim. They part elsewhere
 too, and the table shows where: Craig holds that whoever believes is justified,
-which is faith alone itself and which Trent's rule here does not grant, and they
-part over the thief, below.
+which is faith alone itself and which Trent's rule here does not grant.
 
 ## Where the quarrel then stands
 
@@ -113,29 +112,54 @@ courtroom sense, which Trent already grants. It does not reach "nothing more",
 so the rating stands, and on this question the modern case leaves Rome and the
 Reformers parting at that one step.
 
+So canon 24 is not false by the meaning of the word alone. A verdict has no
+degrees: Calvin and the Westminster Assembly answered the canon that way ("The
+Reformers answer"), and that answer stands only if "justify" means the verdict
+and nothing more. The same chapter on Trent's definition takes it both ways. Read
+as a claim about what Paul's word means, the definition meets the argument from
+usage, and Romans 4, at that `disputed` step. Read as a claim about what God does
+in justifying, nothing about the word reaches it, and it meets Paul only through
+Galatians and Romans 4 read for the reality, again at `disputed` steps. The canon
+rests on that definition, so it falls for a reader who grants the disputed step
+on the horn he takes, and stands for one who denies it, as Trent does.
+
 ## The thief on the cross
 
-The table also asks about the thief who was promised paradise (Luke 23:43): a
-believer, justified, with no recorded life of good works. Trent's rule here
-allows him, because it speaks of the justified who do good works and says
-nothing of one who has done none. Sanders's, Craig's and Ortlund's rules, as
-their words stand, strike him, because each holds that the justified do good
-works. None of the three says anything of the thief in the sources read here.
+The thief who was promised paradise (Luke 23:43) believed, and he also did
+something with his faith before he died. He rebuked the other criminal, "we are
+getting what we deserve for what we did, but this man has done nothing wrong",
+and he said, "Jesus, remember me when you come in your kingdom" (Luke
+23:40–42). Paul names that
+kind of act: "if you confess with your mouth that Jesus is Lord and believe in
+your heart that God raised him from the dead, you will be saved. For with the
+heart one believes and thus has righteousness and with the mouth one confesses
+and thus has salvation" (Romans 10:9–10). So his confession is counted here as
+his good work, and the thief is the believer who does good works and is
+justified. Counting confession as a work is the library's own reading of those
+two passages, proposed here; none of the four voices says it in the sources
+read.
 
-That rule is itself disputed among Protestants. Bob Wilkin, defending Zane
-Hodges's account of the gospel, grants that the believer is justified by faith
-alone and cannot lose it, and denies that good works must follow: Hodges "did
-not teach that transformation and perseverance are guaranteed" (Grace
-Evangelical Society, 2023). So every rule here that ties being justified to
-works is rated `disputed`.
+Read that way, every position in the table allows the thief. They differ only on
+what his works did, which is the quarrel over the cause again: Trent's rule
+places him where his works increase his justification, and Craig's and
+Ortlund's where they do not.
 
-Craig's and Ortlund's distinction has two ways to answer the thief. "Necessary"
-may mean necessary wherever life goes on, and the thief died within hours of
-believing. Or the thief's rebuke of the other criminal and his plea, "Jesus,
-remember me when you come in your kingdom" (Luke 23:40–42), count as the works
-his faith brought, and then he is not in the thief's rows at all but in rows 1
-and 2. Neither Craig nor Ortlund says which, so the rows are shown, and the gap
-named, rather than closed.
+What Craig and Ortlund have said of the thief, in their own words, is about
+other questions. Craig uses him against baptism as a condition of salvation:
+"Jesus promised the thief on the cross that he would be with him in paradise,
+despite his not being able to be baptized" (Reasonable Faith, Question 614,
+2019). Ortlund, in a recorded dialogue with Trent Horn, denies that the thief is
+an exception: "I don't think the thief is an exception to salvation by faith. I
+think he has faith" (Catholic Answers, 2022), and he warns against an argument
+from silence about what the thief understood, since "everything that we know
+about him comes in like four verses".
+
+The rule that the justified do good works is itself disputed among Protestants.
+Bob Wilkin, defending Zane Hodges's account of the gospel, grants that the
+believer is justified by faith alone and cannot lose it, and denies that good
+works must follow: Hodges "did not teach that transformation and perseverance
+are guaranteed" (Grace Evangelical Society, 2023). So every rule here that ties
+being justified to works is rated `disputed`.
 -/
 
 namespace TestimonyArguments.SolaFide
@@ -289,8 +313,7 @@ def worksPerOrtlund : Position WorksQuestion :=
 /-- **Necessary, or a cause: the four positions as a table.** The table shows
 the rows some position allows. Row 1 is the believer who does good works and is
 justified, his works a cause of it; row 2 is the same believer, his works no
-cause. Rows 5 and 6 are the believer justified with no works, the thief's
-case.
+cause. Rows 5 and 6 are the believer justified with no works at all.
 
 Read row 2 across: Sanders, Craig and Ortlund allow it, and Trent strikes it,
 because canon 24 makes the works of the justified a cause of the increase of
@@ -298,7 +321,8 @@ justification. Row 1 is the reverse: Trent and Sanders allow it, Craig and
 Ortlund strike it. Sanders allows both, which is why his rule cannot decide
 between the others. Rows 4 and 8 are a believer who is not justified: Craig
 alone strikes them, because he holds that whoever believes is justified. Rows 5
-and 6, the thief's, only Trent allows.
+and 6, a believer justified with no works at all, only Trent allows. The thief
+is not there: his confession was a work, so he is in rows 1 and 2.
 
 How the four stand, pair by pair, is set out under the table. Craig is narrower
 than Sanders and than Ortlund: every row Craig allows, they allow, so his rules
@@ -375,11 +399,6 @@ def justifiedWithWorks : TableColumn WorksQuestion :=
   { label := "Ⓓ", words := "He believes, does good works, and is justified."
   , formula := p .believes ⋏ p .works ⋏ p .justified }
 
-/-- The thief's case: a believer, justified, with no works. -/
-def justifiedWithoutWorks : TableColumn WorksQuestion :=
-  { label := "Ⓒ", words := "He believes and is justified, and has done no good works."
-  , formula := p .believes ⋏ notP .works ⋏ p .justified }
-
 /-- **The necessity of works cannot decide between Rome and the Reformers.**
 Sanders's rule, that the justified do good works, sits with Craig and Ortlund
 at row 2, the justified believer whose works are no cause of it, and with Trent
@@ -401,16 +420,17 @@ theorem trent_and_the_modern_case_part_on_the_cause :
     theCaseToday.NoCommonGround [worksPerTrent, worksPerOrtlund] [justifiedWithWorks] := by
   decide +kernel
 
-/-- **Only Trent's rule, as set here, allows the thief's case.** Row 6 is a
-believer, justified, with no good works, and Trent's rule allows it. Sanders's,
-Craig's and Ortlund's rules, as their words stand, each strike every such row,
-because each holds that the justified do good works; none of the three states a
-rule for the thief himself. -/
-theorem only_trent_allows_the_thiefs_case :
-    theCaseToday.CommonGround [worksPerTrent] 6 [justifiedWithoutWorks] ∧
-    theCaseToday.NoCommonGround [worksPerSanders] [justifiedWithoutWorks] ∧
-    theCaseToday.NoCommonGround [worksPerCraig] [justifiedWithoutWorks] ∧
-    theCaseToday.NoCommonGround [worksPerOrtlund] [justifiedWithoutWorks] := by
+/-- **Every position allows the thief.** The thief believed, confessed Jesus
+(Luke 23:40–42), which Romans 10:9–10 joins to salvation and which is counted
+here as his good work, and was promised paradise. So his case is the believer who
+does good works and is justified, and each of the four rules allows it: Trent's
+at row 1, where his works increase his justification, and Sanders's, Craig's and
+Ortlund's at row 2, where they do not. Counting confession as a work is the
+library's proposal, from those passages. -/
+theorem every_position_allows_the_thief :
+    theCaseToday.CommonGround [worksPerTrent] 1 [justifiedWithWorks] ∧
+    theCaseToday.CommonGround [worksPerSanders, worksPerCraig, worksPerOrtlund] 2
+      [justifiedWithWorks] := by
   decide +kernel
 
 end TestimonyArguments.SolaFide
