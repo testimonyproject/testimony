@@ -3,6 +3,7 @@ import Testimony.Logic.Map
 import Testimony.Logic.Verdict
 import Testimony.Logic.Tactic
 import Testimony.Logic.Credibility
+import Testimony.Logic.Pairs
 
 /-!
 # Testimony.Logic.Declare — a dispute and its verdicts, declared as data
@@ -57,9 +58,13 @@ an enumeration:
 - `D.clauses`, each party's position as clauses (`prepare_clauses`), or with
   `pruned`, `D.parts`, its clauses and their components (`prepare_parts`), so
   that each cell is asked only of the components it touches.
-- `D.defeatsTable`, the defeat table as a list, and `D_defeats : ∀ i j, D.defeats
-  i j ↔ (i, j) ∈ [...]`, the table as given. With `rows N`, the table is proved
-  `N` rows at a time, each within the time the checker allows.
+- `D.defeatsTable`, the defeat table as a list; `D_defeats_list : ∀ i j,
+  D.defeats i j ↔ (i, j) ∈ [...]`, the table as given, proved cell by cell; and
+  `D_defeats`, the table as a reader is given it: where many pairs run both ways,
+  `∀ i j, D.defeats i j ↔ Pairs.holds both oneWay i j`, those pairs written as
+  products of two sets (`Testimony.Logic.Pairs`), checked against the list cell
+  by cell; otherwise the list again. With `rows N`, the table is proved `N` rows
+  at a time, each within the time the checker allows.
 - `D.finite : Solver.Finite D.defeats`, the parties in declaration order.
 - When a `supports` or `partOf` table or a map is given: `D_supports`, either
   `∀ i j, ¬ D.supports i j` for an empty table or the table, and `D_partOf : ∀ i
@@ -358,8 +363,8 @@ elab_rules : command
       (parties.toList.drop (k * rowsPer)).take rowsPer
     if chunks.length ≤ 1 then
       withRef tableRef do elabCommand (← `(command|
-        $docDef:docComment
-        theorem $(name "_defeats") :
+        /-- The defeat table, pair by pair, proved cell by cell. -/
+        theorem $(name "_defeats_list") :
             ∀ i j, $(d).defeats i j ↔ (i, j) ∈ ($defeats : List ($ι × $ι)) := by
           intro i j
           $refineCell:tactic
@@ -380,11 +385,41 @@ elab_rules : command
       let rowRhs : Array Term ← chunkOf.mapM fun (_, r) => `($r _ (by decide) j)
       let rowPats : Array Term := chunkOf.map fun (c, _) => ⟨(mkCIdent c).raw⟩
       withRef tableRef do elabCommand (← `(command|
-        $docDef:docComment
-        theorem $(name "_defeats") :
+        /-- The defeat table, pair by pair, proved cell by cell. -/
+        theorem $(name "_defeats_list") :
             ∀ i j, $(d).defeats i j ↔ (i, j) ∈ ($defeats : List ($ι × $ι)) := by
           intro i j
           exact match i with $[| $rowPats => $rowRhs]*))
+    -- The table as the reader is given it: the pairs that run both ways as
+    -- products of two sets, and the pairs that run one way only, when that is
+    -- shorter (`Pairs.compact`); otherwise the list. Either way the statement is
+    -- checked against the list cell by cell.
+    match Pairs.compact defeatPairs.toList with
+    | some (prods, oneWay) =>
+      let set (ns : List Name) : Term :=
+        let xs : Array Term := ns.toArray.map fun c => ⟨(mkCIdent c).raw⟩
+        Unhygienic.run `(([$xs,*] : List $ι))
+      let prodTerms : List Term := prods.map fun (as, bs) =>
+        Unhygienic.run `(($(set as) ×ˢ $(set bs) : List ($ι × $ι)))
+      let both : Term ← match prodTerms with
+        | [] => `(([] : List ($ι × $ι)))
+        | t :: ts => ts.foldlM (fun acc u => `($acc ++ $u)) t
+      let owTerms : Array Term ← oneWay.toArray.mapM fun (a, b) =>
+        `(($(mkCIdent a), $(mkCIdent b)))
+      withRef tableRef do elabCommand (← `(command|
+        $docDef:docComment
+        theorem $(name "_defeats") :
+            ∀ i j, $(d).defeats i j ↔
+              Pairs.holds ($both : List ($ι × $ι)) ([$owTerms,*] : List ($ι × $ι)) i j := by
+          intro i j
+          rw [$(name "_defeats_list"):ident]
+          cases i <;> cases j <;> decide))
+    | none =>
+      withRef tableRef do elabCommand (← `(command|
+        $docDef:docComment
+        theorem $(name "_defeats") :
+            ∀ i j, $(d).defeats i j ↔ (i, j) ∈ ($defeats : List ($ι × $ι)) :=
+          $(name "_defeats_list")))
     withRef (clauseRef defeatsDoc? defeats) do elabCommand (← `(command|
       /-- The defeat table as the solver form computes it, by a match on the two
       parties. -/
@@ -396,7 +431,7 @@ elab_rules : command
         complete i := by cases i <;> decide
         defeats := $(dot `defeatsFn)
         spec i j := by
-          rw [$(name "_defeats"):ident]
+          rw [$(name "_defeats_list"):ident]
           exact table_spec [$ctorTerms,*] (by intro i; cases i <;> decide)
             ($defeats : List ($ι × $ι)) $(dot `defeatsFn) (by decide +kernel) i j))
     -- The support and part-of tables, when they are written, or when the map

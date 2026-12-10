@@ -154,36 +154,19 @@ details.testimony-checked[open] > summary {
   text-indent: -2.2rem;
 }
 
-/* A result stated twice: logic notation on the left, its English on the right.
-   On a narrow screen the two stack, the notation first. */
+/* A result stated twice: logic notation centred on lines of its own, its key
+   under it in small type, then its English at full width. */
 .testimony-stated {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 1.5rem;
-  align-items: start;
   margin: 0.5rem 0 1rem;
 }
 
 .testimony-stated-logic {
-  overflow-x: auto;
+  text-align: center;
+  margin: 0.75rem 8%;
 }
 
-/* A light rule between a statement's logic and its words. */
-.testimony-stated-words {
-  border-left: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
-  padding-left: 1.5rem;
-}
-
-@media (max-width: 700px) {
-  .testimony-stated {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.25rem;
-  }
-
-  .testimony-stated-words {
-    border-left: none;
-    padding-left: 0;
-  }
+.testimony-stated-logic p:not(:first-child) {
+  font-size: 0.85em;
 }
 
 /* Truth tables (Testimony.Logic.Markdown.table): a row per way the claims could

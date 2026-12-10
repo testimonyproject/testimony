@@ -1,6 +1,7 @@
 import Testimony.Attr
 import Testimony.Logic.Line
 import Testimony.Logic.Dispute
+import Testimony.Logic.Pairs
 import Testimony.Logic.Because
 import Testimony.Logic.Dilemma
 import Testimony.Logic.Verdict
@@ -228,13 +229,72 @@ def wrapStatement (s : String) : String :=
   let (lines, last) := ((s.splitOn " ").filter (· ≠ "")).foldl step (([] : List String), "")
   String.intercalate "\n" (lines ++ [last])
 
+/-- The words of a name written in camel case, `harmonyOnRewardAssessment` as
+`harmony`, `On`, `Reward`, `Assessment`: a new word starts at a capital that
+follows a lower-case letter. -/
+def camelWords (s : String) : List String :=
+  let (ws, cur, _) := s.toList.foldl (fun (ws, cur, prevLower) c =>
+    if c.isUpper && prevLower then (ws.push (String.ofList cur.reverse), [c], false)
+    else (ws, c :: cur, c.isLower)) ((#[] : Array String), ([] : List Char), false)
+  (ws.push (String.ofList cur.reverse)).toList.filter (· ≠ "")
+
 /-- An identifier set in mathematics: the last component of its name, in sans
-serif, its underscores escaped. -/
+serif, its underscores escaped. A long one may break between its words: a name
+like `harmonyOnRewardAssessment` is wider than the narrow column a statement is
+set in, and TeX cannot break inside a single `\mathsf{…}`, so each word is its
+own, with a break allowed between them (`\\allowbreak{}`, which the site, unlike
+a break between the parts of a statement, drops). Set side by side they look
+the same. -/
 def mathIdent (n : Name) : String :=
   let s := match n with
     | .str _ s => s
     | _ => n.toString
-  "\\mathsf{" ++ s.replace "_" "\\_" ++ "}"
+  let words := if s.length ≤ 12 then [s] else camelWords s
+  String.intercalate "\\allowbreak{}" (words.map fun w => "\\mathsf{" ++ w.replace "_" "\\_" ++ "}")
+
+#guard mathIdent `calvinFarel == "\\mathsf{calvinFarel}"
+#guard mathIdent `harmonyOnRewardAssessment ==
+  "\\mathsf{harmony}\\allowbreak{}\\mathsf{On}\\allowbreak{}\\mathsf{Reward}\\allowbreak{}" ++
+    "\\mathsf{Assessment}"
+
+/-- The constructors of an enumeration, a type whose values are its
+constructors and nothing else (the parties of a dispute, say); `none` for any
+other type. -/
+def enumCtors (env : Environment) (t : Name) : Option (List Name) :=
+  match env.find? t with
+  | some (.inductInfo v) =>
+    let bare := v.ctors.all fun c => match env.find? c with
+      | some (.ctorInfo cv) => cv.numFields == 0
+      | _ => false
+    if v.numParams == 0 && v.numIndices == 0 && v.ctors.length ≥ 2 && bare then some v.ctors
+    else none
+  | _ => none
+
+/-- A name written short: the first `k` letters of its first word, capitalised,
+and the first letter of each word after it, so `aquinas` is `Aq` at two and
+`calvinFarel` is `CaF`. -/
+def shortCandidate (s : String) (k : Nat) : String :=
+  match camelWords s with
+  | [] => s
+  | w :: ws => (String.ofList (w.toList.take k)).capitalize ++
+      String.join (ws.map fun x => (String.ofList (x.toList.take 1)).capitalize)
+
+/-- Each name of a list written as short as it can be, two letters at least,
+while no other name of the list could be written the same way: `contarini` and
+`confutation` become `Cont` and `Conf`, `aquinas` stays `Aq`. A name no length
+tells apart is written in full. -/
+def shortNames (names : List String) : List String :=
+  names.map fun s =>
+    let taken := (names.filter (· != s)).flatMap fun o =>
+      (List.range (o.length + 1)).map (shortCandidate o ·)
+    match (List.range' 2 s.length).find? (fun k => !taken.contains (shortCandidate s k)) with
+    | some k => shortCandidate s k
+    | none => s
+
+#guard shortNames ["aquinas", "clement", "florence", "leo", "luther", "gregory"] ==
+  ["Aq", "Cl", "Fl", "Le", "Lu", "Gr"]
+#guard shortNames ["confutation", "contarini", "calvin", "calvinFarel", "cajetan", "eck"] ==
+  ["Conf", "Cont", "Cal", "CaF", "Caj", "Ec"]
 
 /-- A bound variable set in mathematics, in italics. -/
 def mathVar (n : Name) : String :=
@@ -270,10 +330,20 @@ library's own relations as argumentation theory writes them (Γ ⊨ φ for
 entailment, a ⇝ b for defeat, Pref and Gr for the preferred and grounded
 semantics), each claim of `atomTy` as its numbered variable, and each closed
 formula as a derivation sets it. Anything else is a function applied to its
-arguments, under its own name. -/
-partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := do
+arguments, under its own name.
+
+A term with no notation here is an error, not a fallback: the page is for a
+reader who does not read Lean, so a statement this cannot set stops the build
+rather than reaching the page as Lean's own printing of it. A `let` or `have`,
+which Lean's elaborator puts into a long list written out (`[a, b, …]` is built
+in chunks bound by `have`), is read through to the value it names. -/
+partial def symOf (atomTy : Option Name) (e : Expr) (short : List (Name × String) := []) :
+    MetaM (TSyntax `term) := do
   let e := (← instantiateMVars e).consumeMData
-  let go := symOf atomTy
+  -- A `let` or `have` stands for its value; so does a function applied
+  -- where it is written.
+  let e ← if e.hasLooseBVars then pure e.headBeta else Meta.zetaReduce e
+  let go := fun x => symOf atomTy x short
   let paren (x : Expr) : MetaM (TSyntax `term) := do
     if isCompound x then symSeq #[← symTex "(", ← go x, ← symTex ")"] else go x
   let bin (a : Expr) (op : String) (b : Expr) : MetaM (TSyntax `term) := do
@@ -295,7 +365,10 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
   match e with
   | .fvar id => symTex (mathVar (← id.getUserName))
   | .lit (.natVal k) => symTex (toString k)
-  | .lit (.strVal t) => symTex ("\\text{“" ++ Logic.Latex.escape t ++ "”}")
+  | .lit (.strVal t) =>
+    -- Word by word, so that a long quotation can break between its words.
+    let words := (t.splitOn " ").filter (· ≠ "") |>.map Logic.Latex.escape
+    symTex ("\\text{“" ++ String.intercalate " }\\allowbreak \\text{" words ++ "”}")
   | .lam .. =>
     lambdaTelescope e fun xs body => do
       let names ← xs.mapM fun x => do pure (mathVar (← x.fvarId!.getUserName))
@@ -331,7 +404,9 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
     else
       let ty ← inferType e
       if atomTy.isSome && ty.constName? == atomTy then `(Logic.Page.Sym.atom $(mkIdent c))
-      else symTex (mathIdent c)
+      else match short.lookup c with
+        | some k => symTex ("\\mathsf{" ++ k ++ "}")
+        | none => symTex (mathIdent c)
   | .app .. =>
     let f := e.getAppFn
     let args := e.getAppArgs
@@ -358,9 +433,32 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
     | ``LT.lt, 4 => bin args[2]! "<" args[3]!
     | ``LE.le, 4 => bin args[2]! "\\leq" args[3]!
     | ``Membership.mem, 5 => bin args[4]! "\\in" args[3]!
+    | ``SProd.sprod, 6 => bin args[4]! "\\times" args[5]!
+    | ``Logic.Pairs.holds, _ =>
+      -- A table given as pairs both ways and one way: the pairs both ways
+      -- named S after the statement, since they are read twice.
+      let both := args[n - 4]!
+      let oneWay := args[n - 3]!
+      let i := args[n - 2]!
+      let j := args[n - 1]!
+      let pr (a b : Expr) : MetaM (TSyntax `term) := do
+        symSeq #[← symTex "(", ← go a, ← symTex ", ", ← go b, ← symTex ")"]
+      let mut parts : Array (TSyntax `term) :=
+        #[← symTex "(", ← pr i j, ← symTex " \\in S \\vee\\allowbreak ", ← pr j i,
+          ← symTex " \\in S"]
+      if listElems oneWay != some [] then
+        parts := parts ++ #[← symTex " \\vee\\allowbreak ", ← pr i j, ← symTex " \\in ",
+          ← go oneWay]
+      symSeq (parts ++ #[← symTex "),\\allowbreak \\text{where } S = ", ← go both])
     | ``Prod.mk, 4 => symSeq #[← symTex "(", ← go args[2]!, ← symTex ", ", ← go args[3]!,
         ← symTex ")"]
-    | ``HAppend.hAppend, 6 => bin args[4]! "\\cup" args[5]!
+    | ``HAppend.hAppend, 6 =>
+      -- A product in a union is set in parentheses, so that `×` is not read
+      -- across `∪`.
+      let side (x : Expr) : MetaM (TSyntax `term) := do
+        if x.isAppOfArity ``SProd.sprod 6 then symSeq #[← symTex "(", ← go x, ← symTex ")"]
+        else paren x
+      symSeq #[← side args[4]!, ← symTex " \\cup\\allowbreak ", ← side args[5]!]
     | ``OfNat.ofNat, 3 => go args[1]!
     | ``Subtype.val, 3 => go args[2]!
     | ``Subtype.mk, 4 => go args[2]!
@@ -409,8 +507,11 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
       symSeq #[← symTex "\\exists v.\\ v \\models \\Gamma_{", ← go args[n - 2]!,
         ← symTex "} \\cup \\{", ← go args[n - 1]!, ← symTex "\\}"]
     | ``Logic.Dispute.StandTogether, _ =>
-      symSeq #[← symTex "\\exists v.\\ v \\models \\bigcup_{i \\in ", ← go args[n - 1]!,
-        ← symTex "} (\\Gamma_{i} \\cup \\{\\varphi_{i}\\})"]
+      -- The parties are named after the union, not under it: a subscript
+      -- cannot break across lines, and a list of parties is often wider than
+      -- the column.
+      symSeq #[← symTex ("\\exists v.\\ v \\models \\bigcup_{i \\in S} (\\Gamma_{i} \\cup " ++
+          "\\{\\varphi_{i}\\}),\\ \\text{where } S = "), ← go args[n - 1]!]
     | ``Logic.Dispute.node, _ => go args[n - 1]!
     | ``Logic.ArgumentPackage.premises, _ =>
       symSeq #[← symTex "\\Gamma_{", ← go args[n - 1]!, ← symTex "}"]
@@ -443,13 +544,89 @@ partial def symOf (atomTy : Option Name) (e : Expr) : MetaM (TSyntax `term) := d
       let explicit := explicit ++ args.extract info.paramInfo.size n
       if explicit.isEmpty then symTex (mathIdent c)
       else call (mathIdent c) explicit
-  | _ => symTex ("\\text{" ++ Logic.Latex.escape (toString (← ppExpr e)) ++ "}")
+  | _ => unset e
 where
   /-- The name a bound function is set under. -/
   symTex' (f : Expr) : MetaM String := do
     match f with
     | .fvar id => pure (mathVar (← id.getUserName))
-    | _ => pure ("\\text{" ++ Logic.Latex.escape (toString (← ppExpr f)) ++ "}")
+    | _ => unset f
+  /-- A term this has no notation for: an error, so that Lean's own printing
+  of it never reaches a reader's page. -/
+  unset {β : Type} (x : Expr) : MetaM β :=
+    throwError "symOf: no reader's notation for this term, which would reach the page \
+      as Lean:{indentExpr x}\nAdd a case for it to `Testimony.Doc.symOf`."
+
+
+/-- The parties a statement names, written short, and the key that says which
+is which. A statement naming two or more values of one enumeration (the
+parties of a dispute) writes each as `shortNames` gives it, shortened against
+every value of the type, so a party is written the same way in every statement
+on the page. The key gives each short name the full name of the position it
+stands for, the dispute's own name for it when the statement names a dispute
+over those parties, and the value's name otherwise. -/
+def shortKey (atomTy : Option Name) (ty : Expr) :
+    MetaM (List (Name × String) × Array (TSyntax `term)) := do
+  let env ← getEnv
+  let ty ← instantiateMVars ty
+  let used := (ty.foldConsts #[] fun c acc => acc.push c).toList
+  -- The enumerations the statement names values of, and the values.
+  let mut found : Array (Name × Name) := #[]
+  for c in used do
+    if let some (.ctorInfo cv) := env.find? c then
+      if some cv.induct != atomTy && (enumCtors env cv.induct).isSome then
+        found := found.push (cv.induct, c)
+  let types := (found.map (·.1)).toList.eraseDups
+  let mut short : List (Name × String) := []
+  let mut key : Array (TSyntax `term) := #[]
+  for t in types do
+    let vals := (found.filter (·.1 == t)).map (·.2)
+    if vals.size < 2 then continue
+    let ctors := (enumCtors env t).getD []
+    let names := shortNames (ctors.map fun c => c.getString!)
+    -- A dispute over these parties, which names each one's position.
+    let mut dispute : Option Name := none
+    for d in used do
+      let some info := env.find? d | continue
+      let dty ← whnfR info.type
+      if dty.isAppOf ``Logic.Dispute && dty.getAppArgs.back? == some (mkConst t) then
+        dispute := some d
+    for (c, k) in ctors.zip names do
+      if !vals.contains c then continue
+      short := short ++ [(c, k)]
+      let full ← match dispute with
+        | some d => `(($(mkIdent d).node $(mkIdent c)).name)
+        | none => pure (quote c.getString!)
+      key := key.push (← `(($(quote k), $full)))
+  return (short, key)
+
+/-! The two cases the notation must get right. A long list written out reaches
+`symOf` with its chunks bound by `have`, and is set as the set it lists; a term
+it has no notation for stops the build, rather than reaching a page as Lean. -/
+
+/-- info: \{1,\allowbreak 2\} -/
+#guard_msgs in
+#eval show MetaM Unit from do
+  let nat := mkConst ``Nat
+  let lit (k : Nat) := mkNatLit k
+  let tail ← mkListLit nat [lit 2]
+  -- `have y := [2]; 1 :: y`, as the elaborator writes a long list.
+  let e := Expr.letE `y (← mkAppM ``List #[nat]) tail
+    (mkApp3 (.const ``List.cons [0]) nat (lit 1) (.bvar 0)) true
+  -- The LaTeX the statement is set in: its pieces of mathematics, in order.
+  let rec texts (stx : Syntax) : List String :=
+    match stx.isStrLit? with
+    | some t => [t]
+    | none => stx.getArgs.toList.flatMap texts
+  logInfo (String.join (texts (← symOf none e)))
+
+/--
+error: symOf: no reader's notation for this term, which would reach the page as Lean:
+  Prop
+Add a case for it to `Testimony.Doc.symOf`.
+-/
+#guard_msgs in
+#eval show MetaM Unit from do discard <| symOf none (.sort .zero)
 
 end Sym
 
@@ -461,6 +638,15 @@ def sourcePath (ns : Name) : String := ns.toString.replace "." "/"
 end Testimony.Doc
 
 namespace Testimony.Doc
+
+/-- Whether a declaration is a defeat table pair by pair, `D_defeats_list`,
+which `declare_dispute` proves so that `D_defeats` can state the table as a
+reader is given it. The page states `D_defeats`; the list is the kernel's
+working, not a second result. -/
+def isTableWorking (n : Name) : Bool :=
+  match n with
+  | .str _ s => s.endsWith "_defeats_list"
+  | _ => false
 
 open Testimony in
 /-- Generates `def <name> : List Body` by walking every argument namespace
@@ -547,7 +733,7 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
       if info.type.getAppFn.constName? == some ``Logic.Because then
         becauseLinks := becauseLinks.push (← `(((Logic.Because.view $(mkIdent n)).holder,
           (Logic.Because.view $(mkIdent n)).rival, $(quote n.getString!))))
-      if info matches .thmInfo _ then
+      if info matches .thmInfo _ && !isTableWorking n then
         -- Which table a theorem proves, if any: 0 defeats, 1 supports, 2 part-of.
         -- Arities are checked before any argument is read: `getArg!` past the
         -- end panics, and a panic here does not fail the build.
@@ -714,6 +900,7 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
     let mut bare : Array Name := #[]
     for n in (declsOf.getD ns #[]) do
       let some info := env.find? n | continue
+      if isTableWorking n then continue
       let some rawDoc ← findDocString? env n | continue
       let doc := rawDoc.trimAscii.toString
       match info with
@@ -734,7 +921,9 @@ def deriveArgumentBodies (tableName : Ident) (root : Name) : CommandElabM Unit :
         let headIs (c : Name) : Bool := headOf info.type == some c
         let term ←
           if info matches .thmInfo _ then do
-            let st ← liftTermElabM (symOf claimTy info.type)
+            let (short, key) ← liftTermElabM (shortKey claimTy info.type)
+            let st ← liftTermElabM (symOf claimTy info.type short)
+            let st ← if key.isEmpty then pure st else `(Logic.Page.Sym.key $st [$(key),*])
             if headIs ``Logic.PositionTable.Settles then
               -- What a table of positions settles is set out with the table.
               `(Logic.Page.Item.helper $(quote dname) $(quote doc))

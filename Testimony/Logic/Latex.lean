@@ -964,14 +964,31 @@ def symTex [DecidableEq α] (n : Numbering α) : Page.Sym α → String
   | .formula φ => linked n φ
   | .tex t => t
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symTex n p)
+  | .key st _ => symTex n st
 
-/-- **A result, stated twice, side by side**: on the left in logic notation, on
-the right in the docstring's English, so a reader who does not read the symbols
-reads the sentence beside them, and one who does can check that the two say the
-same. The columns run on together across a page break. -/
+/-- The key under a statement whose positions are written short: each short
+name, then the position it stands for. Nothing for a statement written in
+full. -/
+def statedKey (st : Page.Sym α) : String :=
+  match st.keyOf with
+  | [] => ""
+  | es =>
+    "\\par\\smallskip{\\footnotesize\\noindent Where\n" ++
+      String.intercalate ";\n" (es.map fun (k, full) =>
+        "\\(\\mathsf{" ++ escape k ++ "}\\) is \\emph{" ++ escape full ++ "}") ++
+      ".\\par}\n"
+
+/-- **A result, stated twice**: first in logic notation, centred on lines of
+its own with space above and below, then in the docstring's English at full
+width, so a reader who does not read the symbols reads the sentence under them,
+and one who does can check that the two say the same. A long formula breaks
+into centred lines; its key, when its positions are written short, sits under
+it. -/
 def stated [DecidableEq α] (n : Numbering α) (st : Page.Sym α) (doc : String) : String :=
-  "\\begin{paracol}{2}\n\\raggedright\\noindent\\(" ++ symTex n st ++ "\\)\n" ++
-  "\\switchcolumn\n" ++ prose doc ++ "\\end{paracol}\n"
+  "\\par\\medskip{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
+    "\\rightskip=0.08\\textwidth plus 1fil\\parfillskip=0pt\\noindent\\(" ++
+    symTex n st ++ "\\)\\par" ++ statedKey st ++
+    "}\\medskip\\noindent " ++ prose doc ++ "\n"
 
 /-- Which of a package's premises are readings taken from the text alone
 (`AtomMeta.readsScriptureAlone`), as a note under its derivation; nothing when
@@ -1198,7 +1215,12 @@ def exchange (links : List Page.BecauseLink) (x : Page.Exchange) : String :=
     let names (l : List String) : String :=
       if l.isEmpty then "---" else
         String.intercalate ", " (l.map fun n => "\\emph{" ++ escape n ++ "}")
-    "\\begin{tabular}{lll}\nPosition & Defeats & Is defeated by \\\\\n\\hline\n" ++
+    -- Paragraph columns, so a long name or list wraps in its cell rather
+    -- than running off the page, and a `longtable`, so a table of many
+    -- parties breaks across pages.
+    "\\begin{longtable}{@{}" ++ pcol "0.28" ++ " " ++ pcol "0.33" ++ " " ++ pcol "0.33" ++
+      "@{}}\n\\toprule\n\\textbf{Position} & \\textbf{Defeats} & \\textbf{Is defeated by} " ++
+      "\\\\\n\\midrule\n\\endhead\n" ++
     String.join (ps.map fun a =>
       let beats := x.pairs.filterMap fun (p, q, pq, qp) =>
         if p == a && pq then some q else if q == a && qp then some p else none
@@ -1206,7 +1228,7 @@ def exchange (links : List Page.BecauseLink) (x : Page.Exchange) : String :=
         if p == a && qp then some q else if q == a && pq then some p else none
       "\\emph{" ++ escape a ++ "} & " ++ names beats ++ " & " ++ names beaten ++
         " \\\\\n") ++
-    "\\end{tabular}\n\n"
+    "\\bottomrule\n\\end{longtable}\n\n"
   let summary := Page.Exchange.summary x
   String.join (x.turns.map turn) ++
     (if summary.isEmpty then "" else segs summary ++ "\n\n") ++ table
