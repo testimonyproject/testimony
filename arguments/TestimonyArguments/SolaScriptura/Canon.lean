@@ -328,7 +328,8 @@ declare_dispute canonDispute := canonPartyNode using solaScripturaDefs
 
   Every cell is computed from the two sides' premises and checked by Lean's
   kernel (`Horn.defeats?`). -/
-  defeats [(.objection, .tests), (.tests, .objection)]
+  defeats
+    both [.objection] × [.tests]
   /-- Neither side lends the other a premise (`supports?`, checked by the
   kernel). -/
   supports []
