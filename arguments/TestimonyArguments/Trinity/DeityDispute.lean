@@ -103,11 +103,8 @@ declare_dispute deityDispute := deityPartyNode using trinityDefs
   line holds. The Oneness position and LST defeat each other over three persons,
   and so do the Oneness position and LST's third line. Nothing else. -/
   defeats
-    [ (.lst, .witnesses), (.witnesses, .lst), (.lst, .oneness), (.oneness, .lst)
-    , (.word, .witnesses), (.witnesses, .word), (.spirit, .witnesses), (.witnesses, .spirit)
-    , (.persons, .witnesses), (.witnesses, .persons)
-    , (.persons, .oneness), (.oneness, .persons)
-    , (.witnesses, .oneness), (.oneness, .witnesses) ]
+    both [.witnesses] × [.lst, .oneness, .word, .spirit, .persons],
+         [.oneness] × [.lst, .persons]
   /-- **Nothing supports anything**, in all 36 pairs: no party's conclusion is a
   premise another party states. Each pair is checked by Lean. -/
   supports []

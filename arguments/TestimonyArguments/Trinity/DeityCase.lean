@@ -638,10 +638,8 @@ declare_dispute caseDispute := casePartyNode using trinityDefs
   Trinitarian cases defeat each other over the persons. Neither Oneness nor the
   six-route case defeats the other, because Oneness holds that the Son is God. -/
   defeats
-    [ (.lst, .witnesses), (.witnesses, .lst), (.lst, .oneness), (.oneness, .lst)
-    , (.nicene, .witnesses), (.witnesses, .nicene), (.nicene, .oneness), (.oneness, .nicene)
-    , (.sonIsGod, .witnesses), (.witnesses, .sonIsGod)
-    , (.witnesses, .oneness), (.oneness, .witnesses) ]
+    both [.lst, .nicene] × [.witnesses, .oneness],
+         [.witnesses] × [.oneness, .sonIsGod]
   /-- **The six routes support the Oneness position**: their conclusion, that the
   Son is God, is a starting point of Bernard's line from identity. Nothing else
   supports anything. Because Oneness uses the Son's deity to argue that he is not
