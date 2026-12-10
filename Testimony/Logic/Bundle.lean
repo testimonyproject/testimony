@@ -59,6 +59,19 @@ that work: the year it was composed, for a work cited through a later edition
 dates, so an exchange is told as it happened, and a reply never comes before
 what it replies to.
 
+A turn whose position cites only modern scholars for an older voice, or whose
+speaker is known only from the work that answers him, is dated by the work that
+tells it (`telling w`): the older voice's own work, or the answering one. A turn
+that is the library's own proposal says so (`proposed`): it is made now, and so
+comes after every dated turn.
+
+Dating is optional. A turn with no date enters the exchange where it is written,
+and the order check passes over it. A bundle that tells a story in the order it
+happened, as sola fide's chapters do, says `dated`
+(`declare_bundle B in F dated where`): then every turn must be dated or
+proposed, because an exchange with an undated turn could be told in any order
+and still pass.
+
 A bundle decides only what the dispute decides: it is the dispute's defeats, put
 in an order and told. A turn with no relation simply enters the exchange.
 -/
@@ -244,6 +257,14 @@ structure Turn (ι : Type) where
   /-- The work the turn comes from, which dates it: one the position cites, or a
   work cited through an edition the position cites. -/
   source : Option Testimony.Bib.BibEntry := none
+  /-- The work that tells the turn, when its position cites none that dates it: an
+  older voice's own work, where the position cites modern scholars for it, or the
+  work in which the turn's speaker is answered. It dates the turn, and the page
+  names it, but the position need not cite it. -/
+  told : Option Testimony.Bib.BibEntry := none
+  /-- Whether the turn is the library's own proposal, made now: it names no work, and
+  nothing dated may follow it. -/
+  proposed : Bool := false
 deriving Repr
 
 namespace Turn
@@ -254,20 +275,29 @@ def charges (t : Turn ι) : List String :=
   t.relation.charge?.toList ++ t.findings
 
 /-- The year of the work the turn comes from, if it names one that is dated. -/
-def year (t : Turn ι) : Option Int := (t.source.bind (·.dated)).map (·.value)
+def year (t : Turn ι) : Option Int := ((t.source <|> t.told).bind (·.dated)).map (·.value)
 
-/-- Whether the turns that are dated come in the order of their dates. A reply
-can then name only a turn of the same date or earlier. -/
+/-- Whether the turns that are dated come in the order of their dates, and the
+library's own proposals after all of them. A reply can then name only a turn of
+the same date or earlier. -/
 def chronological : List (Turn ι) → Bool :=
-  go none
+  go none false
 where
-  /-- With the latest date so far. -/
-  go (latest : Option Int) : List (Turn ι) → Bool
+  /-- With the latest date so far, and whether a proposal has been made. -/
+  go (latest : Option Int) (afterProposal : Bool) : List (Turn ι) → Bool
     | [] => true
-    | t :: ts => match t.year, latest with
-      | some y, some l => decide (l ≤ y) && go (some y) ts
-      | some y, none => go (some y) ts
-      | none, _ => go latest ts
+    | t :: ts =>
+      if t.proposed then go latest true ts
+      else match t.year, latest with
+      | some y, some l => !afterProposal && decide (l ≤ y) && go (some y) afterProposal ts
+      | some y, none => !afterProposal && go (some y) afterProposal ts
+      | none, _ => go latest afterProposal ts
+
+/-- Whether every turn is dated, by the work it comes from, or is the library's own
+proposal. A turn with neither cannot be placed in the story, so a bundle declared
+`dated` refuses one. -/
+def allDated (ts : List (Turn ι)) : Bool :=
+  ts.all fun t => t.proposed || t.year.isSome
 
 /-- Whether the turn sets out a fallacy, its own or the line's it quotes. -/
 def declares (t : Turn ι) : Bool := !t.charges.isEmpty
@@ -450,8 +480,14 @@ def view (b : Bundle R) : Page.Exchange :=
       leftStanding := (t.relation.target?.map fun j =>
         (Turn.leftStanding b.finite.defeats t earlier j).map (·.name)).getD [],
       quoting := t.quoting.getD "", findings := t.findings,
-      source := (t.source.map (·.core.title)).getD "",
-      year := (t.source.bind (·.dated)).map (fun y =>
+      -- A proposal is named as one, unless its party's name already says so.
+      source := if t.proposed then
+          (if (t.name.splitOn "proposed").length > 1 then "" else "proposed here, by this library")
+        else match t.source, t.told with
+          | some w, _ => w.core.title
+          | none, some w => "as told in " ++ w.core.title
+          | none, none => "",
+      year := ((t.source <|> t.told).bind (·.dated)).map (fun y =>
         (if y.approximate then "c. " else "") ++
           (if y.value < 0 then toString (-y.value) ++ " BC" else toString y.value)) |>.getD "",
       answeredBy := ((later.find? (·.relation == .answers t.party)).map (·.name)).getD "" }
@@ -480,6 +516,10 @@ syntax bundleRel :=
 turn, and the line of reason it quotes. -/
 syntax bundleTurn :=
   (docComment)? &"turn " term:max (bundleRel)? (&"quoting" ident)? (&"from" ident)?
+    (&"telling" ident)? (&"proposed")?
+
+/-- The word that asks a bundle to date every turn: `declare_bundle B in F dated where`. -/
+syntax bundleDated := &"dated"
 
 /-- `declare_bundle B in F where`, then its turns: the exchange `B`, a `Bundle`,
 whose relations are checked against `F : Solver.Finite R`, the dispute in the
@@ -487,15 +527,19 @@ solver's form (`D.finite`). Each turn is `turn p`, then optionally `answers q`,
 `meets q`, `standsApart q`, `responds q`, `evades q`, `restates q`, `concedes q`,
 `shifts q` or `ignores q` for a party `q` of an earlier turn, `quoting l` for
 a line of reason `l`, and `from w` for the work `w` the turn comes from, which
-its position must cite and which dates it: dated turns must come in date
-order. Its docstring is what the page says of it. A turn that
-evades, shifts or ignores a rebuttal, or that quotes a line declaring a fallacy
+its position must cite and which dates it, `telling w` for a work that tells
+the turn without its position citing it, or `proposed` for the library's own
+proposal. A turn may be dated or not; dated turns must come in date order, and
+proposals after them. Written `declare_bundle B in F dated where`, the bundle
+must date every turn, or mark it `proposed`. Its docstring is what the page says
+of it. A turn that evades, shifts or ignores a rebuttal, or that quotes a line declaring a fallacy
 (`l.expected`), must be answered by a later turn. -/
-syntax (name := bundleCmd) (docComment)? "declare_bundle " ident &" in " term:max &" where"
+syntax (name := bundleCmd) (docComment)? "declare_bundle " ident &" in " term:max (bundleDated)?
+  &" where"
   withPosition((ppLine colGe bundleTurn)+) : command
 
 elab_rules : command
-  | `($[$doc?]? declare_bundle $b:ident in $f where $turns*) => do
+  | `($[$doc?]? declare_bundle $b:ident in $f $[$dated?:bundleDated]? where $turns*) => do
     let text (d? : Option (TSyntax ``Lean.Parser.Command.docComment)) : CommandElabM String :=
       match d? with
       | some d => do
@@ -535,7 +579,8 @@ elab_rules : command
     let mut terms : Array Term := #[]
     for t in turns do
       match t with
-      | `(bundleTurn| $[$td?]? turn $p $[$r?]? $[quoting $l?]? $[from $w?]?) =>
+      | `(bundleTurn| $[$td?]? turn $p $[$r?]? $[quoting $l?]? $[from $w?]?
+          $[telling $tw?]? $[proposed%$pr?]?) =>
         let rel ← match r? with
           | none => `(Relation.enters)
           | some r => match r with
@@ -565,8 +610,15 @@ elab_rules : command
         let src ← match w? with
           | none => `(none)
           | some w => `(some $w)
+        if [w?.isSome, tw?.isSome, pr?.isSome].count true > 1 then
+          throwErrorAt t "declare_bundle: a turn is dated one way: `from w`, `telling w` \
+            or `proposed`"
+        let told ← match tw? with
+          | none => `(none)
+          | some w => `(some $w)
+        let prop ← if pr?.isSome then `(true) else `(false)
         terms := terms.push
-          (← `(Turn.mk $p $rel $nameS $docS $quoting $findings $concS $src))
+          (← `(Turn.mk $p $rel $nameS $docS $quoting $findings $concS $src $told $prop))
       | _ => throwErrorAt t "declare_bundle: a turn is `turn p`, then a relation, \
           `quoting l` and `from w`"
     -- Each relation computed now, so that a refusal says what the solver found.
@@ -576,7 +628,8 @@ elab_rules : command
       unsafe Meta.evalExpr Bool (mkConst ``Bool) (← instantiateMVars e)
     for t in turns do
       match t with
-      | `(bundleTurn| $[$_td?]? turn $p $[$r?]? $[quoting $_l?]? $[from $w?]?) =>
+      | `(bundleTurn| $[$_td?]? turn $p $[$r?]? $[quoting $_l?]? $[from $w?]?
+          $[telling $_tw?]? $[proposed%$_pr?]?) =>
         if let some w := w? then
           if dispute?.isNone then
             throwErrorAt w "declare_bundle: whether a position cites a work is read from \
@@ -666,6 +719,13 @@ elab_rules : command
       throwError m!"declare_bundle: a turn sets out a fallacy, its own or one the line \
         it quotes\ndeclares, and no later turn answers it. A fallacy is set out in a \
         bundle only\nto be answered there."
+    if dated?.isSome then
+      unless ← evalBool (← `(Turn.allDated [$terms,*])) do
+        throwError m!"declare_bundle: the bundle is declared `dated`, and a turn names no \
+          work it comes from\nand is not marked `proposed`. An undated turn cannot be \
+          placed in the story, so the\nexchange could be told in any order: name the work \
+          the turn's position cites (`from w`),\nthe work that tells it (`telling w`), or \
+          say `proposed` for the library's own."
     let bdoc := Syntax.mkStrLit (← text doc?)
     let shares ← if dispute?.isSome then `(Bundle.sharesOf $f) else `(fun _ _ => true)
     let same ← if dispute?.isSome then `(Bundle.sameOf $f) else `(fun _ _ => true)

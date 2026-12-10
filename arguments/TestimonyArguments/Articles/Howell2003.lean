@@ -435,19 +435,19 @@ declare_bundle howellExchange in hearingFinite where
   law", and "we have come to believe in Christ Jesus, so that we may be justified
   … and not by the works of the law" (Galatians 2:16). The case from
   Paul concludes that justification is by faith alone. -/
-  turn (Party.sola .pauline)
+  turn (Party.sola .pauline) telling howellSavedByFaithAlone
   /-- Howell answers from the phrase itself: "The phrase 'faith alone' does occur
   in the New Testament: one time, in James 2:24. There the inspired apostle
   denies that justification is from faith alone." The move needs James's
   "faith" to be the faith the Reformers say alone justifies, and it does not say
   so (`faithAlone_unstated`). -/
-  turn Party.howell meets (Party.sola .pauline)
+  turn Party.howell meets (Party.sola .pauline) from howellSavedByFaithAlone
   /-- James's own words answer the move. The faith he denies justifies is the
   faith without works that he calls dead (2:17, 2:26). Trent reads it so
   (Session VI, ch. 7), and Westminster calls the faith that justifies "no dead
   faith" (XI.2). So the phrase James denies is not the formula the Reformers
   affirm. -/
-  turn Party.faith answers Party.howell
+  turn Party.faith answers Party.howell proposed
 
 /-- James's faith derives that the faith James denies is not the Reformers'. -/
 theorem faith_holds :

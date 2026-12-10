@@ -61,7 +61,7 @@ the English or Latin Bible of his day. Where a Greek or Hebrew word matters, it
 is given in brackets after the English. The NET often renders Paul's word for
 "justify", δικαιόω, as "declare righteous". That is one side's reading of the
 word, the one these chapters weigh, so wherever the NET's English takes a side
-the Greek word is given beside it. Three words recur throughout:
+the Greek word is given beside it. Four words recur throughout:
 
 - A **premise** is something a position takes as given: a verse, or a claim
   about what a word in it means.

@@ -1,0 +1,29 @@
+[[accept]]
+benchmark = "checks: ontology"
+metric = "time"
+up_to = 0.10
+reason = "The ontology check now reads two more sola fide meanings (Galatians 5:6 under both its names) and compares every pair of read meanings for the same statement, which it did not do before; CI measured +6.0% and +6.4%"
+
+[[accept]]
+benchmark = "cross cells, searched: sola fide against Mark 7, 85 cells"
+metric = "time"
+up_to = 0.12
+reason = "Galatians 5:6 under its two names is now one statement, so each sola fide position that holds either carries two more postulates (each name implies the other) into every cell; CI measured +7.5% and +8.1%"
+
+[[accept]]
+benchmark = "checks: AIF, every dispute"
+metric = "time"
+up_to = 0.09
+reason = "The same two postulates, carried into every sola fide dispute's AIF graph; CI measured +5.5%"
+
+[[accept]]
+benchmark = "checks: refutations survive their postulates"
+metric = "time"
+up_to = 0.09
+reason = "The same two postulates, carried into every refuted sola fide package the check rereads; CI measured +5.3%"
+
+[[accept]]
+benchmark = "checks: postulates, every package"
+metric = "time"
+up_to = 0.09
+reason = "The same two postulates, checked against every sola fide package that holds either name; CI measured +5.0%"

@@ -52,8 +52,8 @@ adjective and at the step from the verdict, and Calvin at the verdict itself.
 The one exception is the step from Romans 5:19, read as renewal, and the bridge
 to the verb's sense, which no cited reader denies once both are granted.
 
-The Reformed side now answers each of those readings in the debate itself, not
-only in the ratings. The argument from Paul's word is heard with three answers
+The Reformed side answers each of those readings in the debate itself, as
+well as in the ratings. The argument from Paul's word is heard with three answers
 from the Greek (`lexicalCaseAnsweringTheGreek`). Hodge reads Romans 5:19 as a
 standing: the verb there, καθίστημι ("constitute" or "make"), "never, in the New Testament, means to
 make, in the sense of effecting", so the many are "constituted legally
@@ -76,10 +76,10 @@ No position wins this outright, and the defeat table says so plainly. A
 position defeats another when it attacks it and its weakest step is rated no
 lower than the other's. Here the weakest step on both sides is `disputed`, so
 every attack is a defeat, and each runs both ways. With both sides heard at
-their strongest, the debate over sola fide (`solaFideDispute`) has the same 56
-defeats it had before, and not one is answered without a defeat in return. The
-new answers and the new roads add attacks between the same two positions, and
-every one is a tie. A one-way defeat would need a side whose every step no
+their strongest, the debate over sola fide (`solaFideDispute`) has 56 defeats,
+and not one is answered without a defeat in return. The answers and the roads
+attack between the same two positions, and every one of those attacks is a
+tie. A one-way defeat would need a side whose every step no
 cited reader denies, and neither side has one. That is why the burdens matter: they say what
 each side has to deny, when nothing settles which denial is right.
 
@@ -91,11 +91,11 @@ roads (`Testimony.Semantics.Fallacy`).
   both. The road from the word's usage draws on Titus 3:5–7, so it needs
   "justified" there to be Paul's word in Paul's sense. The road through Romans 4
   explains "count" in 4:5 by "count" in 4:8, so it needs that word to keep its
-  sense through the passage, and it needs "works" (ἔργα) in 4:4–5, "the one who
-  works", to mean what it means in 4:6, "apart from works". Each line states
-  each need as a premise, with the source it rests on (`titus3_7UsesDikaioAsPaul`,
-  `romans4CountKeepsItsSense`, `romans4WorksKeepsItsSense`), so a reader can
-  deny it in the open, and the equivocation check finds nothing left to state.
+  sense through the passage. It also needs "works" (ἔργα) in 4:4–5, "the one
+  who works", to mean what it means in 4:6, "apart from works". Each line states
+  these needs as premises of its own, with the source each rests on
+  (`titus3_7UsesDikaioAsPaul`, `romans4CountKeepsItsSense`,
+  `romans4WorksKeepsItsSense`), so a reader can deny any of them in the open.
 - **Is one word read by another?** Two roads move from one word to a kindred
   one. Fitzmyer's moves from the adjective in Romans 5:19 to the verb, and it
   states the move as a reading of its own (`fitzmyerBridgeLine`), so the check
@@ -124,8 +124,8 @@ roads (`Testimony.Semantics.Fallacy`).
   the justified are also made new, the two "interdependent and inseparable",
   and denies that the renewal is what the verb says.
 
-What the Latin West held, the Trent line's second attribution, is not yet on
-record, and the check says so.
+What the Latin West held, the Trent line's second attribution, is not on the
+argument's record, so the check reports that attribution as unrecorded.
 -/
 
 namespace TestimonyArguments.SolaFide

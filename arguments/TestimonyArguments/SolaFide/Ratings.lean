@@ -575,7 +575,7 @@ argument under the tradition standard, and not under the evidence or the
 Scripture standard. There, canon 24's step and chapter 16's stand at their cited
 rating, `disputed`.
 
-Set beside `fruit_step_ratings`, the checks now find the two sides alike. Trent's
+Set beside `fruit_step_ratings`, the checks find the two sides alike. Trent's
 objections to the Reformed step are arguments only under the standard that
 allows the council's word, and the Reformed objections to Trent's two steps are
 arguments only under the standard that allows the Assembly's. The one exception
@@ -1001,7 +1001,7 @@ theorem renewal_holds_increase :
   establish [solaFideDefs, jamesDispute]
 
 /-- Why the reading through Paul can be defended under the tradition standard: it
-answers the argument from James's word, now that the two are rated alike. -/
+answers the argument from James's word, because the two are rated alike. -/
 declare_verdict renewalHeard for jamesUnderTradition using (jamesRegister.under .tradition) :
     .credulous ⟨.renewalOnTheWord, by decide⟩
       (Witness.listSub _ [.faith, .renewalOnTheWord, .revelationText, .sirachText])

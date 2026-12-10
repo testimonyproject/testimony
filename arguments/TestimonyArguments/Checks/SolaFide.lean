@@ -50,7 +50,7 @@ instance sources : Testimony.Semantics.HasSources TestimonyArguments.SolaFide.Cl
 /--
 info: the shared ontology, in every argument:
 Sola fide
-  joins: 10, with no definition: 7
+  joins: 8, with no definition: 5
   not a ground: held by 5, used of a text or voice by 14; derives nothing
   the only means: held by 4, used of a text or voice by 15; derives:
     justificationByFaithAlone excludes baptismIsInstrumentalCause
@@ -62,6 +62,7 @@ Sola fide
   the same sense, both ways: stated or denied by 15; derives nothing
   one word, one voice: stated by 2; derives:
     energoumeneIsPassive excludes energoumeneIsMiddle
+  a necessary alternative: held by 1, used of a text or voice by 0; derives nothing
 -/
 #guard_msgs in
 #check_ontology under TestimonyArguments.SolaFide
@@ -69,7 +70,7 @@ Sola fide
 /--
 info: the fallacy checks, over every argument's lines, each named with its reader:
 Sola fide
-  lines: 110, read: 69, Scripture's own: 0
+  lines: 110, read: 74, Scripture's own: 0
   commit what they declare, as declared:
     bellarmineFormedFaithLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     bellarminePassiveLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
@@ -181,13 +182,13 @@ jamesDispute.finite:
 jesusWordsDispute.finite:
   hidden premises: 0; lines not read: 0
 reformationDispute.finite:
-  hidden premises: 0; lines not read: 13
+  hidden premises: 0; lines not read: 11
 reformersAnswerDispute.finite:
   hidden premises: 0; lines not read: 2
 solaFideDispute.finite:
-  hidden premises: 0; lines not read: 6
+  hidden premises: 0; lines not read: 4
 trentAnswersDispute.finite:
-  hidden premises: 0; lines not read: 2
+  hidden premises: 0; lines not read: 1
 -/
 #guard_msgs in
 #check_conditions under TestimonyArguments.SolaFide

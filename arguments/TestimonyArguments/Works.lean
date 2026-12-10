@@ -439,6 +439,19 @@ they allow not dominion to sin, they do not fall away from the grace of God". -/
   , publisher := "Calvin Translation Society"
   , place := some "Edinburgh" }
 
+/-- Calvin's commentaries on the Catholic Epistles, first published in Latin at
+Geneva in 1551, dated for the exchange on James's "justified". Read in Owen's
+translation of 1855 (`calvinCatholicEpistles`), whose pages the library cites. -/
+@[bib_entry] def calvinCatholicEpistlesWork : BibEntry := .ancientWork
+  { core :=
+      { key := "calvin-catholic-epistles-1551"
+      , role := .witness
+      , contributors := { authors := [.person "John" "Calvin"] }
+      , title := "Commentaries on the Catholic Epistles" }
+  , originalTitle := some "Commentarii in epistolas canonicas"
+  , composed := some { value := 1551 }
+  , editionUsed := some "calvin-commentaries-catholic-epistles" }
+
 /-- Knoppers's critique of Weinfeld's division of covenants into grants and
 treaties. He quotes Weinfeld, p. 185: "the grant is a reward for loyalty and good
 deeds already performed, the treaty is an inducement for future loyalty" (p.

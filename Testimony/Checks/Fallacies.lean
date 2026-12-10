@@ -84,6 +84,14 @@ namespace Testimony.Checks
 
 open Lean Elab Command Meta Testimony.Semantics Testimony.Logic
 
+/-- A term as the report names it: a concept or a word by its name, a particular
+by its own, and an alternative as its two parts joined by "or". -/
+def termName : Testimony.Semantics.Term → String
+  | .concept c => atomName c
+  | .word w _ => atomName w
+  | .particular n _ => n
+  | .either a b => termName a ++ " or " ++ termName b
+
 /-- **What the fallacy checks find in one argument's lines**: the report's lines,
 and how many lines commit what fails the build. Each line is named with the
 reader its step is cited to (`Testimony.Logic.Line.drawnBy`). A line that sets
@@ -128,10 +136,7 @@ def fallacyReport (α : Type) [HasMeanings α] [HasSources α] [Repr α] [Decida
         ((t.voice?.map (·.name)).getD "open") ++ ", spelt " ++
         "/".intercalate (t.formVoices.map (·.name))
     | _ => "a reading of the Greek"
-  let showTerm : Testimony.Semantics.Term → String
-    | .concept c => atomName c
-    | .word w _ => atomName w
-    | .particular n _ => n
+  let showTerm := termName
   let showPair : Testimony.Semantics.Term × Testimony.Semantics.Term → String :=
     fun (a, b) => showTerm a ++ " moves " ++ showTerm b
   let reversing := moves.filterMap fun (n, m) =>

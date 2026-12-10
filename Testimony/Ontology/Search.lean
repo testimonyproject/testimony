@@ -78,6 +78,12 @@ def statingVoice : List α :=
   (all : List α).filter fun a => (means a).shape.lits.any fun l =>
     match l.fact with | .parses .. => true | _ => false
 
+/-- The atoms whose meaning holds, as doctrine, an alternative (`Term.either`)
+in one of these relations: where a definition of "one or the other" bears. -/
+def statingAlternatives (rs : List Rel) : List α :=
+  (all : List α).filter fun a => (means a).shape.lits.any fun l =>
+    match l.fact with | .rel r (.either ..) _ => rs.contains r | _ => false
+
 /-- **Where a definition bears**: the atoms that hold its relation words as
 doctrine, and those that use them of a text or a voice; for the definition
 about a usage, the atoms that state a word's sense at a passage of a voice's
@@ -87,6 +93,8 @@ def bearing : Axiom → List α × List α
   | .inUsage => (statingPassageSenses, [])
   | .sameSenseBothWays => (statingSameSense, [])
   | .oneVoice => (statingVoice, [])
+  | .necessaryEither => (statingAlternatives [.necessaryFor], [])
+  | .sufficientEither => (statingAlternatives [.sufficientFor], [])
   | ax => (holding ax.rels, framing ax.rels)
 
 /-- **What one definition contributes, of joins already found**: of the
