@@ -165,7 +165,8 @@ declare_dispute wegnerDispute := wegnerPartyNode using bornOfAVirginDefs
   other, the fathers and the reply defeat each other, and nothing else. Every
   cell is computed from the parties' premises by `Horn.defeats?` and checked by
   the kernel. -/
-  defeats [(.sign, .wegner), (.wegner, .sign), (.reply, .sign), (.sign, .reply)]
+  defeats
+    both [.sign] × [.wegner, .reply]
   /-- **Nothing supports anything** among Wegner, the fathers and the reply, in
   all nine pairs. Every cell is computed by `supports?` and checked by the
   kernel. -/
