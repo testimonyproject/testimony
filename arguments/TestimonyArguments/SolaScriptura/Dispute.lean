@@ -147,9 +147,8 @@ declare_dispute mark7Dispute := mark7PartyNode using solaScripturaDefs
   Every cell is computed from the parties' premises by `Horn.defeats?` and checked
   by the kernel — the defeats, and the absences of defeat, alike. -/
   defeats
-    [ (.principle, .trentAsMensCommandments)
-    , (.mark7, .trent), (.mark7, .trentAsMensCommandments), (.mark7, .trentAsApostolicWord)
-    , (.trent, .mark7), (.trentAsMensCommandments, .mark7), (.trentAsApostolicWord, .mark7) ]
+    both [.mark7] × [.trentAsMensCommandments, .trent, .trentAsApostolicWord]
+    oneWay [(.principle, .trentAsMensCommandments)]
   /-- **Nothing supports anything** in the dispute over Mark 7, in all 25 pairs: no
   party's conclusion entails a claim another rests on. Mark 7's principle is
   *derived* inside Mark 7's case, not assumed there, so the relation between them
