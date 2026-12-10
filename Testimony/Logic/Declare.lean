@@ -25,7 +25,7 @@ and generate the rest.
 /-- The dispute over the procession. -/
 declare_dispute processionDispute := partyNode using trinityDefs
   /-- Who defeats whom: one standoff. -/
-  defeats [(.western, .eastern), (.eastern, .western)]
+  defeats both [.western] × [.eastern]
   /-- Whose case is part of whose, besides each party's own. -/
   partOf [(.lst, .western), (.lst, .eastern)]
   /-- The dispute drawn. -/
@@ -38,7 +38,10 @@ declare_verdict westernWithTheTexts for processionDispute : .credulous .western 
 ```
 
 The tables are data in the plain sense: lists of pairs, written where a reader
-can see them, and the statement of each table theorem is that list. Nothing is
+can see them, and the statement of each table theorem is that list. A defeat
+table may instead be written as the pairs that run both ways and those that run
+one way: `both A × B, C × D`, each member of the list `A` meeting each member of
+`B` both ways, then `oneWay [...]`. That is the form its theorem then states. Nothing is
 trusted because it was written. Every cell is still decided and checked by the
 kernel (`horn_certify`), so a wrong table does not build, and the generated
 declarations are the ones a dispute written by hand would have: the page
@@ -58,13 +61,15 @@ an enumeration:
 - `D.clauses`, each party's position as clauses (`prepare_clauses`), or with
   `pruned`, `D.parts`, its clauses and their components (`prepare_parts`), so
   that each cell is asked only of the components it touches.
-- `D.defeatsTable`, the defeat table as a list; `D_defeats_list : ∀ i j,
-  D.defeats i j ↔ (i, j) ∈ [...]`, the table as given, proved cell by cell; and
-  `D_defeats`, the table as a reader is given it: where many pairs run both ways,
-  `∀ i j, D.defeats i j ↔ Pairs.holds both oneWay i j`, those pairs written as
-  products of two sets (`Testimony.Logic.Pairs`), checked against the list cell
-  by cell; otherwise the list again. With `rows N`, the table is proved `N` rows
-  at a time, each within the time the checker allows.
+- `D.defeatsTable`, the defeat table as a list, every pair written out;
+  `D_defeats_list : ∀ i j, D.defeats i j ↔ (i, j) ∈ [...]`, that list, proved
+  cell by cell; and `D_defeats`, the table as a reader is given it. Written with
+  `both`, it is `∀ i j, D.defeats i j ↔ Pairs.holds both oneWay i j`, with the
+  products and one-way pairs as written (`Testimony.Logic.Pairs`), checked against
+  the list cell by cell. Written as a list, it is the same form with the products
+  `Pairs.compact` finds, where many pairs run both ways, and otherwise the list.
+  With `rows N`, the table is proved `N` rows at a time, each within the time the
+  checker allows.
 - `D.finite : Solver.Finite D.defeats`, the parties in declaration order.
 - When a `supports` or `partOf` table or a map is given: `D_supports`, either
   `∀ i j, ¬ D.supports i j` for an empty table or the table, and `D_partOf : ∀ i
@@ -202,12 +207,58 @@ def isEmptyList (stx : Term) : Bool :=
   | `([]) => true
   | _ => false
 
+/-- One product in a defeat table written compactly: `A × B`, each member of the
+list `A` meeting each member of the list `B`, both ways. -/
+syntax defeatProduct := term:max " × " term:max
+
+/-- A defeat table as its source writes it: a list of pairs, or `both`, the
+pairs that run both ways as products of two lists of parties, then `oneWay`, the
+pairs that run one way only. -/
+declare_syntax_cat defeatTable (behavior := both)
+/-- A defeat table written pair by pair. -/
+syntax term:max : defeatTable
+/-- A defeat table written as the pairs that run both ways, as products, and the
+pairs that run one way only. -/
+syntax (name := compactTable) &"both " sepBy1(defeatProduct, ", ", ", " ppLine)
+  (ppLine &"oneWay " term:max)? : defeatTable
+
+/-- A list of parties written as a list: its members. -/
+def listMembers (t : Term) : MacroM (Array Term) :=
+  match t with
+  | `([$xs,*]) => pure xs.getElems
+  | _ => Macro.throwErrorAt t "write each side of a product, and the one-way pairs, as a \
+      list: [.a, .b]"
+
+/-- A defeat table as its source writes it, read: the list of every pair it
+holds, written out, and, when it was written compactly, its products and its
+one-way pairs, as written, for the statement a reader is given. -/
+def readDefeatTable (t : TSyntax `defeatTable) :
+    MacroM (Term × Option (Array (Term × Term) × Term)) := do
+  let stx := t.raw
+  if stx.getKind == ``compactTable then
+    -- `both`, the products with their separators, and `oneWay` with its list.
+    let ps := stx[1].getSepArgs
+    let ow : Term ← if stx[2].isNone then `([]) else pure ⟨stx[2][1]⟩
+    let mut pairs : Array Term := #[]
+    let mut prods : Array (Term × Term) := #[]
+    for p in ps do
+      let a : Term := ⟨p[0]⟩
+      let b : Term := ⟨p[2]⟩
+      prods := prods.push (a, b)
+      for x in ← listMembers a do
+        for y in ← listMembers b do
+          pairs := pairs.push (← `(($x, $y))) |>.push (← `(($y, $x)))
+    for o in ← listMembers ow do pairs := pairs.push o
+    return (← `([$pairs,*]), some (prods, ow))
+  else
+    return (⟨stx[0]⟩, none)
+
 /-- `declare_dispute D := node using set`, then the tables: see the module
 docstring. The words inside it are not reserved, so `defeats`, `supports`,
 `partOf` and `map` stay free as names everywhere else. -/
 syntax (name := disputeCmd) (docComment)? "declare_dispute " ident " := " term
   &" using " ident (&" pruned")? (&" rows " num)?
-  ppIndent(ppLine (docComment)? &"defeats " term:max)
+  ppIndent(ppLine (docComment)? &"defeats " defeatTable)
   ppIndent((ppLine atomic((docComment)? &"supports ") term:max)?)
   ppIndent((ppLine atomic((docComment)? &"partOf ") term:max)?)
   ppIndent((ppLine atomic((docComment)? &"map ") ident)?) : command
@@ -257,10 +308,12 @@ def cellRefine (d : Ident) (pruned : Bool) : MacroM (TSyntax `tactic) := do
 elab_rules : command
   | `($[$doc?]? declare_dispute $d:ident := $node using $set:ident $[pruned%$pr?]?
       $[rows $rows?]?
-      $[$defeatsDoc?]? defeats $defeats
+      $[$defeatsDoc?]? defeats $table
       $[$[$supportsDoc?]? supports $supports?]?
       $[$[$partOfDoc?]? partOf $partOf?]?
       $[$[$mapDoc?]? map $map?]?) => do
+    -- The defeat table: every pair, written out, and the products as written.
+    let (defeats, written?) ← liftMacroM (readDefeatTable table)
     -- What the node function is over: the parties, and the claims.
     let (ιName, αName, parties, strengths, sounds, defeatPairs, supportPairs, partPairs) ←
         liftTermElabM do
@@ -299,7 +352,7 @@ elab_rules : command
         let e ← elabTermEnsuringType t pairTy
         synthesizeSyntheticMVarsNoPostponing
         tablePairs ι parties (← instantiateMVars e)
-      let defeatPairs ← read defeats
+      let defeatPairs := (← read defeats).toList.eraseDups.toArray
       let supportPairs ← match supports? with | some t => read t | none => pure #[]
       let partPairs ← match partOf? with | some t => read t | none => pure #[]
       return (ιName, αName, parties, strengths, sounds, defeatPairs, supportPairs, partPairs)
@@ -353,7 +406,7 @@ elab_rules : command
     let n := parties.size
     let docDef := defeatsDoc?.getD (docOf s!"**Who defeats whom**, all {n * n} pairs: the \
       listed pairs and no others. Every cell is checked by the kernel.")
-    let tableRef := clauseRef defeatsDoc? defeats
+    let tableRef := clauseRef defeatsDoc? table
     withRef tableRef do elabCommand (← `(command|
       /-- The defeat table, as the list of pairs it holds. -/
       def $(dot `defeatsTable) : List ($ι × $ι) := $defeats))
@@ -394,23 +447,32 @@ elab_rules : command
     -- products of two sets, and the pairs that run one way only, when that is
     -- shorter (`Pairs.compact`); otherwise the list. Either way the statement is
     -- checked against the list cell by cell.
-    match Pairs.compact defeatPairs.toList with
-    | some (prods, oneWay) =>
-      let set (ns : List Name) : Term :=
-        let xs : Array Term := ns.toArray.map fun c => ⟨(mkCIdent c).raw⟩
-        Unhygienic.run `(([$xs,*] : List $ι))
-      let prodTerms : List Term := prods.map fun (as, bs) =>
-        Unhygienic.run `(($(set as) ×ˢ $(set bs) : List ($ι × $ι)))
-      let both : Term ← match prodTerms with
-        | [] => `(([] : List ($ι × $ι)))
-        | t :: ts => ts.foldlM (fun acc u => `($acc ++ $u)) t
-      let owTerms : Array Term ← oneWay.toArray.mapM fun (a, b) =>
-        `(($(mkCIdent a), $(mkCIdent b)))
+    -- When the source wrote the table compactly, its products and one-way pairs
+    -- as written; otherwise those `Pairs.compact` finds, when they are shorter.
+    let join (ts : List Term) : CommandElabM Term := match ts with
+      | [] => `(([] : List ($ι × $ι)))
+      | t :: ts => ts.foldlM (fun acc u => `($acc ++ $u)) t
+    let stmt? : Option (Term × Term) ← match written? with
+      | some (prods, ow) => do
+        let ts ← prods.toList.mapM fun (a, b) => `((($a : List $ι) ×ˢ ($b : List $ι)))
+        pure (some (← join ts, ow))
+      | none => match Pairs.compact defeatPairs.toList with
+        | some (prods, oneWay) => do
+          let set (ns : List Name) : CommandElabM Term := do
+            let xs : Array Term := ns.toArray.map fun c => ⟨(mkCIdent c).raw⟩
+            `(([$xs,*] : List $ι))
+          let ts ← prods.mapM fun (as, bs) => do `(($(← set as) ×ˢ $(← set bs)))
+          let owTerms : Array Term ← oneWay.toArray.mapM fun (a, b) =>
+            `(($(mkCIdent a), $(mkCIdent b)))
+          pure (some (← join ts, ← `([$owTerms,*])))
+        | none => pure none
+    match stmt? with
+    | some (both, ow) =>
       withRef tableRef do elabCommand (← `(command|
         $docDef:docComment
         theorem $(name "_defeats") :
             ∀ i j, $(d).defeats i j ↔
-              Pairs.holds ($both : List ($ι × $ι)) ([$owTerms,*] : List ($ι × $ι)) i j := by
+              Pairs.holds ($both : List ($ι × $ι)) ($ow : List ($ι × $ι)) i j := by
           intro i j
           rw [$(name "_defeats_list"):ident]
           cases i <;> cases j <;> decide))
@@ -420,11 +482,11 @@ elab_rules : command
         theorem $(name "_defeats") :
             ∀ i j, $(d).defeats i j ↔ (i, j) ∈ ($defeats : List ($ι × $ι)) :=
           $(name "_defeats_list")))
-    withRef (clauseRef defeatsDoc? defeats) do elabCommand (← `(command|
+    withRef (clauseRef defeatsDoc? table) do elabCommand (← `(command|
       /-- The defeat table as the solver form computes it, by a match on the two
       parties. -/
       def $(dot `defeatsFn) : $ι → $ι → Bool := $(← liftMacroM (boolTable defeatPairs))))
-    withRef (clauseRef defeatsDoc? defeats) do elabCommand (← `(command|
+    withRef (clauseRef defeatsDoc? table) do elabCommand (← `(command|
       /-- The dispute in the form the verdict solver computes with. -/
       def $(dot `finite) : Solver.Finite $(d).defeats where
         parties := [$ctorTerms,*]
@@ -446,7 +508,7 @@ elab_rules : command
         and no others"}, in all {n * n} pairs. Every cell is checked by the kernel.")
       let supportsRef := match supports? with
         | some t => clauseRef (supportsDoc?.bind id) t
-        | none => defeats.raw
+        | none => table.raw
       if isEmptyList supports then
         withRef supportsRef do elabCommand (← `(command|
           $supportsDoc:docComment

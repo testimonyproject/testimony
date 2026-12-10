@@ -888,7 +888,7 @@ does not build:
 /-- The dispute over the procession. -/
 declare_dispute processionDispute := partyNode using trinityDefs
   /-- **Who defeats whom**: one standoff, and nothing else. -/
-  defeats [(.western, .eastern), (.eastern, .western)]
+  defeats both [.western] × [.eastern]
   /-- **Nothing supports anything.** -/
   supports []
   /-- **LST's case is part of both the others'.** -/
@@ -902,6 +902,14 @@ declare_verdict westernWithTheTexts for processionDispute :
   /-- **The Western position can be defended.** -/
   proves @[headline] western_defensible
 ```
+
+A defeat table is written as the pairs that run both ways and those that run one
+way. `both [.a, .b] × [.x, .y]` says that each of `a` and `b` meets each of `x`
+and `y`, in both directions: eight defeats, written as the two sides they are.
+Products are separated by commas, and `oneWay [(.c, .a)]` follows with the
+defeats that are not returned. The page states the table in the same form, and
+the kernel checks it against every cell. A table with no returned defeat is
+written as a list of pairs.
 
 A part-of table lists only the pairs besides each party's own, since every case
 is part of itself. Each generated declaration sits where its clause is written,

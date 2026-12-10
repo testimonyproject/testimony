@@ -53,6 +53,12 @@ Use `declare_dispute` (`Testimony/Logic/Declare.lean`): the party enumeration, e
 package, the unfold set, and three tables (defeats, supports, part-of) as lists of pairs, plus
 the map. Every cell is decided and checked by the kernel, so a wrong pair does not build.
 
+Write a defeat table with any pair that runs both ways compactly: `both A × B, C × D`, each
+member of the list `A` meeting each member of `B` in both directions, then `oneWay [(i, j), …]`
+for the defeats that are not returned. That is the statement the page gives the reader
+(`D_defeats`), so group the parties as the argument does: the two sides of a question, not
+whatever covers the most pairs. A table with no returned defeat stays a list.
+
 Do not guess the table. Write the defeats you expect, build, and read the error: it names the
 cell and what the engine found. Then change the table, never the encoding. For a large table use
 `rows N` and `pruned`, as sola fide does.

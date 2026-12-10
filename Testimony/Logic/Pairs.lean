@@ -16,8 +16,9 @@ Confession, the *Apology*, Barnes and Zwingli, both ways.
 `Pairs.holds both oneWay i j` says that: `(i, j)` or `(j, i)` is in `both`,
 which is written as products `A ×ˢ B` (every member of A paired with every
 member of B), or `(i, j)` is one of the pairs that run one way only.
-`declare_dispute` states its defeat table in this form, found from the list it
-is given by `Pairs.compact`, and the kernel checks every cell of it.
+`declare_dispute` states its defeat table in this form: as its source writes it,
+with `both A × B, … oneWay [...]`, or, from a list, as `Pairs.compact` finds it.
+Either way the kernel checks every cell of it.
 -/
 
 namespace Testimony.Logic.Pairs
