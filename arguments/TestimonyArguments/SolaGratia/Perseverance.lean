@@ -1286,10 +1286,7 @@ declare_dispute perseveranceDispute := perseveranceNode using solaGratiaDefs
   because Westminster defeats each of them. Every cell is checked by the
   kernel. -/
   defeats
-    [ (.reformed, .augustinian), (.reformed, .trent), (.reformed, .lutheran)
-    , (.reformed, .wesleyan)
-    , (.augustinian, .reformed), (.trent, .reformed), (.lutheran, .reformed)
-    , (.wesleyan, .reformed) ]
+    both [.reformed] × [.augustinian, .trent, .lutheran, .wesleyan]
 
 /-- How far the dispute is settled before any choice. Nothing attacks the
 Remonstrance; every other party has a defeater that the Remonstrance does not
