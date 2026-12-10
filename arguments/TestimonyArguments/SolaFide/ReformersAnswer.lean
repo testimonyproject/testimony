@@ -471,7 +471,7 @@ later. Where a
 turn answers an earlier one it defeats it and is not defeated by it; where it
 meets one, the two defeat each other, as the solver computes from their
 premises. -/
-declare_bundle reformersAnswerExchange in reformersAnswerDispute.finite where
+declare_bundle reformersAnswerExchange in reformersAnswerDispute.finite dated where
   /-- The council: justification is "not remission of sins merely, but also the
   sanctification and renewal of the inward man" (ch. 7), and the justified "are
   still further justified" (ch. 10). -/

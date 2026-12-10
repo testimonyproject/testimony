@@ -124,10 +124,16 @@ Tables can be drawn from existing work, and should be:
   out, beside the horns;
 - **from a `Because`**: the crux and the core of the rival are columns; the rows where the core
   holds are struck by the crux.
-- **from several positions over the same terms**: each position is its own set of tests. Which
-  positions can hold together, and at which row they part, is a question for every argument, so
-  it is answered by a library feature, built with `building-a-core-feature`, not by a table
-  drawn by hand in one argument.
+- **from several positions over the same terms**: each position is its own set of tests, and the
+  positions go into one `PositionTable` (`Testimony/Logic/Positions.lean`) rather than a table
+  drawn by hand for each. State the theorem that the table settles (`PositionTable.Settles`,
+  `decide +kernel`): how each pair stands (the same, narrower, wider, overlapping or apart) and
+  the rows where they part. Where a reader asks whether a group of positions can agree at all,
+  name the row they share (`CommonGround`) or prove there is none (`NoCommonGround`). Set it on
+  the page with `Item.standings`, and run `#check_standings` over the argument, which refuses a
+  table no theorem settles. The prose names the rows each pair parts at, as in section 5; sola
+  fide's chapter "Where the positions part, row by row" (`SolaFide/WhereTheyPart.lean`) is the
+  worked example.
 
 When the terms are claims of an argument, give each term its meaning first (`encoding-meanings`),
 so the table's columns are the claims the rest of the library reads.

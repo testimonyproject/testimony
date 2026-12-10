@@ -8,6 +8,7 @@ import TestimonyArguments.Checks.SolaScriptura
 import TestimonyArguments.Checks.SpiritBaptism
 import TestimonyArguments.Checks.Trinity
 import TestimonyArguments.Meanings
+import TestimonyArguments.Articles.Gregory594
 import TestimonyArguments.Articles.Howell2003
 import Testimony.Checks.Citations
 import Testimony.Checks.Covered

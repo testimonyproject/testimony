@@ -170,9 +170,10 @@ inductive Claim
   /-- John 3:16–18, 3:36, 5:24 and 20:31 — eternal life, and passing out of
   judgement, through believing in the Son. -/
   | johnLifeThroughBelieving
-  /-- John 3:36 — "Whoever believes in the Son has eternal life; whoever does not obey
-  the Son shall not see life, but the wrath of God remains on him." The opposite
-  of believing is put, in Greek, as not obeying (ὁ ἀπειθῶν, "rejects"). Every reader here
+  /-- John 3:36 — "The one who believes in the Son has eternal life. The one who
+  rejects the Son will not see life, but God's wrath remains on him." The opposite
+  of believing is put, in Greek, as not obeying (ὁ ἀπειθῶν, "rejects" in the NET,
+  "does not obey" in the LSB). Every reader here
   grants the wording. -/
   | john3_36WhoeverDoesNotObey
   /-- The obedience John 3:36 sets beside believing, and the doing of the
@@ -220,8 +221,9 @@ inductive Claim
   | dikaioIsForensic
   /-- Paul has words of his own for renewal: "renewal" (ἀνακαίνωσις ("renewing"); Titus 3:5,
   Romans 12:2) and "sanctification" (ἁγιασμός; Romans 6:19, 22). He sets them
-  beside "justify" and not inside it: "the washing of regeneration and renewal
-  of the Holy Spirit … so that being justified by his grace" (Titus 3:5–7); "you
+  beside "justify" and not inside it: "the washing of the new birth and the
+  renewing of the Holy Spirit … since we have been justified by his grace" (Titus
+  3:5–7); "you
   were washed, you were sanctified, you were justified" (1 Corinthians 6:11). -/
   | paulNamesRenewalOtherwise
   /-- A word adds to a passage the least meaning its context requires. One use of it
@@ -247,14 +249,23 @@ inductive Claim
   (*iustificare*) that way after him. This is a claim about what Augustine wrote
   and what the tradition received, not about what Paul meant. -/
   | augustineReadsJustifyAsMakeRighteous
+  /-- Aquinas, writing in the Latin West eight centuries after Augustine, takes
+  justification as a change in the one justified: "justification implies a
+  transmutation from the state of injustice to the aforesaid state of justice"
+  (*Summa theologiae* I–II q. 113 a. 1). So the Latin West read "justify"
+  (*iustificare*) as "make righteous", in words of its own and not only
+  Augustine's. A claim about what the tradition held, recorded from one of its
+  own teachers, not about what Paul meant. -/
+  | latinWestReadJustifyAsAChange
   /-- Romans 4:6–8 says that David speaks of the blessing of the one to whom God
   counts righteousness apart from works: "Blessed are those whose lawless deeds
   are forgiven, and whose sins are covered; blessed is the man against whom the
   Lord will not count his sin." -/
   | romans4_6_8
   /-- "Count" (λογίζομαι) in Romans 4:3–11 is the language of an account: to credit
-  something to someone. The wage "is not counted as a gift but as his due"
-  (4:4); the one who does not work has faith "counted as righteousness" (4:5). -/
+  something to someone. The worker's pay "is not credited due to grace but
+  due to obligation" (4:4); the one who does not work has faith "credited as
+  righteousness" (4:5). -/
   | logizomaiIsReckoning
   /-- In Romans 4:6–8 Paul explains "God counts righteousness apart from works" by
   the psalm he quotes: lawless deeds forgiven, sins covered, sin not counted. So
@@ -310,8 +321,8 @@ inductive Claim
   -- Baptism. Each sense of the word is its own atom — water, the Spirit, and
   -- "fire" — so that no argument can pass from one to another unnoticed.
   /-- **Water.** Christ commands baptism with water: "baptizing them in the name
-  of the Father and of the Son and of the Holy Spirit" (Matthew 28:19); "repent
-  and be baptized" (Acts 2:38). His ordinance, not a commandment of men. -/
+  of the Father and the Son and the Holy Spirit" (Matthew 28:19); "Repent, and
+  each one of you be baptized" (Acts 2:38). His ordinance, not a commandment of men. -/
   | baptismCommandedByChrist
   /-- Water baptism is the instrumental cause of justification: "the
   instrumental cause is the sacrament of baptism, which is the sacrament of
@@ -375,23 +386,25 @@ inductive Claim
   /-- The fire of Matthew 3:11 is purification: the Spirit takes away our
   pollution as fire purifies gold. -/
   | fireIsPurification
-  /-- The fire of Matthew 3:11 is Pentecost: "divided tongues as of fire" (Acts
-  2:3). -/
+  /-- The fire of Matthew 3:11 is Pentecost: "tongues spreading out like a fire"
+  (Acts 2:3). -/
   | fireIsPentecost
   -- James, and the increase of justification. See `SolaFide.James`.
-  /-- James 2:14–26 — faith that has no works cannot save (2:14); "faith by
-  itself, if it does not have works, is dead" (2:17); "faith apart from works is
+  /-- James 2:14–26 — faith that has no works cannot save (2:14); "faith, if
+  it does not have works, is dead being by itself" (2:17); "faith without works is
   dead" (2:26). What the text says. -/
   | james2FaithWithoutWorksIsDead
-  /-- James 2:21–25 — Abraham "justified by works when he offered up his son
-  Isaac" (Genesis 22), by which the Scripture (Genesis 15:6), spoken years before,
-  "was fulfilled" (2:23); Rahab "justified by works" when she received the
+  /-- James 2:21–25 — Abraham "justified by works when he offered Isaac his
+  son" (Genesis 22), by which the Scripture (Genesis 15:6), spoken years before,
+  was "fulfilled" (2:23); Rahab "justified by works" when she received the
   messengers (2:25). What the text says. -/
   | james2JustifiedByWorks
   /-- Outside Paul, "justify" (δικαιόω) declares, acquits or vindicates. The judges
-  "justify the righteous and condemn the wicked" (Deuteronomy 25:1). "Wisdom is
-  justified by her deeds" (Matthew 11:19, ESV; "deeds" translates ἔργα ("works"), the word
-  James uses for "works"): shown to be in the right by what she does. It does
+  "shall exonerate the innocent but condemn the guilty" (Deuteronomy 25:1), where
+  the Greek Old Testament has δικαιόω ("justify") for "exonerate". "Wisdom is
+  vindicated by her deeds" (Matthew 11:19; "vindicated" translates δικαιόω
+  ("justify"), and "deeds" translates ἔργα ("works"), the word James uses for
+  "works"): shown to be in the right by what she does. It does
   not mean making a person inwardly righteous. **The premise about the word, for
   James.** -/
   | dikaioIsDeclarativeOutsidePaul
@@ -468,9 +481,9 @@ inductive Claim
   increase of justification Trent quotes them for. -/
   | latinTextsConfirmedFromOriginals
   -- The Westminster Assembly's proof texts for works as fruit (XVI.2, XVI.5).
-  /-- Ephesians 2:10 — "we are his workmanship, created in Christ Jesus for good
-  works, which God prepared beforehand, that we should walk in them", following
-  "not a result of works, so that no one may boast" (2:9). -/
+  /-- Ephesians 2:10 — "we are his creative work, having been created in Christ Jesus
+  for good works that God prepared beforehand so we can do them", following "it
+  is not from works, so that no one can boast" (2:9). -/
   | ephesians2_10CreatedForGoodWorks
   /-- James 2:18, 22 — "I will show you my faith by my works"; "faith was active
   along with his works, and faith was completed by his works". -/
@@ -545,7 +558,7 @@ inductive Claim
   deeds already performed" (Weinfeld). -/
   | grantRewardsPastLoyalty
   /-- The grant God made to Abraham rewarded his obedience: "because you have
-  obeyed my voice" (Genesis 22:18; 26:5). **Weinfeld's reading of Abraham's
+  obeyed me" (Genesis 22:18; 26:5). **Weinfeld's reading of Abraham's
   covenant.** -/
   | abrahamsGrantRewardsHisObedience
   /-- The righteousness counted to Abraham at Genesis 15:6 was credited for his
@@ -709,7 +722,8 @@ inductive Claim
   before faith earns it. -/
   | justifiedByFaithWithoutPriorWorks
   /-- Galatians 5:6 says that in Christ Jesus neither circumcision nor
-  uncircumcision counts for anything, "but only faith working through love". -/
+  uncircumcision carries any weight, "the only thing that matters is faith working through
+  love". -/
   | galatians5_6FaithWorkingThroughLove
   /-- Romans 11:6 says that if the remnant is chosen by grace, "it is no longer on
   the basis of works; otherwise grace would no longer be grace". -/
@@ -792,6 +806,22 @@ inductive Claim
   judgment "must be believed", and he set it among accounts of souls seen and
   heard after death. -/
   | gregoryTaughtItFromVisions
+  /-- In whatever state a person leaves this life, in that state he is presented in
+  judgment before God, as the texts on the day of salvation and the grave say
+  (John 12:35; Isaiah 49:8 with 2 Corinthians 6:2; Ecclesiastes 9:10). The rule
+  Gregory states before his exception. -/
+  | stateAtDeathIsTheStateAtJudgment
+  /-- Only little and very small sins are cleansed after death, such as daily idle
+  talk and immoderate laughter, and not the greater sins. Gregory's limit. -/
+  | onlyLightSinsArePurgedAfterDeath
+  /-- None is cleansed after death, even of the least sins, unless in his lifetime
+  he deserved by good works to find that favour there. Gregory's condition. -/
+  | purgingAfterDeathWasMeritedInLife
+  /-- Gregory the Great held that "before the day of judgment there is a Purgatory
+  fire for certain small sins" (*Dialogues* IV.39): what Gregory held, in his own
+  words, so that a line which attributes the view to him can be checked against
+  it. -/
+  | gregoryHeldAFireBeforeJudgment
   /-- The doctrine of purgatory belongs to the church's faith from the beginning,
   held at first in vaguer forms and stated more fully as time went on. -/
   | purgatoryIsAncientTeaching

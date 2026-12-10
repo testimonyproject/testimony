@@ -173,6 +173,15 @@ An argument's catalogue entry can carry an abstract, a paragraph for a reader
 with little time, set under the title of its own document and under its heading
 in the book.
 
+An argument still open for review is marked as a draft (`draft := true` on its
+catalogue entry), and so can one chapter of an argument that is otherwise
+finished (`draft := true` on the chapter). A draft is built and checked like any
+other argument and goes on the site, so a reader can be sent to it. Its page,
+and its section of the PDF, open with a notice that its results follow from its
+claims as they now stand, but that those claims, their sources and their ratings
+may still change. The summary, the roadmap and the maturity page put "(draft)"
+after its title. Take the mark off when the review is done.
+
 ### An argument set as chapters
 
 A long argument reads better as a book than as one page. Its catalogue entry

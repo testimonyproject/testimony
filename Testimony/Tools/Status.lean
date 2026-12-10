@@ -136,7 +136,7 @@ def renderSection (headlines : List Headline) (a : Argument) : String :=
     let mark := if h.proposed then " ⚗" else ""
     "| `" ++ cell h.name ++ "`" ++ mark ++ " | `" ++ cell h.statement ++ "` | "
       ++ cell h.summary ++ " |\n"
-  "### [" ++ a.title ++ "](./arguments/" ++ a.slug ++ ".md)\n\n" ++
+  "### [" ++ draftTitle a.title a.draft ++ "](./arguments/" ++ a.slug ++ ".md)\n\n" ++
   "| Result | Statement | What it claims |\n|---|---|---|\n" ++
   String.join rows ++ "\n"
 

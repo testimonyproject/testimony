@@ -238,6 +238,85 @@ def position (n k : Nat) : Float × Float :=
   let θ := 3.141592653589793 / 2 - 2 * 3.141592653589793 * k.toFloat / n.toFloat
   (Float.cos θ, Float.sin θ)
 
+/-- A party's name broken at spaces into lines of at most `width` characters, so
+that it fits in the box both renderings draw for it; a word longer than `width`
+has a line to itself. -/
+def wrap (s : String) (width : Nat) : List String :=
+  let words := (s.splitOn " ").filter (!·.isEmpty)
+  let (lines, last) := words.foldl (init := (([] : List String), "")) fun (acc, cur) w =>
+    if cur.isEmpty then (acc, w)
+    else if cur.length + 1 + w.length ≤ width then (acc, cur ++ " " ++ w)
+    else (acc ++ [cur], w)
+  if last.isEmpty then lines else lines ++ [last]
+
+/-- What a party's box in the drawing says: its number, which the tables below
+the drawing use, then its name. -/
+def label (g : Graph) (k : Nat) : String :=
+  toString (k + 1) ++ ". " ++ g.nodes.getD k ""
+
+/-- The most characters a line of a party's box holds. -/
+def boxChars : Nat := 20
+
+/-- A party's box as both renderings draw it, measured in line heights: its
+lines, its centre (`y` up) and half its width and height. A character is taken
+as half a line height wide, which errs wide for the fonts both renderings use. -/
+structure Box where
+  /-- The label, a line at a time. -/
+  lines : List String
+  /-- The centre, across. -/
+  x : Float
+  /-- The centre, up. -/
+  y : Float
+  /-- Half the width. -/
+  hw : Float
+  /-- Half the height. -/
+  hh : Float
+
+/-- Whether two boxes come closer than `gap` line heights, across and up at once. -/
+def Box.crowds (gap : Float) (a b : Box) : Bool :=
+  (a.x - b.x).abs < a.hw + b.hw + gap && (a.y - b.y).abs < a.hh + b.hh + gap
+
+/-- Every party's box, set clockwise from the top on an ellipse `s` line heights
+tall and a fifth wider than that. -/
+def placed (g : Graph) (s : Float) : List Box :=
+  let n := g.nodes.length
+  (List.range n).map fun k =>
+    let ls := wrap (g.label k) boxChars
+    let (x, y) := position n k
+    let widest := (ls.map String.length).foldl max 0
+    { lines := ls, x := 1.2 * s * x, y := s * y
+      hw := widest.toFloat * 0.25 + 0.5, hh := ls.length.toFloat * 0.5 + 0.3 }
+
+/-- Whether no two boxes come within a line height of each other, so that an
+arrow can pass between any two. -/
+def clear (bs : List Box) : Bool :=
+  bs.zipIdx.all fun (a, i) => bs.zipIdx.all fun (b, j) => i ≥ j || !a.crowds 1 b
+
+/-- The boxes on the smallest ellipse, from `s` up in steps of four in a hundred,
+on which they are `clear`; `fuel` steps at most. -/
+def grow (g : Graph) : Nat → Float → List Box
+  | 0, s => g.placed s
+  | fuel + 1, s => if clear (g.placed s) then g.placed s else grow g fuel (s * 1.04)
+
+/-- Every party's box, set clockwise from the top on an ellipse a fifth wider
+than it is tall, the ellipse grown until no two boxes come within a line height
+of each other, so that an arrow can pass between any two. -/
+def layout (g : Graph) : List Box := g.grow 200 2
+
+/-- The smallest rectangle holding every box: least across, least up, most
+across, most up. -/
+def bounds (bs : List Box) : Float × Float × Float × Float :=
+  bs.foldl (fun (x0, y0, x1, y1) b =>
+    (min x0 (b.x - b.hw), min y0 (b.y - b.hh), max x1 (b.x + b.hw), max y1 (b.y + b.hh)))
+    (0, 0, 0, 0)
+
+/-- How far from a box's centre, along the unit direction `(ux, uy)`, its edge
+lies: where an arrow leaving or reaching it starts or stops. -/
+def Box.reach (b : Box) (ux uy : Float) : Float :=
+  let across := if ux.abs < 1e-6 then 1e9 else b.hw / ux.abs
+  let up := if uy.abs < 1e-6 then 1e9 else b.hh / uy.abs
+  min across up
+
 /-- A dispute with no edge to draw, said in words: its positions, named by
 `name`, stand apart. Both renderings print this in place of an empty picture
 and an empty table. -/
@@ -286,7 +365,57 @@ def conflicted (g : Graph) : Nat :=
     | .support true => true
     | _ => false).length
 
+/-- What one cell of the grid shows: the marks for every edge from party `i` to
+party `j`, in a fixed order. `✗` defeats; `+` supports; `⊂` is part of; `→` an
+attack derived through support or parts that is not itself a defeat (a derived
+attack that is already a defeat shows only as `✗`). Empty if there is none. -/
+def marks (g : Graph) (i j : Nat) : List String :=
+  let ks := (g.edges.filter fun (a, b, _) => a == i && b == j).map (·.2.2)
+  let has (p : EdgeKind → Bool) := ks.any p
+  (if has (fun | .defeat => true | _ => false) then ["✗"] else []) ++
+  (if has (fun | .support _ => true | _ => false) then ["+"] else []) ++
+  (if has (fun | .partOf => true | _ => false) then ["⊂"] else []) ++
+  (if has (fun
+      | .supportedAttack false | .secondaryAttack false | .partAttack false => true
+      | _ => false) then ["→"] else [])
+
+/-- The grid's key, in words, shared by both renderings. -/
+def gridKey : String :=
+  "Read along a row: what the position named on the left does to the position " ++
+  "numbered at the top. ✗ defeats it; + supports it; ⊂ is part of its case; " ++
+  "→ attacks it through a party it supports or is part of, without defeating it."
+
 end Graph
+
+#guard Graph.wrap "The treasury of merits (Clement VI, Unigenitus)" 20 ==
+  ["The treasury of", "merits (Clement VI,", "Unigenitus)"]
+#guard Graph.wrap "" 24 == []
+#guard Graph.wrap "Supercalifragilistic short" 5 == ["Supercalifragilistic", "short"]
+#guard Graph.label ⟨["Gregory", "Leo"], []⟩ 1 == "2. Leo"
+-- Seventeen long names, the most a dispute has yet: no two boxes even touch.
+#guard
+  let g : Graph := ⟨(List.range 17).map fun _ =>
+    "Trent, against 'not by works', read as what Paul's word means, with roads", []⟩
+  let bs := Graph.layout g
+  bs.length == 17 && bs.zipIdx.all fun (a, i) => bs.zipIdx.all fun (b, j) =>
+    i ≥ j || !a.crowds 0 b
+
+/-- A dilemma's grid: the positions its readings are set against, in the order
+the first reading meets them, so each column is one position. -/
+def Dilemma.positions (d : Dilemma α) : List String :=
+  (d.horns.flatMap fun h => h.fates.map (·.against)).eraseDups
+
+/-- A dilemma grid's key, in words, shared by both renderings. -/
+def Dilemma.gridKey : String :=
+  "✗ falls: the reading cannot be held against that position, and where it breaks " ++
+  "is set out below. ✓ stands: the position does not reach it. A blank cell: the " ++
+  "reading is not set against that position."
+
+/-- Whether reading `h` falls against position `p`: `some true` if it cannot be
+held against it, `some false` if it is not reached, `none` if it is not set
+against `p`. -/
+def DilemmaHorn.fallsAgainst (h : DilemmaHorn α) (p : String) : Option Bool :=
+  (h.fates.find? (·.against == p)).map (·.falls.isSome)
 
 /-- One turn of an exchange, as a page shows it: the data of a bundle's `Turn`
 (`Testimony.Logic.Bundle`), in words. -/
@@ -665,6 +794,9 @@ inductive Item (α : Type)
   /-- A claim refuted by what a text reads: the claim, what the text reads, and
   its citation. -/
   | refutation (decl doc : String) (claim : α) (reads : String) (reading : Source)
+  /-- A rebuttal (`Testimony.Semantics.Rebuttal`): the reading it answers, who reads it so,
+  the claim given as the reason if the reason is a claim, and the reason in words. -/
+  | rebuttal (decl doc readBy : String) (reading : α) (reason : Option α) (why : String)
   /-- Words of the Greek New Testament: where they stand, and the words. -/
   | greek (decl doc : String) (place : String) (words : List String)
   /-- A source that takes its rating where it is used (`Confidence → Source`):
@@ -738,6 +870,7 @@ def atoms [DecidableEq α] : Item α → List α
   | .package _ _ pkg => pkg.atoms
   | .fromLine _ _ _ pkg => pkg.atoms
   | .refutation _ _ a _ _ => [a]
+  | .rebuttal _ _ _ a r _ => a :: r.toList
   | .dilemmaReading _ _ _ φ _ => atomsOf φ
   | .contested _ _ _ _ φ => atomsOf φ
   | .result _ _ st _ => st.atoms

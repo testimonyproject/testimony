@@ -35,18 +35,31 @@ declare_bundle meetingLength in finite where
 theorem meetingLength_turns :
     meetingLength.turns.map (·.relation) = [.enters, .answers .clock] := rfl
 
-/-! **A turn with no date, and not marked as the library's own proposal**: the
-build refuses it, since nothing places it in the story. -/
+/-- **A turn with no date is allowed**: dating orders the turns that have it, and
+a bundle need not date any. The clock's turn has no date, and the bundle builds. -/
+declare_bundle anUndatedTurn in finite where
+  /-- The clock says two hours. -/
+  turn Party.clock
+  /-- The minutes answer it. -/
+  turn Party.minutes answers Party.clock proposed
+
+/-- The undated turn enters the exchange where it is written. -/
+theorem anUndatedTurn_turns :
+    anUndatedTurn.turns.map (·.relation) = [.enters, .answers .clock] := rfl
+
+/-! **A bundle declared `dated`, with a turn that has no date and is not marked as
+the library's own proposal**: the build refuses it, since the bundle asked that every
+turn be placed in the story and nothing places this one. -/
 
 /--
-error: declare_bundle: a turn names no work it comes from and is not marked `proposed`.
-An undated turn cannot be placed in the story, so the exchange could be told in any order:
-name the work the turn's position cites (`from w`), the work that tells it
-(`telling w`), or say `proposed` for the library's own.
+error: declare_bundle: the bundle is declared `dated`, and a turn names no work it comes from
+and is not marked `proposed`. An undated turn cannot be placed in the story, so the
+exchange could be told in any order: name the work the turn's position cites (`from w`),
+the work that tells it (`telling w`), or say `proposed` for the library's own.
 -/
 #guard_msgs in
 /-- The minutes answer the clock, but the clock's turn has no date. -/
-declare_bundle anUndatedTurn in finite where
+declare_bundle anUndatedTurnInADatedBundle in finite dated where
   /-- The clock says two hours. -/
   turn Party.clock
   /-- The minutes answer it. -/

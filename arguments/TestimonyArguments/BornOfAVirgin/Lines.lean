@@ -14,8 +14,8 @@ reply, then what the strands show together.
 
 The first strand is the one Matthew draws:
 
-> "Behold, the virgin shall conceive and bear a son, and shall call his name
-> Immanuel." (Isaiah 7:14)
+> "Look, this young woman is about to conceive and will give birth to a son.
+> You, young woman, will name him Immanuel." (Isaiah 7:14)
 
 It reads the verse as foretelling a virgin birth, and it needs the word for the
 woman, עַלְמָה ("virgin" or "young woman") (*almah*), to mean a virgin (`almahMeansVirgin`). That is
@@ -80,11 +80,11 @@ Rebekah's (24:60). The chapters "Does Genesis 3:15 rule out a human father?" and
 ### Micah 5:2–3
 
 The third strand reads the prophecy of the ruler from Bethlehem. Israel will be
-given up "until the time when she who is in labour has given birth" (Micah
-5:3), and the strand takes that as naming a mother and no father for the coming
-ruler. The objection is immediate, and it is encoded as the rival: this is an
-argument from silence, and an oracle about a woman in labour has no occasion to
-mention a father.
+given up "until the time when the woman in labor gives birth" (Micah 5:3), and
+the strand takes that as naming a mother and no father for the coming ruler. The
+objection is immediate, and it is encoded as the rival: this is an argument from
+silence, and an oracle about a woman in labour has no occasion to mention a
+father.
 
 ### Isaiah 2–12
 
@@ -101,11 +101,12 @@ historical setting fixes its sense rejects it outright.
 
 The referential reply answers the dispute over the word without entering it.
 *Almah* need not *mean* "virgin" for Mary to *be* an *almah*. Genesis shows the
-two words can name one woman: Rebekah is an עַלְמָה ("virgin" or "young woman") at 24:43, and at
-24:16 a virgin (בְּתוּלָה) "whom no man had known". Mary was a betrothed young woman of
-marriageable age who conceived as a virgin, so she answers Isaiah's description
-on anyone's dictionary, and Matthew's claim never required the sense the
-objection demands (`semantic_establishes`).
+two words can name one woman: Rebekah is an עַלְמָה ("virgin" or "young woman")
+at 24:43, and at 24:16 a virgin (בְּתוּלָה), and "no man had ever been
+physically intimate with her" (וְאִישׁ לֹא יְדָעָהּ, "no man had known her").
+Mary was a betrothed young woman of marriageable age who conceived as a virgin,
+so she answers Isaiah's description on anyone's dictionary, and Matthew's claim
+never required the sense the objection demands (`semantic_establishes`).
 
 The reply has a price. It is purely defensive: it takes away the objection and
 delivers nothing in its place, so the conclusion still has to come from one of
@@ -1029,11 +1030,12 @@ def matthewReadingSource (c : Confidence) : Source :=
   , confidence := c }
 
 /-- **Scripture interprets Scripture: Matthew's quotation.** The Gospel quotes
-the Greek of Isaiah 7:14, ἡ παρθένος ("the virgin"), of Mary, who conceived "before they came
-together" (1:18) and whom Joseph "knew not until she had borne a son" (1:25). If
-Scripture is its own interpreter — "The infallible rule of interpretation of
-Scripture is the Scripture itself" (Westminster I.ix) — the word in the text
-Matthew quotes has the sense he gives it. Its grounds are Scripture alone.
+the Greek of Isaiah 7:14, ἡ παρθένος ("the virgin"), of Mary, who conceived
+"before they came together" (1:18) and of whom Matthew says Joseph "did not have
+marital relations with her until she gave birth to a son" (1:25). If Scripture
+is its own interpreter — "The infallible rule of interpretation of Scripture is
+the Scripture itself" (Westminster I.ix) — the word in the text Matthew quotes
+has the sense he gives it. Its grounds are Scripture alone.
 
 Like the case from the laws, it concludes that a passage of the Septuagint uses
 the word in the sense "virgin", and so, by what a usage is, that the sense was

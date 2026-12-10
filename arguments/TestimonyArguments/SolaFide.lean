@@ -11,6 +11,7 @@ import TestimonyArguments.SolaFide.Hearings
 import TestimonyArguments.SolaFide.BeforeTrent
 import TestimonyArguments.SolaFide.WhatForgivenessLeft
 import TestimonyArguments.SolaFide.FaithAndCharity
+import TestimonyArguments.SolaFide.Rebuttals
 import TestimonyArguments.SolaFide.Reformation
 import TestimonyArguments.SolaFide.TrentAnswers
 import TestimonyArguments.SolaFide.ReformersAnswer
@@ -28,8 +29,9 @@ import TestimonyArguments.SolaFide.Burdens
 /-!
 # TestimonyArguments.SolaFide — justified by grace, through faith, not by works
 
-> "By grace you have been saved through faith. And this is not your own doing;
-> it is the gift of God, not a result of works" (Ephesians 2:8–9).
+> "For by grace you are saved through faith, and this is not from yourselves, it
+> is the gift of God; it is not from works, so that no one can boast"
+> (Ephesians 2:8–9).
 
 The Reformers summed up verses like this one in two Latin words, *sola fide*:
 by faith alone. Rome answered at the Council of Trent, in its decree on
@@ -53,10 +55,13 @@ the scholars cited. The checking adds something narrower, and harder to come by
 in a debate this old: if you grant these premises, this conclusion follows; if
 you deny that one, here is what you lose and what you keep.
 
-Scripture is quoted from the English Standard Version (ESV), except where a
-quotation is marked (NET), for the NET Bible. Where a Greek or Hebrew word
-matters, it is given in brackets after the English. Four words recur
-throughout:
+Scripture is quoted from the NET Bible (NET), except where a quotation is
+marked otherwise or stands inside a quotation from an older writer, who used
+the English or Latin Bible of his day. Where a Greek or Hebrew word matters, it
+is given in brackets after the English. The NET often renders Paul's word for
+"justify", δικαιόω, as "declare righteous". That is one side's reading of the
+word, the one these chapters weigh, so wherever the NET's English takes a side
+the Greek word is given beside it. Four words recur throughout:
 
 - A **premise** is something a position takes as given: a verse, or a claim
   about what a word in it means.
@@ -98,14 +103,15 @@ thing only: *through faith*.
 
 The Reformed case reaches "through faith" by four routes, called *strands*:
 
-- **Paul**, answering the teachers in Galatia: "a person is not justified by
-  works of the law but through faith in Jesus Christ" (Galatians 2:16).
+- **Paul**, answering the teachers in Galatia: "we have come to believe in
+  Christ Jesus, so that we may be justified … and not by the works of the
+  law" (Galatians 2:16).
 - **Jesus, in Luke**, to the woman who anointed His feet: "your faith has saved
   you; go in peace" (Luke 7:50).
-- **Peter, in Acts**, at the Jerusalem council: "we believe that we will be
-  saved through the grace of the Lord Jesus, just as they will" (Acts 15:11).
-- **Jesus, in John**: "this is the work of God, that you believe in him whom he
-  has sent" (John 6:29).
+- **Peter, in Acts**, at the Jerusalem council: "we believe that we are saved
+  through the grace of the Lord Jesus, in the same way as they are" (Acts 15:11).
+- **Jesus, in John**: "This is the deed God requires (τὸ ἔργον τοῦ θεοῦ, "the
+  work of God")—to believe in the one whom he sent" (John 6:29).
 
 Each rests on its own texts and on a reading of them that the conclusion needs.
 For Paul, Peter and John that reading is one a scholar cited here denies; for
@@ -241,7 +247,7 @@ chapter.
   neither is Luke's "faith suffices". Campbell, Sanders and Dunn, Jervell, and
   Aquinas each still stand against one strand, and Chrysostom against all four
   ("Weighing the positions").
-- **What does Jesus Himself say?** The tax collector "went down to his house
+- **What does Jesus Himself say?** The tax collector "went down to his home
   justified" (Luke 18:14). Trent's case is consistent with every word of the
   parable, and meets it where it meets Luke 7:50. Matthew 7:21–23 and 19:16–22
   are each read both ways, and neither settles its question alone ("What Jesus'
@@ -258,8 +264,8 @@ chapter.
 - **What does "justified by works" mean in James?** The same kind of hearing,
   over James 2:24 and the two other texts Trent cites for the increase of
   justification ("James 2:24" and "Trent's two Latin texts").
-- **What does Genesis say about Abraham?** "He believed the LORD, and he counted
-  it to him as righteousness" (Genesis 15:6), and then God alone passes between
+- **What does Genesis say about Abraham?** "Abram believed the Lord, and the Lord
+  credited it as righteousness to him" (Genesis 15:6), and then God alone passes between
   the pieces of the covenant. Read so, Abraham was counted righteous with no work
   as a condition; read from his testing in Genesis 22, as 1 Maccabees reads it,
   he was not. The texts of Genesis alone do not decide ("Abraham, counted

@@ -214,15 +214,19 @@ ill. The saying follows "your sins are forgiven". Marshall's commentary on the
 Greek text says the same: the saying refers mainly to healing elsewhere in Luke,
 and is used here "in a case where physical healing is not involved". The rating
 is not `consensus`, because the same words mean "made you well" at Luke 8:48,
-17:19 and 18:42. One older lexicon, Thayer's, lists 7:50 with the healing uses
-without arguing it, and whether an unargued listing should lower the rating is
-an open question. A cited argument for the healing reading
-would attack Luke's case and lower the rating.
+17:19 and 18:42. One older lexicon, Thayer's, lists 7:50 among the verses where
+the word means "to make well, heal, restore to health", and adds that "others
+understand this as including spiritual healing" (*Greek-English Lexicon*, s.v.
+σῴζω, "save", sense 1 a). It gives no reason for the listing, and a listing
+without a reason does not lower a rating here: a rating moves only with a cited
+argument. An argument for the healing reading at 7:50 would attack Luke's case
+and lower the rating.
 
 ### An objection built in, not heard
 
-"Her sins, which are many, are
-forgiven—for she loved much" (7:47) is the verse a rival would use to make love,
+"Her sins, which were many, are
+forgiven, thus she loved much" (7:47), where the NET's "thus" renders ὅτι ("for"),
+is the verse a rival would use to make love,
 not faith, the reason she was forgiven. Luke's case does not leave that open. It
 carries, as a premise of its own, that her love is the evidence of her
 forgiveness and not its cause (`luke7_47LoveIsEvidence`), as the rest of the
@@ -1234,7 +1238,7 @@ it, and no meaning (`the_word_arguments_share_nothing_with_trent`), so told as
 replies to it they would change the subject, the fault called a red herring. The
 sentence after each turn, saying who defeats whom, is computed from the two
 positions' premises, whatever their dates. -/
-declare_bundle trentsDefinitionExchange in solaFideDispute.finite where
+declare_bundle trentsDefinitionExchange in solaFideDispute.finite dated where
   /-- The council defines justification as the renewal of the inward person, and
   holds that the renewal grows as the justified do good works (ch. 10). So good
   works increase justification (canon 24), and salvation is not apart from

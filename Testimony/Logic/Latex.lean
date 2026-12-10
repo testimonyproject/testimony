@@ -812,6 +812,20 @@ def refutationWords [DecidableEq α] (n : Numbering α) (a : α) (reads : String
      | none => "") ++
     ". What the text reads: " ++ escape reads ++ "." ++ sourceWords s
 
+/-- **A rebuttal, in words**: the reading it answers, who reads it so, and why it is wrong:
+the claim that rules it out, or the reason in words. -/
+def rebuttalWords [DecidableEq α] (n : Numbering α) (readBy : String) (a : α) (r : Option α)
+    (why : String) : String :=
+  let claimed (x : α) := match n.cite with
+    | some cite => claimWords n cite x false
+    | none => ""
+  "\\par\\smallskip\\noindent The reading answered: " ++ claimed a ++ ", read so by " ++
+    escape readBy ++ ". Why it is wrong: " ++
+    (match r with
+     | some x => "the claim " ++ claimed x ++ " rules it out"
+     | none => escape why) ++
+    ". The library checks, when it is built, that the reason rules the reading out.\n"
+
 /-- **A rule written as a table, in words**: a table with a column for each
 input and one for whether the rule allows the row. -/
 def truthTableWords (inputs : List String) (rowsOf : List (List Bool × Bool)) : String :=
@@ -1010,6 +1024,57 @@ def explanation [DecidableEq α] (n : Numbering α) (e : Page.Explanation α) : 
              "\\emph{" ++ confidence s.confidence ++ "}: " ++ source s)) ++ "\n") ++
   "\\end{itemize}\n\\end{itemize}\n"
 
+/-- **A dispute's grid**, as print sets it (`Markdown.graphGrid`): one row per
+position, its number in a column of its own beside its name, and one narrow
+column per position headed by its number. Each cell holds the marks of
+`Page.Graph.marks`, coloured as the site colours them. -/
+def graphGrid (g : Page.Graph) : String :=
+  let n := g.nodes.length
+  let mark (m : String) : String := match m with
+    | "✗" => "\\textcolor{tablebroken}{✗}"
+    | "+" => "\\textcolor{tablekept}{+}"
+    | "⊂" => "\\textcolor{blue!60!black}{\\(\\subset\\)}"
+    | _ => "\\textcolor{tablestruck}{\\(\\to\\)}"
+  let cell (i j : Nat) : String :=
+    if i == j then "\\textcolor{tablestruck}{---}" else
+    String.join ((Page.Graph.marks g i j).map mark)
+  let key := ((escape Page.Graph.gridKey).replace "⊂" "\\(\\subset\\)").replace "→"
+    "\\(\\to\\)"
+  "\\begin{center}\\small\n\\begin{longtable}{@{}r>{\\raggedright\\arraybackslash}" ++
+    "p{0.34\\textwidth}" ++ String.join ((List.range n).map fun _ => "c") ++ "@{}}\n" ++
+  "\\toprule\n\\multicolumn{2}{@{}l}{\\textbf{Position}} & " ++
+    " & ".intercalate ((List.range n).map fun j => "\\textbf{" ++ toString (j + 1) ++ "}") ++
+    " \\\\\n\\midrule\n\\endhead\n" ++
+  String.join ((List.range n).map fun i =>
+    "\\textbf{" ++ toString (i + 1) ++ "} & " ++ escape (g.nodes.getD i "") ++ " & " ++
+      " & ".intercalate ((List.range n).map (cell i)) ++ " \\\\\n") ++
+  "\\bottomrule\n\\end{longtable}\n\\end{center}\n" ++
+  "{\\footnotesize\\noindent " ++ key ++ "\\par}\n"
+
+/-- **A dilemma's grid**, as print sets it (`Markdown.dilemmaGrid`): one row per
+reading, one column per position the readings are set against; ✗ where the
+reading cannot be held against it, ✓ where the position does not reach it. -/
+def dilemmaGrid (d : Page.Dilemma α) : String :=
+  let ps := d.positions
+  let w := 0.6 / (Float.ofNat (max ps.length 1))
+  let width := toString ((w * 100).round / 100)
+  let cell (h : Page.DilemmaHorn α) (p : String) : String :=
+    match h.fallsAgainst p with
+    | some true => "\\textcolor{tablebroken}{✗ falls}"
+    | some false => "\\textcolor{tablekept}{✓ stands}"
+    | none => ""
+  "\\begin{center}\\small\n\\begin{tabular}{@{}r>{\\raggedright\\arraybackslash}" ++
+    "p{0.3\\textwidth}" ++ String.join (ps.map fun _ =>
+      ">{\\raggedright\\arraybackslash}p{" ++ width ++ "\\textwidth}") ++ "@{}}\n" ++
+  "\\toprule\n\\multicolumn{2}{@{}l}{\\textbf{Reading}} & " ++
+    " & ".intercalate (ps.map fun p => "\\textbf{Against " ++ escape p ++ "}") ++
+    " \\\\\n\\midrule\n" ++
+  String.join (d.horns.zipIdx.map fun (h, k) =>
+    "\\textbf{" ++ toString (k + 1) ++ "} & Read " ++ escape h.reading ++ " & " ++
+      " & ".intercalate (ps.map (cell h)) ++ " \\\\\n") ++
+  "\\bottomrule\n\\end{tabular}\n\\end{center}\n" ++
+  "{\\footnotesize\\noindent " ++ escape Page.Dilemma.gridKey ++ "\\par}\n\n"
+
 /-- Every reading of a rival's claim, answered: each horn with what the claim
 commits the rival to, who reads it that way, and what happens to it against
 each position. -/
@@ -1031,6 +1096,7 @@ def dilemma [DecidableEq α] (n : Numbering α) (d : Page.Dilemma α) : String :
     "} holds " ++ claim ++ ". It is read " ++ toString ways ++
     (if ways == 1 then " way" else " ways") ++
     " here, and each reading is checked; none can be left out.\n\n" ++
+  dilemmaGrid d ++
   String.join (d.horns.zipIdx.map fun (h, k) =>
     "\\paragraph{" ++ toString (k + 1) ++ ". Read " ++ escape h.reading ++
       ".} The claim commits \\emph{" ++ escape d.rival ++ "} to \\(" ++
@@ -1203,15 +1269,29 @@ def cm (x : Float) : String :=
   (if neg then "-" else "") ++ toString (n / 100) ++ "." ++
     (if n % 100 < 10 then "0" else "") ++ toString (n % 100)
 
-/-- A dispute's graph drawn in TikZ, on the same circle as the web page:
-defeats solid, supports dashed, each edge bent a little to its left. -/
+/-- A box's label for TikZ: its lines, broken where the layout broke them, the
+party's number in bold. -/
+def boxLabel (k : Nat) (b : Page.Graph.Box) : String :=
+  let num := toString (k + 1) ++ ". "
+  let first (l : String) : String :=
+    if l.startsWith num then
+      "\\textbf{" ++ toString (k + 1) ++ ".} " ++ escape (l.drop num.length).toString
+    else escape l
+  "\\\\".intercalate (b.lines.zipIdx.map fun (l, i) => if i == 0 then first l else escape l)
+
+/-- A dispute's graph drawn in TikZ, laid out as on the web page: each party a
+box with its number and name, defeats solid, supports dashed, each edge bent a
+little to its left. The boxes are drawn again over the edges, so that an arrow
+passing behind a box does not cross its words; the whole is shrunk to the width
+of the page if it is wider. -/
 def graphTikz (g : Page.Graph) : String :=
-  let n := g.nodes.length
-  let radius := 3.2
-  let node (k : Nat) : String :=
-    let (x, y) := Page.Graph.position n k
-    "\\node[draw,circle,minimum size=6mm,inner sep=0pt] (n" ++ toString k ++ ") at (" ++
-      cm (radius * x) ++ "," ++ cm (radius * y) ++ ") {" ++ toString (k + 1) ++ "};\n"
+  let unit := 0.34
+  let boxes := Page.Graph.layout g
+  let node (k : Nat) (b : Page.Graph.Box) : String :=
+    "\\node[draw,rounded corners=2pt,fill=white,align=center,font=\\footnotesize," ++
+      "inner sep=2pt] (n" ++ toString k ++ ") at (" ++ cm (unit * b.x) ++ "," ++
+      cm (unit * b.y) ++ ") {" ++ boxLabel k b ++ "};\n"
+  let nodes := String.join (boxes.zipIdx.map fun (b, k) => node k b)
   let edge (i j : Nat) (kind : Page.EdgeKind) : String :=
     let style := match kind with
       | .defeat => "->,red!70!black,thick"
@@ -1219,16 +1299,18 @@ def graphTikz (g : Page.Graph) : String :=
       | _ => "->,green!40!black,thick,dashed"
     "\\draw[" ++ style ++ "] (n" ++ toString i ++ ") to[bend left=10] (n" ++ toString j ++
       ");\n"
-  "\\begin{center}\n\\begin{tikzpicture}[>={Stealth[length=2mm]}]\n" ++
-  String.join ((List.range n).map node) ++
+  "\\begin{center}\n" ++
+  "\\begin{adjustbox}{max width=\\linewidth,max totalheight=0.8\\textheight}\n" ++
+  "\\begin{tikzpicture}[>={Stealth[length=2mm]}]\n" ++
+  nodes ++
   String.join (g.edges.filterMap fun (i, j, k) =>
     if Page.Graph.EdgeKind.drawn k then some (edge i j k) else none) ++
-  "\\end{tikzpicture}\n\\end{center}\n"
+  nodes ++
+  "\\end{tikzpicture}\n\\end{adjustbox}\n\\end{center}\n"
 
-/-- A dispute's graph: drawn, then its parties by number, then every edge in a
-table, then what the derived attacks and the conflicts come to. -/
+/-- A dispute's graph: drawn, then its parties in a grid (`graphGrid`), then
+what the derived attacks and the conflicts come to. -/
 def graph (g : Page.Graph) (defeatTable supportTable partTable : String) : String :=
-  let name (k : Nat) := "\\emph{" ++ escape (g.nodes.getD k "") ++ "}"
   let ref (t fallback : String) :=
     if t.isEmpty then fallback else "\\texttt{" ++ codeEscape t ++ "}"
   if g.edges.isEmpty then
@@ -1240,17 +1322,7 @@ def graph (g : Page.Graph) (defeatTable supportTable partTable : String) : Strin
   graphTikz g ++
   "\\noindent Solid: defeats. Dashed: supports. Dotted: one party's case is part of " ++
   "another's.\n" ++
-  "\\begin{enumerate}\n" ++
-  String.join (g.nodes.map fun nm => "\\item " ++ escape nm ++ "\n") ++
-  "\\end{enumerate}\n" ++
-  "\\begin{longtable}{@{}>{\\raggedright\\arraybackslash}p{0.3\\textwidth} " ++
-    ">{\\raggedright\\arraybackslash}p{0.3\\textwidth} " ++
-    ">{\\raggedright\\arraybackslash}p{0.3\\textwidth}@{}}\n" ++
-  "\\toprule\n\\textbf{From} & \\textbf{To} & \\textbf{Edge} \\\\\n\\midrule\n\\endhead\n" ++
-  String.join (g.edges.map fun (i, j, k) =>
-    toString (i + 1) ++ " " ++ name i ++ " & " ++ toString (j + 1) ++ " " ++ name j ++ " & " ++
-    escape (Page.Graph.EdgeKind.describe k) ++ " \\\\\n") ++
-  "\\bottomrule\n\\end{longtable}\n" ++
+  graphGrid g ++
   "\\noindent The defeats are the cells of " ++ ref defeatTable "the defeat table" ++
   ", the supports the cells of " ++ ref supportTable "the support table" ++
   " and the parts the cells of " ++ ref partTable "the part-of table" ++
@@ -1328,6 +1400,7 @@ def item [DecidableEq α] (n : Numbering α) : Page.Item α → String
         nameList assessed ++
       "\\noindent The steps their dissents are rated against:\n" ++ nameList steps
   | .refutation d doc a reads s => declLabel d "" ++ prose doc ++ refutationWords n a reads s
+  | .rebuttal d doc readBy a r why => declLabel d "" ++ prose doc ++ rebuttalWords n readBy a r why
   | .greek d doc place words =>
       declLabel d "" ++ prose doc ++
       "\\par\\smallskip\\noindent " ++ escape place ++ " in the SBL Greek New Testament: " ++
@@ -1671,7 +1744,7 @@ def style : String :=
   "\\NeedsTeXFormat{LaTeX2e}\n" ++
   "\\ProvidesPackage{testimony}[Testimony house style, written by the generators]\n" ++
   "\\usepackage{amsmath,amssymb,array,booktabs,longtable,fontspec,xcolor,alltt}\n" ++
-  "\\usepackage{tikz}\\usetikzlibrary{arrows.meta}\n" ++
+  "\\usepackage{tikz}\\usetikzlibrary{arrows.meta}\\usepackage{adjustbox}\n" ++
   -- A truth table's colours (`tableWords`): what follows shaded blue, a test
   -- proposed here shaded gold, a struck row in grey.
   "\\usepackage{colortbl}\n" ++

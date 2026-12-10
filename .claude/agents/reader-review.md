@@ -55,6 +55,10 @@ against it. Report:
    have, or giving a row a verdict its cells do not show; a test written in a
    direction its holder did not state ("faith only if justified" for "no one is
    justified without faith"); a test that asserts what its text leaves unsaid.
+   Where positions are set side by side, check each sentence that says two
+   agree, that one is narrower or wider, that they part at a row, or that a
+   group has or lacks common ground against the standings and common-ground
+   theorems on the page.
 
 **Last, as an editor.** Read the section aloud in your head. Report:
 

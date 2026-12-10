@@ -48,6 +48,7 @@ import Testimony.Semantics.Vocabulary
 import Testimony.Semantics.Grammar
 import Testimony.Semantics.Ontology
 import Testimony.Semantics.Meaning
+import Testimony.Semantics.Rebuttal
 import Testimony.Semantics.Discourse
 import Testimony.Semantics.Fallacy
 import Testimony.Semantics.Finding
@@ -72,6 +73,7 @@ import Testimony.Checks.Postulates
 import Testimony.Checks.Prose
 import Testimony.Checks.ProseCases
 import Testimony.Checks.Readers
+import Testimony.Checks.Rebuttals
 import Testimony.Checks.Readings
 import Testimony.Variants.Units
 import Testimony.Checks.Refutations

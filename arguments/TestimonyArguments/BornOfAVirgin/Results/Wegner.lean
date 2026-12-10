@@ -213,10 +213,11 @@ Wegner's conclusion about the word is left open by what remains
 nothing is shown about the word.
 
 The rival is written first, and Wegner holds it himself: a sign need not be a
-miracle. Isaiah's own children are "signs and portents" (8:18), and this sign
-is dated by a child's infancy (7:16), so its point may be its timing. Rhodea
-argues the same. The reply blocks the fathers in turn, without supplying
-Wegner's ordinary pregnancy (`reply_leaves_the_pregnancy_open`).
+miracle. Isaiah's own children are "reminders and object lessons" (8:18), and
+"reminders" renders אֹתוֹת ("signs"), the plural of the word for the sign of
+7:14; this sign is dated by a child's infancy (7:16), so its point may be its
+timing. Rhodea argues the same. The reply blocks the fathers in turn, without
+supplying Wegner's ordinary pregnancy (`reply_leaves_the_pregnancy_open`).
 
 The chapter goes on to weigh the three: Wegner, the fathers and the reply. -/
 

@@ -21,27 +21,31 @@ import TestimonyArguments.BornOfAVirgin.Dispute.PromiseHearing
 Matthew tells of Joseph's dream, of the child conceived "from the Holy Spirit",
 and then steps back from the story to say what it means:
 
-> "All this took place to fulfill what the Lord had spoken by the prophet:
-> 'Behold, the virgin shall conceive and bear a son, and they shall call his name
-> Immanuel' (which means, God with us)." (Matthew 1:22–23)
+> "This all happened so that what was spoken by the Lord through the prophet
+> would be fulfilled: 'Look! The virgin will conceive and give birth to a son,
+> and they will name him Emmanuel,' which means 'God with us.'" (Matthew
+> 1:22–23)
 
 The prophet is Isaiah, speaking to King Ahaz of Judah:
 
-> "Therefore the Lord himself will give you a sign. Behold, the virgin shall
-> conceive and bear a son, and shall call his name Immanuel." (Isaiah 7:14)
+> "For this reason the Lord himself will give you a confirming sign. Look, this
+> young woman is about to conceive and will give birth to a son. You, young
+> woman, will name him Immanuel." (Isaiah 7:14)
 
 Micah 5:2, which Matthew reads of the Messiah's birthplace, is disputed too, but
 there the dispute is only over whether the oracle looks forward at all (see the
-argument "Born in Bethlehem"). Isaiah 7:14 is fought over more fiercely, and
-the fight is about a word. Isaiah's Hebrew calls the woman an עַלְמָה ("virgin" or "young woman")
-(*almah*). Both sides grant that the word names a young woman of marriageable age; they part over
-whether it names a virgin. The Greek translation made by Jews before Christ, the
-Septuagint, which Matthew quotes, renders it παρθένος ("virgin" or "young woman"), read as "virgin",
-though whether the word meant that in the translator's own day is disputed
-too. And the setting tells against Matthew's reading on its face. The sign is
-given to Ahaz, and Isaiah 8:3–4 seems to fulfil it within the prophet's own
-generation, so most critical scholarship, and much Jewish, reads 7:14 as having
-nothing to do with a future Messiah.
+argument "Born in Bethlehem"). Isaiah 7:14 is fought over more fiercely, and the
+fight is about a word, the one the two quotations above render "virgin" and
+"young woman". Isaiah's Hebrew calls the woman an עַלְמָה ("virgin" or "young
+woman") (*almah*). Both sides grant that the word names a young woman of
+marriageable age; they part over whether it names a virgin. The Greek
+translation made by Jews before Christ, the Septuagint, which Matthew quotes,
+renders it παρθένος ("virgin" or "young woman"), read as "virgin", though
+whether the word meant that in the translator's own day is disputed too. And the
+setting tells against Matthew's reading on its face. The sign is given to Ahaz,
+and Isaiah 8:3–4 seems to fulfil it within the prophet's own generation, so most
+critical scholarship, and much Jewish, reads 7:14 as having nothing to do with a
+future Messiah.
 
 So the question this argument asks is whether Scripture gives grounds for
 holding that the Messiah would be born of a virgin, and which grounds survive
@@ -60,10 +64,10 @@ itself if its own disputed reading is granted.
   read as marking a birth with no human father. Luther and Henry read it so.
   The Lutheran commentators Leupold and Keil, who hold the virgin birth, do
   not.
-- **Micah 5:2–3.** The ruler from Bethlehem is born "when she who is in labour
-  has given birth", a mother and no father named. The rival answer is
-  immediate: that is an argument from silence, and an oracle about a woman in
-  labour has no occasion to mention a father.
+- **Micah 5:2–3.** The ruler from Bethlehem is born "when the woman in labor
+  gives birth", a mother and no father named. The rival answer is immediate:
+  that is an argument from silence, and an oracle about a woman in labour has no
+  occasion to mention a father.
 - **Isaiah 2–12.** Seth Postell reads 7:14 by its place in the finished book,
   between visions of the last days, as pointing to a future and miraculous
   birth.

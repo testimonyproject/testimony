@@ -145,9 +145,11 @@ def augustineOnTheThief : Source :=
 the desire for baptism brings about its fruits, the washing itself is not
 necessary for salvation: the Catechism says it "assures them the salvation that
 they were not able to receive through the sacrament" (1259). Feeney accepts that
-the desire justifies and denies that it saves; his own words for that denial
-have not been read and checked here. So what he denies is the starting
-point, this saving fruit as the Catechism states it, and not the step. -/
+the desire justifies and denies that it saves: "you cannot be justified unless
+you want the water Jesus bequeathed us on the Mount of Olives; and you cannot be
+saved until that water is poured on your head!" (*Bread of Life*, "Christmas and
+Salvation"). So what he denies is the starting point, this saving fruit as the
+Catechism states it, and not the step. -/
 def catechismOnDesire : Source :=
   { primary := .work catechismCatholicChurch (.sectionRef "1259")
   , tradition := .romanCatholic
@@ -458,13 +460,14 @@ def baseCite : Claim → AtomMeta
       --
       -- Rated `wellSupported`, not `disputed`: no source has been found that
       -- *argues* the healing sense at 7:50 (Crossref and the open web, September
-      -- and November 2026). One classification the other way is on record and
-      -- not yet cited: Thayer's lexicon lists Luke 7:50 among the uses meaning
-      -- "to make well, heal", adding that others take it of spiritual healing.
-      -- It gives no argument, and its edition and page have not been verified.
-      -- Whether an unargued listing in a lexicon makes the premise `disputed` is
-      -- a question for the rating audit; if it does, nothing in the dispute
-      -- moves, because Luke's case already rests on a step rated `disputed`.
+      -- and November 2026). One classification the other way is on record:
+      -- Thayer's lexicon (`thayerLexicon`, s.v. σῴζω, sense 1 a) lists Luke 7:50
+      -- among the uses meaning "to make well, heal, restore to health", adding
+      -- "others understand this as including spiritual healing". It gives no
+      -- argument, so it does not make the premise `disputed`: a rating moves
+      -- only with a cited argument, never with a bare listing (Dean, November
+      -- 2026, library-wide). Read on biblehub.com, which does not name the
+      -- printing it reproduces, so no page is given.
       -- The formula means "made you well" at 8:48, 17:19 and 18:42, which is why
       -- the premise is not `consensus`. A cited argument for healing here would
       -- lower it, and would enter `Dispute.lean` as a party.
@@ -575,16 +578,16 @@ def baseCite : Claim → AtomMeta
     , kind := .linguistic
     , source :=
       -- `wellSupported`, not `consensus`, as with Paul's word: the lexicon's
-      -- senses are declarative, and the texts plain — wisdom is "justified by
-      -- her deeds" (Matt 11:19, ESV; the Greek is ἔργα), shown to be in the
-      -- right. The Latin tradition
+      -- senses are declarative, and the texts plain — wisdom is "vindicated by
+      -- her deeds" (Matt 11:19, NET; the Greek is δικαιόω and ἔργα), shown to be
+      -- in the right. The Latin tradition
       -- after Augustine, which reads the verb as "make righteous", denies it.
         { primary := .work bdag (.sectionRef "s.v. δικαιόω")
         , supporting :=
             [ .scripture
                 [ { ref := .verse ⟨.deuteronomy, 25, 1⟩ }, { ref := .verse ⟨.matthew, 11, 19⟩ }
                 , { ref := .verse ⟨.luke, 7, 35⟩ } ]
-            , .work esv (.adLoc ⟨.matthew, 11, 19⟩) ]
+            , .work netBible (.adLoc ⟨.matthew, 11, 19⟩) ]
         , tradition := .christianHistoricalGrammatical
         , confidence := .wellSupported } }
   | .jamesJustifyDenotesIncrease =>
@@ -803,7 +806,7 @@ def baseCite : Claim → AtomMeta
     , source :=
         { primary := .scripture
             [ { ref := .verse ⟨.deuteronomy, 25, 1⟩ }, { ref := .verse ⟨.proverbs, 17, 15⟩ } ]
-        , supporting := [.work esv (.adLoc ⟨.deuteronomy, 25, 1⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.deuteronomy, 25, 1⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .verdictAdmitsNoDegrees =>
@@ -823,12 +826,12 @@ def baseCite : Claim → AtomMeta
         , tradition := .reformedProtestant
         , confidence := .wellSupported } }
   | .gen15_6AbramBelieved =>
-    { label := "Genesis 15:6: Abram believed the LORD, and he counted it to him as " ++
-        "righteousness"
+    { label := "Genesis 15:6: Abram believed the Lord, and the Lord credited it as " ++
+        "righteousness to him"
     , kind := .textual
     , source :=
         { primary := .scripture [{ ref := .verse ⟨.genesis, 15, 6⟩ }]
-        , supporting := [.work esv (.adLoc ⟨.genesis, 15, 6⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.genesis, 15, 6⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .gen15_17GodAlonePasses =>
@@ -838,7 +841,7 @@ def baseCite : Claim → AtomMeta
     , source :=
         { primary := .scripture
             [ { ref := .verse ⟨.genesis, 15, 12⟩ }, { ref := .verse ⟨.genesis, 15, 17⟩ } ]
-        , supporting := [.work esv (.adLoc ⟨.genesis, 15, 17⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.genesis, 15, 17⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .romans4_10BeforeCircumcision =>
@@ -846,7 +849,7 @@ def baseCite : Claim → AtomMeta
     , kind := .textual
     , source :=
         { primary := .scripture [{ ref := .verse ⟨.romans, 4, 10⟩ }]
-        , supporting := [.work esv (.adLoc ⟨.romans, 4, 10⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.romans, 4, 10⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .gen15CovenantIsGodsOathAlone =>
@@ -880,7 +883,7 @@ def baseCite : Claim → AtomMeta
     , source :=
         { primary := .scripture
             [ { ref := .range ⟨.genesis, 22, 16, 22, 18⟩ }, { ref := .verse ⟨.genesis, 26, 5⟩ } ]
-        , supporting := [.work esv (.adLoc ⟨.genesis, 22, 16⟩)]
+        , supporting := [.work netBible (.adLoc ⟨.genesis, 22, 16⟩)]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .abrahamFoundFaithfulWhenTested =>
@@ -2028,7 +2031,7 @@ def baseCite : Claim → AtomMeta
     { label := "The washing itself is necessary for salvation, though desire may justify"
     , kind := .theological
     , source :=
-        { primary := .work feeneyBreadOfLife .whole
+        { primary := .work feeneyBreadOfLife (.sectionRef "Christmas and Salvation")
         , tradition := .romanCatholic
         , confidence := .disputed } }
   | .baptismOrItsDesire =>
@@ -2254,6 +2257,20 @@ def baseCite : Claim → AtomMeta
                 (.sectionRef "Trent, Session IV (1546), Decree on the Vulgate") ]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
+  | .latinWestReadJustifyAsAChange =>
+    { label := "The Latin West read iustificare as making righteous: justification is a " ++
+        "change from injustice to justice (Aquinas)"
+    , kind := .historical
+      -- `consensus`: Aquinas, I–II q. 113 a. 1, in the Dominican translation:
+      -- "justification implies a transmutation from the state of injustice to
+      -- the aforesaid state of justice". McGrath traces the reading through the
+      -- medieval schools, and the Reformers grant that their opponents read the
+      -- word so: Melanchthon sets "forensic usage" against it (Apology IV).
+    , source :=
+        { primary := .work aquinasSumma (.sectionRef "I–II q. 113 a. 1")
+        , supporting := [.work mcgrathIustitiaDei .whole]
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
   | .romans4_6_8 =>
     { label := "Romans 4:6–8: righteousness counted apart from works — sins forgiven, sin not " ++
         "counted"
@@ -2400,6 +2417,54 @@ def baseCite : Claim → AtomMeta
     , kind := .historical
     , source :=
         { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, pp. 232–234")
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
+  | .stateAtDeathIsTheStateAtJudgment =>
+    { label := "In whatever state a person leaves this life, so is he presented in judgment"
+    , kind := .theological
+    , source :=
+        -- Gregory: "in such state as a man departeth out of this life, in the same
+        -- he is presented in judgment before God" (IV.39, p. 233), from John
+        -- 12:35, Isaiah 49:8 with 2 Corinthians 6:2, and Ecclesiastes 9:10.
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, p. 233")
+        , supporting :=
+            [ .scripture
+                [ { ref := .verse ⟨.john, 12, 35⟩ }, { ref := .verse ⟨.isaiah, 49, 8⟩ }
+                , { ref := .verse ⟨.secondCorinthians, 6, 2⟩ }
+                , { ref := .verse ⟨.ecclesiastes, 9, 10⟩ } ] ]
+        , tradition := .romanCatholic
+        , confidence := .wellSupported } }
+  | .onlyLightSinsArePurgedAfterDeath =>
+    { label := "Only little and very small sins are cleansed after death"
+    , kind := .theological
+    , source :=
+        -- "we have not to believe but only concerning little and very small sins",
+        -- and 1 Corinthians 3 names "wood, hay, stubble, that is, little and very
+        -- light sins" (IV.39, pp. 233–234). `disputed`: Calvin denies any
+        -- cleansing after death (Institutes III.5.6).
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, pp. 233–234")
+        , supporting := [.scripture [{ ref := .range ⟨.firstCorinthians, 3, 11, 3, 15⟩ }]]
+        , tradition := .romanCatholic
+        , confidence := .disputed } }
+  | .purgingAfterDeathWasMeritedInLife =>
+    { label := "None is cleansed after death who did not merit it by good works in life"
+    , kind := .theological
+    , source :=
+        -- "none can be there purged, no, not for the least sins that be, unless in
+        -- his lifetime he deserved by virtuous works to find such favour in that
+        -- place" (IV.39, p. 234). `disputed`, as the cleansing it conditions.
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, p. 234")
+        , tradition := .romanCatholic
+        , confidence := .disputed } }
+  | .gregoryHeldAFireBeforeJudgment =>
+    { label := "Gregory held that a cleansing fire before the judgment must be believed"
+    , kind := .historical
+    , source :=
+        -- Gregory's own words: "we must believe that before the day of judgment
+        -- there is a Purgatory fire for certain small sins" (IV.39, p. 233); the
+        -- Latin, "de quibusdam levibus culpis esse ante judicium purgatorius ignis
+        -- credendus est" (PL 77, IV.39).
+        { primary := .work gregoryDialogues (.sectionRef "IV.39; Gardner, p. 233")
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .purgatoryIsAncientTeaching =>

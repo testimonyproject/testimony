@@ -198,8 +198,8 @@ def councilBaptismStep : Source :=
   , confidence := .disputed }
 
 /-- **Baptism, the instrumental cause, as the council taught it.** Jesus said,
-"unless one is born of water and the Spirit, he cannot enter the kingdom of God"
-(John 3:5), and the council reads it so that justification "cannot be effected,
+"unless a person is born of water and spirit, he cannot enter the kingdom of
+God" (John 3:5), and the council reads it so that justification "cannot be effected,
 without the laver of regeneration, or the desire thereof" (ch. 4). So "the
 instrumental cause is the sacrament of baptism, which is the sacrament of faith"
 (ch. 7). -/
@@ -309,7 +309,7 @@ theorem trent_answers_hear_no_later_voice :
 Reformation voices come first, in the order they wrote, and the council's two
 answers after them. Where a turn is said to meet an earlier one, the two defeat
 each other, as the solver computes from their premises. -/
-declare_bundle trentAnswersExchange in trentAnswersDispute.finite where
+declare_bundle trentAnswersExchange in trentAnswersDispute.finite dated where
   /-- In June 1530 the Augsburg Confession confesses that people "are freely
   justified for Christ's sake, through faith", citing Romans 3 and 4. -/
   turn TrentAnswerParty.augsburg from augsburgConfession

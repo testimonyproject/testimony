@@ -1,0 +1,17 @@
+[[accept]]
+benchmark = "cross cells, searched: sola fide against Mark 7, 85 cells"
+metric = "time"
+up_to = 0.12
+reason = "The record of the Latin West's reading of 'justify', in Aquinas's words, is entailed by Augustine's reading, so the meanings add one postulate that every sola fide cell is decided over. It is what lets the fallacy check find the three lines that attribute that reading to the Latin West borne out."
+
+[[accept]]
+benchmark = "satisfied_by: Trent grants the subjective genitive"
+metric = "time"
+up_to = 0.10
+reason = "A named reading of sola fide is checked against every postulate, and the Latin West record adds one."
+
+[[accept]]
+benchmark = "checks: AIF, every dispute"
+metric = "time"
+up_to = 0.08
+reason = "The same postulate, held by every sola fide dispute drawn as an AIF graph."

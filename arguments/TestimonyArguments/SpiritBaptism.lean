@@ -9,8 +9,8 @@ import TestimonyArguments.SpiritBaptism.Dispute
 John the Baptist told the crowds at the Jordan that one was coming after him who
 was greater than he:
 
-> "I have baptized you with water, but he will baptize you with the Holy
-> Spirit." (Mark 1:8)
+> "I baptize you with water, but he will baptize you with the Holy Spirit."
+> (Mark 1:8)
 
 Every Christian tradition agrees that Jesus is the one John meant. They do not
 agree on when he does it. Is the baptism with the Spirit something every

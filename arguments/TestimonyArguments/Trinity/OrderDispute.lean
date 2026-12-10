@@ -6,8 +6,8 @@ import Testimony.Logic.Declare
 
 Seven positions are parties to one dispute: LST, which holds only the order the
 texts establish; the Arians; Augustine, Athanasius and Calvin, each with his own
-reading of "the Father is greater than I"; Grudem and Ware, for an eternal order
-of authority and submission; and Giles, against it.
+reading of "the Father is greater than I am"; Grudem and Ware, for an eternal
+order of authority and submission; and Giles, against it.
 
 ## How to read the verdicts
 

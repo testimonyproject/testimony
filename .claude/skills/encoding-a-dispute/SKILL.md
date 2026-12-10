@@ -81,6 +81,7 @@ only if a reader asks it:
 
 | The reader asks | Build | Module |
 |---|---|---|
+| At which rows do these positions part, and can they agree at all? | a `PositionTable` settled by a theorem, with `CommonGround` or `NoCommonGround` (`extracting-a-truth-table`, section 6) | `Logic/Positions.lean` |
 | Where exactly do these two part? | `Because P R`: the crux, the core of `R` that breaks, and the crux's role (`derives` or `answers`), proved | `Logic/Because.lean` |
 | Why does this one *not* answer that one? | `Grants a φ` with a named reading, via `satisfied_by` | `Logic/Dispute.lean` |
 | What would an opponent have to give up? | `OpponentsBurden`: every minimal set of readings to reject | `Logic/Burden.lean` |

@@ -122,13 +122,18 @@ is never told before what it replies to. On the page each dated turn's heading n
 its year: "**Trent, against 'not by works'** (*The Sixth Session: Decree on Justification*,
 1547)".
 
-Every turn must be dated, or the bundle does not build. A turn whose position cites only modern
-scholars for an older voice, or whose speaker is known only from the work that answers him, is
-dated by the work that tells it: `turn Party.objector telling howellSavedByFaithAlone`. The
-position need not cite that work, and the page names it as "as told in" it. A turn that is the
-library's own proposal says `proposed`: it is made now, so it comes after every dated turn, and
-the page names it as proposed here. An undated turn could be placed anywhere, and an exchange with
-one could be told in any order and still pass.
+A turn need not be dated: an undated turn enters the exchange where it is written, and the
+order check passes over it. A turn whose position cites only modern scholars for an older voice,
+or whose speaker is known only from the work that answers him, can be dated by the work that
+tells it: `turn Party.objector telling howellSavedByFaithAlone`. The position need not cite that
+work, and the page names it as "as told in" it. A turn that is the library's own proposal says
+`proposed`: it is made now, so it comes after every dated turn, and the page names it as
+proposed here.
+
+A bundle that tells a story in the order it happened says so: `declare_bundle B in F dated
+where`. Then every turn must be dated or proposed, or the bundle does not build, because an
+exchange with an undated turn could be told in any order and still pass. Sola fide's chapters
+are declared this way; an exchange that is not a history need not be.
 
 ## On the page
 

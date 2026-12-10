@@ -43,11 +43,12 @@ the work was **composed** (`BibEntry.dated`), never the year of the translation 
 turns must come in date order, and a turn may answer only a turn already told, so a reply cannot
 come before what it replies to. If a work's date is not in its bibliography entry, find it
 (`source-verifier`) and add it; for a translation, an `ancientWork` entry with `composed` and
-`editionUsed` naming the edition the position cites (`calvinCatholicEpistlesWork`). Every turn
-must be dated: where the position cites only modern scholars for an older voice, date the turn by
-the voice's own work with `telling w`, which the position need not cite; mark the library's own
-proposal `proposed`, which comes after every dated turn. A bundle with an undated turn does not
-build.
+`editionUsed` naming the edition the position cites (`calvinCatholicEpistlesWork`). Dating is
+optional in the library, but a bundle that tells a story says `dated` (`declare_bundle B in F
+dated where`), and then every turn must be dated: where the position cites only modern scholars
+for an older voice, date the turn by the voice's own work with `telling w`, which the position
+need not cite; mark the library's own proposal `proposed`, which comes after every dated turn.
+A `dated` bundle with an undated turn does not build.
 
 The relation words between turns (answers, meets, stands apart, responds, evades, restates,
 concedes, shifts, ignores) are computed from the dispute, so the prose says what the solver

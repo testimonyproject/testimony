@@ -61,11 +61,16 @@ what it replies to.
 
 A turn whose position cites only modern scholars for an older voice, or whose
 speaker is known only from the work that answers him, is dated by the work that
-tells it (`telling w`): the older voice's own work, or the answering one. Every
-turn must be dated one of these ways, or be marked as the library's own proposal
-(`proposed`), which is made now and so comes after every dated turn. A turn
-with neither is refused: it cannot be placed in the story, and an exchange with
-undated turns could be told in any order and still pass.
+tells it (`telling w`): the older voice's own work, or the answering one. A turn
+that is the library's own proposal says so (`proposed`): it is made now, and so
+comes after every dated turn.
+
+Dating is optional. A turn with no date enters the exchange where it is written,
+and the order check passes over it. A bundle that tells a story in the order it
+happened, as sola fide's chapters do, says `dated`
+(`declare_bundle B in F dated where`): then every turn must be dated or
+proposed, because an exchange with an undated turn could be told in any order
+and still pass.
 
 A bundle decides only what the dispute decides: it is the dispute's defeats, put
 in an order and told. A turn with no relation simply enters the exchange.
@@ -289,8 +294,8 @@ where
       | none, _ => go latest afterProposal ts
 
 /-- Whether every turn is dated, by the work it comes from, or is the library's own
-proposal. A turn with neither cannot be placed in the story, so an exchange with one
-could be told in any order. -/
+proposal. A turn with neither cannot be placed in the story, so a bundle declared
+`dated` refuses one. -/
 def allDated (ts : List (Turn ι)) : Bool :=
   ts.all fun t => t.proposed || t.year.isSome
 
@@ -513,6 +518,9 @@ syntax bundleTurn :=
   (docComment)? &"turn " term:max (bundleRel)? (&"quoting" ident)? (&"from" ident)?
     (&"telling" ident)? (&"proposed")?
 
+/-- The word that asks a bundle to date every turn: `declare_bundle B in F dated where`. -/
+syntax bundleDated := &"dated"
+
 /-- `declare_bundle B in F where`, then its turns: the exchange `B`, a `Bundle`,
 whose relations are checked against `F : Solver.Finite R`, the dispute in the
 solver's form (`D.finite`). Each turn is `turn p`, then optionally `answers q`,
@@ -521,15 +529,17 @@ solver's form (`D.finite`). Each turn is `turn p`, then optionally `answers q`,
 a line of reason `l`, and `from w` for the work `w` the turn comes from, which
 its position must cite and which dates it, `telling w` for a work that tells
 the turn without its position citing it, or `proposed` for the library's own
-proposal. Every turn must be one or the other; dated turns must come in date
-order, and proposals after them. Its docstring is what the page says of it. A turn that
-evades, shifts or ignores a rebuttal, or that quotes a line declaring a fallacy
+proposal. A turn may be dated or not; dated turns must come in date order, and
+proposals after them. Written `declare_bundle B in F dated where`, the bundle
+must date every turn, or mark it `proposed`. Its docstring is what the page says
+of it. A turn that evades, shifts or ignores a rebuttal, or that quotes a line declaring a fallacy
 (`l.expected`), must be answered by a later turn. -/
-syntax (name := bundleCmd) (docComment)? "declare_bundle " ident &" in " term:max &" where"
+syntax (name := bundleCmd) (docComment)? "declare_bundle " ident &" in " term:max (bundleDated)?
+  &" where"
   withPosition((ppLine colGe bundleTurn)+) : command
 
 elab_rules : command
-  | `($[$doc?]? declare_bundle $b:ident in $f where $turns*) => do
+  | `($[$doc?]? declare_bundle $b:ident in $f $[$dated?:bundleDated]? where $turns*) => do
     let text (d? : Option (TSyntax ``Lean.Parser.Command.docComment)) : CommandElabM String :=
       match d? with
       | some d => do
@@ -709,11 +719,13 @@ elab_rules : command
       throwError m!"declare_bundle: a turn sets out a fallacy, its own or one the line \
         it quotes\ndeclares, and no later turn answers it. A fallacy is set out in a \
         bundle only\nto be answered there."
-    unless ← evalBool (← `(Turn.allDated [$terms,*])) do
-      throwError m!"declare_bundle: a turn names no work it comes from and is not marked \
-        `proposed`.\nAn undated turn cannot be placed in the story, so the exchange could \
-        be told in any order:\nname the work the turn's position cites (`from w`), the \
-        work that tells it\n(`telling w`), or say `proposed` for the library's own."
+    if dated?.isSome then
+      unless ← evalBool (← `(Turn.allDated [$terms,*])) do
+        throwError m!"declare_bundle: the bundle is declared `dated`, and a turn names no \
+          work it comes from\nand is not marked `proposed`. An undated turn cannot be \
+          placed in the story, so the\nexchange could be told in any order: name the work \
+          the turn's position cites (`from w`),\nthe work that tells it (`telling w`), or \
+          say `proposed` for the library's own."
     let bdoc := Syntax.mkStrLit (← text doc?)
     let shares ← if dispute?.isSome then `(Bundle.sharesOf $f) else `(fun _ _ => true)
     let same ← if dispute?.isSome then `(Bundle.sameOf $f) else `(fun _ _ => true)

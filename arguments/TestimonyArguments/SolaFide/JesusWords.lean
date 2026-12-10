@@ -14,8 +14,8 @@ The Pharisee lists his fasting and his tithes. The tax collector stands far
 off, beats his breast, and prays, "God, be merciful to me, a sinner!" Then
 Jesus gives the verdict:
 
-> "I tell you, this man went down to his house justified, rather than the
-> other" (Luke 18:14).
+> "I tell you that this man went down to his home justified rather than the
+> Pharisee" (Luke 18:14).
 
 It is Jesus' own teaching on justification and works, and it uses Paul's word,
 "justified" (δεδικαιωμένος).
@@ -60,7 +60,7 @@ passage plainly says (`matthew7_leaves_the_ground_open`).
 
 ### Matthew 19:16–22: the rich young man
 
-> "If you would enter life, keep the commandments" (Matthew 19:17).
+> "If you want to enter into life, keep the commandments" (Matthew 19:17).
 
 Trent quotes these words (Session VI, ch. 7). Rome reads them as the way to life, possible
 by grace (*Veritatis Splendor* 12). Calvin reads them as Christ answering on the
@@ -189,7 +189,7 @@ same claim from a second saying. -/
 @[solaFideDefs]
 def luke18Case : ArgumentPackage Claim :=
   { reformed with
-    name := "Luke 18:14: \"this man went down to his house justified\""
+    name := "Luke 18:14: \"this man went down to his home justified\""
     premises := luke18Line.premises
     conclusion := p .faithIsSufficient
     conclusionLabel := "faith is sufficient: the tax collector's plea sufficed"

@@ -116,6 +116,14 @@ abbrev faithAlone : Content := rl .soleInstrumentOf (cn .faith) (cn .justificati
 /-- Matthew 4:17. -/
 @[nolint defsWithUnderscore] abbrev matt4_17 : PassageRange := vs .matthew 4 17
 
+/-- The tax collector of Luke 18:13, who stood far off and prayed for mercy: the
+same particular, by the same name, as in the canonical witness argument, so the
+two arguments' claims about him meet. -/
+abbrev taxCollector : Term := pt "the tax collector of Luke 18:13, who prayed for mercy" .agent
+
+/-- The Pharisee of Luke 18:11–12, who listed his fasting and his tithes. -/
+abbrev pharisee : Term := pt "the Pharisee of Luke 18:11–12, who listed his works" .agent
+
 /-- **Purgatory, as the Council of Florence defines it**: the cleansing after
 death is how the penitent who die owing temporal punishment have it remitted. -/
 abbrev purgatory : Content :=
@@ -253,6 +261,7 @@ def means : Claim → Statement
   | .augustineReadsJustifyAsMakeRighteous =>
     .also (.glosses .augustine .dikaioo .makeRighteous)
       (.glosses .latinWest .iustificare .makeRighteous)
+  | .latinWestReadJustifyAsAChange => .glosses .latinWest .iustificare .makeRighteous
   | .romans4_6_8 =>
     .says rom4_6_8 <| .both (rl .excludedFrom (wd .erga rom4_6_8) (wd .logizomai rom4_6_8))
       (rl .includes (wd .logizomai rom4_6_8) (cn .forgiveness))
@@ -262,7 +271,8 @@ def means : Claim → Statement
   | .christsWorkIsTheWholeGround =>
     .holds (rl .soleGroundOf (cn .christsDeath) (cn .justification))
   | .luke18_9_14TaxCollectorJustified =>
-    .opaque "Luke 18:9–14: the tax collector, not the Pharisee, went home justified"
+    .says luke18_9_14 <| .both (rl .isA taxCollector (wd .dikaioo (vs .luke 18
+    14))) (.not (rl .isA pharisee (wd .dikaioo (vs .luke 18 14))))
   | .luke18JustifiedIsVerdict => .means .dikaioo (.passage (vs .luke 18 14)) .verdict
   | .taxCollectorBringsNoWorks =>
     .teaches luke18_9_14 (rl .excludedFrom (cn .works) (wd .dikaioo (vs .luke 18 14)))
@@ -502,6 +512,13 @@ def means : Claim → Statement
   | .augustineLeftTheFireOpen =>
     .also (.denied (.heldBy .augustine purgatory)) (.denied (.heldBy .augustine (.not purgatory)))
   | .gregoryTaughtItFromVisions => .heldBy .gregoryTheGreat purgatory
+  | .stateAtDeathIsTheStateAtJudgment =>
+    .opaque "in whatever state a person leaves this life, so is he presented in judgment"
+  | .onlyLightSinsArePurgedAfterDeath =>
+    .opaque "only little and very small sins are cleansed after death"
+  | .purgingAfterDeathWasMeritedInLife =>
+    .opaque "none is cleansed after death who did not merit it by good works in life"
+  | .gregoryHeldAFireBeforeJudgment => .heldBy .gregoryTheGreat purgatory
   | .purgatoryIsAncientTeaching => .heldBy .earlyChurch purgatory
 
 /-- Every sola fide atom, in declaration order. -/
@@ -526,7 +543,8 @@ def all : List Claim :=
   , .firstCorinthians15_3, .galatians2_21, .galatians5_2_4, .romans8_33_34
   , .dikaioIsForensic, .paulNamesRenewalOtherwise, .leastMeaning
   , .paulsJustifyDenotesRenewal, .justifyingGraceRenews
-  , .augustineReadsJustifyAsMakeRighteous, .romans4_6_8, .logizomaiIsReckoning
+  , .augustineReadsJustifyAsMakeRighteous, .latinWestReadJustifyAsAChange
+  , .romans4_6_8, .logizomaiIsReckoning
   , .countedRighteousnessIsSinNotCounted, .christsWorkIsTheWholeGround
   , .luke18_9_14TaxCollectorJustified, .luke18JustifiedIsVerdict
   , .taxCollectorBringsNoWorks, .matthew7_21_23DoingTheWill, .matthew7ObedienceIsAGround
@@ -580,6 +598,8 @@ def all : List Claim :=
   , .treasuryIsMeritsOfChristAndSaints, .christsMeritsWorkGraceWithoutThePope
   , .matthew4_17Repent, .metanoiaIsAChangeOfHeart, .matthew4_17MeansSacramentalPenance
   , .earlyChurchPrayedForTheDead, .augustineLeftTheFireOpen, .gregoryTaughtItFromVisions
+  , .stateAtDeathIsTheStateAtJudgment, .onlyLightSinsArePurgedAfterDeath
+  , .purgingAfterDeathWasMeritedInLife, .gregoryHeldAFireBeforeJudgment
   , .purgatoryIsAncientTeaching ]
 
 /-- `all` has every atom. -/
@@ -595,19 +615,24 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and forty-nine of the hundred and ninety-five are analysed.** The
-forty-six that are not each wait on something the grammar of meanings cannot
-yet say: one person or one event as the subject of a claim (Abraham believing,
-the thief promised paradise, the tax collector going home justified), a degree
-or a "no one" (Romans 3:10), a text's authority (the Vulgate's), a command, a
-curse, a reward, a time ("in the age to come"), a practice, and the words of
-the Reformation chapter: a form, an efficacy, an inherence and a resting on.
-Trent's "without the laver of regeneration, or the desire thereof" is read as
-one alternative held necessary (`Term.either`), which says nothing of baptism
-or its desire alone. John 3:36 is read as the verse says it, believing enough for
-eternal life and refusing the Son inconsistent with it, and the Reformed reading of
-the obedience Matthew 7:21 asks is read as sanctification, the fruit of faith. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (149, 195) := by decide +kernel
+/-- **A hundred and fifty-two of the two hundred are analysed.** The forty-eight
+that are not each wait on something the grammar of meanings cannot yet say: one
+person or one event as the subject of a claim (Abraham believing, the thief
+promised paradise, the tax collector going home justified), a degree or a "no
+one" (Romans 3:10), a text's authority (the Vulgate's), a command, a curse, a
+reward, a time ("in the age to come"), a practice, the words of the Reformation
+chapter (a form, an efficacy, an inherence and a resting on), and three of
+Gregory the Great's premises for a fire after death: a person judged in the
+state he dies in (a time and a state), light sins as against grave ones (a
+measure), and a favour earned in life (merit). The record that Gregory held a
+fire before judgment has a meaning, and so does Aquinas's record that the Latin
+West read *iustificare* as "make righteous". Trent's "without the laver of
+regeneration, or the desire thereof" is read as one alternative held necessary
+(`Term.either`), which says nothing of baptism or its desire alone. John 3:36 is
+read as the verse says it, believing enough for eternal life and refusing the Son
+inconsistent with it, and the Reformed reading of the obedience Matthew 7:21 asks
+is read as sanctification, the fruit of faith. -/
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (152, 200) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
@@ -616,18 +641,19 @@ Matthew 3:11, three ways. Fifteen readings at six places; each pair is counted
 in both orders, so twenty-six ordered pairs. -/
 theorem contested_length : (HasMeanings.contested (α := Claim)).length = 28 := by decide
 
-/-- **Twenty-eight claims turn on δικαιόω ("justify")**: six Pauline texts that use it or name
-renewal beside it; the forensic reading of Paul's word, the renewal reading,
-Augustine's gloss, and the two senses he gives; that Titus 3:5–7 uses it in Paul's
-sense; that Romans 5:19's "righteous" bears on it; that it keeps one sense in Romans
-3:28 and Galatians 2:16; that the Latin *iustificare* bears its sense; the verdict
-and the tax collector of Luke 18; James 2:21–25, James 2:24, and whether 2:24 is
-compatible with Paul; the word outside Paul, Trent's reading of James's word, the
-claim that James's word is Paul's, the claim that it is the word as used outside
-Paul, and that it keeps one sense through James 2:21–25; Revelation 22:11 and
-Sirach 18:22, each in the Latin and in the Greek; and Acts 13:39, where everyone who
-believes is justified. -/
-theorem about_dikaioo : (HasMeanings.about (α := Claim) .dikaioo).length = 29 := by decide
+/-- **Thirty claims turn on δικαιόω ("justify")**: six Pauline texts that use it
+or name renewal beside it; the forensic reading of Paul's word, the renewal
+reading, Augustine's gloss, and the two senses he gives; that Titus 3:5–7 uses
+it in Paul's sense; that Romans 5:19's "righteous" bears on it; that it keeps
+one sense in Romans 3:28 and Galatians 2:16; that the Latin *iustificare* bears
+its sense; the verdict the tax collector of Luke 18 bringing no works, and that
+he, not the Pharisee, went home justified; James 2:21–25, James 2:24, and
+whether 2:24 is compatible with Paul; the word outside Paul, Trent's reading of
+James's word, the claim that James's word is Paul's, the claim that it is the
+word as used outside Paul, and that it keeps one sense through James 2:21–25;
+Revelation 22:11 and Sirach 18:22, each in the Latin and in the Greek; and Acts
+13:39, where everyone who believes is justified. -/
+theorem about_dikaioo : (HasMeanings.about (α := Claim) .dikaioo).length = 30 := by decide
 
 /-- The sola fide exclusions, as the joins below list them. -/
 def exclusionList : List (Claim × Claim) :=
@@ -643,8 +669,16 @@ def exclusionList : List (Claim × Claim) :=
 theorem exclusionList_eq : exclusionList = HasMeanings.exclusions (α := Claim) := by
   decide +kernel
 
-/-- No sola fide meaning entails another's. -/
-theorem no_entailments : ([] : List (Claim × Claim)) = HasMeanings.entailments (α := Claim) := by
+/-- The sola fide entailments, as the joins below list them. -/
+def entailmentList : List (Claim × Claim) :=
+    [ (.augustineReadsJustifyAsMakeRighteous, .latinWestReadJustifyAsAChange) ]
+
+/-- **A record joined to the claim it records.** Augustine's reading of
+"justify", which says that he and the Latin West after him read the word as
+"make righteous", entails the record of the Latin West's reading in Aquinas's
+own words; the record says less, since it says nothing of Augustine, so the
+entailment runs one way. The entailments are exactly what the meanings contain. -/
+theorem entailmentList_eq : entailmentList = HasMeanings.entailments (α := Claim) := by
   decide +kernel
 
 /-- **The sola fide joins**: each pair of claims whose meanings exclude each
@@ -669,14 +703,18 @@ credibility check holds `a → ¬b` for each, as background
   not moved by it (`Testimony.Ontology.Relations.meansIsMoved`,
   `movingRunsOneWay`).
 
-No claim's meaning entails another's: none asserts all another does. Two
-atoms are one statement under two names: `galatians5_6`, cited where the
-Reformation's voices argue from the verse, and
-`galatians5_6FaithWorkingThroughLove`, cited in the chapter on faith and
-charity. Both say what Galatians 5:6 says in its own words, so whoever holds
-the one holds the other, and every dispute holds that both ways. The atom
-type keeps these claims apart; their meanings join them. The lists are proved to
-be exactly what the meanings contain.
+Augustine's reading of "justify" entails the record of the Latin West's reading
+in Aquinas. Two pairs of atoms are each one statement under two names. The first
+is `galatians5_6`, cited where the Reformation's voices argue from the verse, and
+`galatians5_6FaithWorkingThroughLove`, cited in the chapter on faith and charity:
+both say what Galatians 5:6 says in its own words. The second is Chemnitz's
+claim that Gregory the Great taught purgatory from visions and the record of what
+Gregory wrote in *Dialogues* IV.39: both mean that Gregory held it. They stay two
+claims because they rest on different sources, Chemnitz's report and Gregory's
+own words, and the fallacy checks need the second to bear out the first. Whoever
+holds one of a pair holds the other, and every dispute holds that both ways. No other
+claim's meaning entails another's. The atom type keeps these claims apart; their
+meanings join them. The lists are proved to be exactly what the meanings contain.
 
 Disputes hold them too, so every named reading a dispute is checked against
 respects them: where a reading is otherwise silent on a pair, it denies the
@@ -687,12 +725,15 @@ other. -/
 instance joins : HasJoins Claim where
   exclusions := exclusionList
   exclusions_pinned := exclusionList_eq
-  entailments := []
-  entailments_pinned := no_entailments
-  sameStatements := [(.galatians5_6, .galatians5_6FaithWorkingThroughLove)]
+  entailments := entailmentList
+  entailments_pinned := entailmentList_eq
+  sameStatements :=
+    [ (.galatians5_6, .galatians5_6FaithWorkingThroughLove)
+    , (.gregoryTaughtItFromVisions, .gregoryHeldAFireBeforeJudgment) ]
 
 open Testimony.Logic in
-/-- **The postulates, written out**: `a → ¬b` for each exclusion. Proofs over the
+/-- **The postulates, written out**: `a → ¬b` for each exclusion, `a → b` for
+each entailment, and both ways for each statement under two names. Proofs over the
 argument's packages unfold to this list, so a named reading must satisfy it. -/
 @[solaFideDefs] theorem postulates_eq :
     (HasPostulates.postulates : List (Formula Claim)) =
@@ -703,8 +744,11 @@ argument's packages unfold to this list, so a named reading must satisfy it. -/
       , p .sir18_22BeJustifiedToDeath ➝ notP .sir18_22GreekIsAVow
       , p .energoumeneIsPassive ➝ notP .energoumeneIsMiddle
       , p .loveMovesFaith ➝ notP .faithWorksThroughLove
+      , p .augustineReadsJustifyAsMakeRighteous ➝ p .latinWestReadJustifyAsAChange
       , p .galatians5_6 ➝ p .galatians5_6FaithWorkingThroughLove
-      , p .galatians5_6FaithWorkingThroughLove ➝ p .galatians5_6 ] :=
+      , p .galatians5_6FaithWorkingThroughLove ➝ p .galatians5_6
+      , p .gregoryTaughtItFromVisions ➝ p .gregoryHeldAFireBeforeJudgment
+      , p .gregoryHeldAFireBeforeJudgment ➝ p .gregoryTaughtItFromVisions ] :=
   rfl
 
 attribute [solaFideDefs] Testimony.Logic.ArgumentPackage.held

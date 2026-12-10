@@ -68,8 +68,11 @@ name.
 
 ## John 3:5
 
-> "Unless one is born of water and the Spirit, he cannot enter the kingdom of
+> "unless a person is born of water and spirit, he cannot enter the kingdom of
 > God" (John 3:5).
+
+The NET writes "spirit" without a capital, because the Greek has none; the word,
+πνεῦμα ("Spirit"), is the one it capitalises where it takes it as God's.
 
 Trent cites this verse in chapter 4, and Session VII condemns whoever "wrests,
 to some sort of metaphor" its water. `whatJohnThreeFiveMeans` takes the four
@@ -135,7 +138,7 @@ denies it, because for those who die before baptism their desire for it "assures
 them the salvation that they were not able to receive through the sacrament"
 (Catechism 1258–1260; the words are from 1259). -/
 def feeneyReadsTrent : Source :=
-  { primary := .work feeneyBreadOfLife .whole
+  { primary := .work feeneyBreadOfLife (.sectionRef "Christmas and Salvation")
   , tradition := .romanCatholic
   , confidence := .disputed }
 
@@ -382,9 +385,11 @@ def whereTheThiefMeetsFeeney : Because thiefCase trentOnTheWaterItself :=
 the step from what the desire brings: if the desire brings about the fruits of
 baptism, the washing itself is not necessary for salvation. Feeney denies the
 starting point: he grants that the desire justifies and denies that it saves.
-His own words for that denial have not been read and checked here (*Bread of
-Life* is cited whole). Whoever accepts the starting point, as the Catechism
-does, cannot hold his reading. -/
+"Justification is the road to salvation, but it is not it," he told his hearers,
+and "you cannot be justified unless you want the water Jesus bequeathed us on
+the Mount of Olives; and you cannot be saved until that water is poured on your
+head!" (*Bread of Life*, "Christmas and Salvation"). Whoever accepts the starting
+point, as the Catechism does, cannot hold his reading. -/
 def whereTheDesireMeetsFeeney : Because desireCase trentOnTheWaterItself :=
   Because.ofChecks desireToNotNecessary
     [p .desireBringsFruitsWithoutTheSacrament] []

@@ -6,19 +6,19 @@ import Testimony.Scripture
 /-!
 # HelloWorld — the smallest argument the library can check
 
-Matthew tells how the wise men came to Herod asking where the new king was to
-be born, and how the chief priests and scribes answered: "In Bethlehem of
-Judea, for so it is written by the prophet" (Matthew 2:5). Then they quote
-Micah: "And you, O Bethlehem, in the land of Judah, are by no means least among
-the rulers of Judah; for from you shall come a ruler who will shepherd my people
-Israel" (Matthew 2:6, ESV, quoting Micah 5:2; the last line is from 2 Samuel
-5:2). Christians have long read Matthew as saying
-that Micah's words came true in Jesus. A reader can also take Matthew to be
-borrowing an old text for a new occasion, without claiming that it predicted
-anything. That second reading is a stand-in written for this example and cited
-to no one; the full argument puts the critical reading in its own words, with
-Raymond Brown's source. This file writes both readings down and asks the
-computer one question of each: does the conclusion follow?
+Matthew tells how the wise men came to Herod asking where the new king was to be
+born, and how the chief priests and scribes answered: "In Bethlehem of Judea,
+for it is written this way by the prophet" (Matthew 2:5). Then they quote Micah:
+"And you, Bethlehem, in the land of Judah, are in no way least among the rulers
+of Judah, for out of you will come a ruler who will shepherd my people Israel"
+(Matthew 2:6, NET, quoting Micah 5:2; the last line is from 2 Samuel 5:2).
+Christians have long read Matthew as saying that Micah's words came true in
+Jesus. A reader can also take Matthew to be borrowing an old text for a new
+occasion, without claiming that it predicted anything. That second reading is a
+stand-in written for this example and cited to no one; the full argument puts
+the critical reading in its own words, with Raymond Brown's source. This file
+writes both readings down and asks the computer one question of each: does the
+conclusion follow?
 
 It is the smallest complete argument the library can check: four claims, one
 step of reasoning, one rival reading, two results. It is a miniature of the

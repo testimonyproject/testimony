@@ -6,14 +6,15 @@ import Testimony.Semantics.Finding
 
 The teachers who troubled the churches of Galatia did not deny Christ. They
 added circumcision to faith in Him, and Paul called the addition "a different
-gospel" (Galatians 1:6). "You are severed from Christ, you who would be
-justified by the law" (5:4). He wrote the same to Rome: "if it is by grace, it
-is no longer on the basis of works; otherwise grace would no longer be grace"
-(Romans 11:6), and "to the one who does not work but believes in Him who
-justifies the ungodly, his faith is counted as righteousness" (4:5). In the
-same letter to Galatia he wrote a sentence that both sides would later claim:
-"in Christ Jesus neither circumcision nor uncircumcision counts for anything,
-but only faith working through love" (5:6).
+gospel" (Galatians 1:6). "You who are trying to be declared righteous by
+the law have been alienated from Christ" (5:4). He wrote the same to Rome: "if
+it is by grace, it is no longer by works, otherwise grace would no longer be
+grace" (Romans 11:6), and "to the one who does not work, but believes in the one
+who declares the ungodly righteous, his faith is credited as righteousness"
+(4:5), where "declares righteous" is the NET's rendering of δικαιόω ("justify").
+In the same letter to Galatia he wrote a sentence that both sides would later
+claim: "in Christ Jesus neither circumcision nor uncircumcision carries any
+weight—the only thing that matters is faith working through love" (5:6).
 
 Thomas Aquinas, lecturing on Galatians in the thirteenth century, read that
 sentence as naming the faith that justifies: "faith, not unformed, but the kind
@@ -64,8 +65,9 @@ his *Examination of the Council of Trent*, about Abraham he granted that Abraham
 indeed reborn" when Paul speaks of him, and answered that Paul excludes the
 works Abraham "could have done not from faith" (I.19, pp. 192–194). He argued
 too that faith is itself a work, for Christ calls believing "the work of God"
-(John 6:29), so "without works of the law" cannot mean without every work
-(I.16). And on Galatians 5:6 he went to the Greek. The Latin has *operatur*,
+(τὸ ἔργον τοῦ θεοῦ, which the NET renders "the deed God requires"; John 6:29), so "without works of
+the law" cannot mean without every work (I.16). And on Galatians 5:6 he went to the Greek. The Latin
+has *operatur*,
 "works", and "that word is to be taken passively, not actively. For in the
 Greek it is ἐνεργουμένη [working or made operative], that is, moved and acted upon" (II.4, p. 219).
 So love is "not a sign of living faith", but "the very life of faith", and faith is
@@ -96,13 +98,16 @@ the one that moves faith, and the Rheims note says the same when it makes
 charity faith's soul. That is a claim about who works, and Paul answers it
 himself, because he uses the verb eighteen times in the letters that bear his
 name, and ten of those uses are spelled so that only the active is possible. In
-nine of the ten the text names who is at work. It is God, "who works all things
-according to the counsel of His will" (Ephesians 1:11), at 1 Corinthians 12:6,
+nine of the ten the text names who is at work. It is God, "who accomplishes all
+things according to the counsel of his will" (Ephesians 1:11), at 1 Corinthians 12:6,
 Galatians 2:8 twice, 3:5 and Ephesians 1:11 and 1:20. It is "one and the same
-Spirit" at 1 Corinthians 12:11. It is "the spirit that is now at work in
+Spirit" at 1 Corinthians 12:11. It is "the spirit that is now energizing
 the sons of disobedience" (Ephesians 2:2). And it is the Philippians, told to
-work out their salvation, "for it is God who works in you, both to will and to
-work" (Philippians 2:12–13). Love is never the one at work. The other eight uses
+continue "working out" their salvation, "for the one bringing forth in you both
+the desire and the effort … is God" (Philippians 2:12–13), where "bringing
+forth" and "effort" are both ἐνεργέω ("work"). The NET varies its English for
+the one verb, "accomplishes", "energizing", "bringing forth"; the Greek does
+not. Love is never the one at work. The other eight uses
 are said of things, the passions of sin, comfort, death, the mystery of
 lawlessness, power, energy, the word of God and, at Galatians 5:6, faith, and
 none of them names anyone or anything that works them.
@@ -277,7 +282,7 @@ def calvinAdditionStep : Source :=
 calls faith with circumcision added another gospel (Galatians 1:6–9), and those
 who would be justified by the law severed from Christ (5:2–4). What is by grace
 is not by works (Romans 11:6), and faith is counted to the one who does not work
-(4:4–5), saved "through faith … not a result of works" (Ephesians 2:8–9). So
+(4:4–5), saved "through faith … it is not from works" (Ephesians 2:8–9). So
 faith suffices. -/
 @[solaFideDefs]
 def calvinAdditionLine : Line Claim :=
@@ -750,7 +755,7 @@ declare_dispute faithAndCharityDispute := charityNode using solaFideDefs
 
 /-- **The exchange in the order it was written.** Each turn's relation to an
 earlier one is checked against the dispute's defeats. -/
-declare_bundle faithAndCharityExchange in faithAndCharityDispute.finite where
+declare_bundle faithAndCharityExchange in faithAndCharityDispute.finite dated where
   /-- Aquinas reads Galatians 5:6 as naming the faith that justifies: "faith, not
   unformed, but the kind that worketh by charity". Faith formed by charity is
   faith given life by love. -/

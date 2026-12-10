@@ -2099,7 +2099,12 @@ or damnation!" Catalogued without an ISBN; cited whole. -/
       , contributors := { authors := [.person "Leonard" "Feeney"] }
       , title := "Bread of Life"
       , year := some { value := 1952 }
-      , note := some "Catalogued without an ISBN." }
+      , identifiers :=
+          [ .url "https://catholicism.org/bread-of-life.html" (some "2026-12-02") ]
+      , note := some
+          ("Catalogued without an ISBN. Read in the Saint Benedict Center's web " ++
+           "text, which carries the forewords of 1952 and 1974 and gives no page " ++
+           "numbers, so it is cited by chapter.") }
   , publisher := "St. Benedict Center"
   , place := some "Cambridge, MA" }
 

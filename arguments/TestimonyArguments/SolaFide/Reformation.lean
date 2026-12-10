@@ -16,10 +16,10 @@ published the first Protestant handbook of doctrine, the *Loci communes*, in
 December 1521. "Nothing of our works, however good they seem or are, is
 righteousness," he wrote, "but faith alone in the mercy and grace of God in
 Jesus Christ is righteousness", and, a few pages on, "therefore faith alone
-justifies" (*Justificat igitur sola fides*). He argued from Abraham, who
-"believed the LORD, and He counted it to him as righteousness" (Genesis 15:6),
-and from Romans 4:5, where faith is counted to the one "who does not work but
-believes".
+justifies" (*Justificat igitur sola fides*). He argued from Abraham: "Abram
+believed the Lord, and the Lord credited it as righteousness to him" (Genesis
+15:6), and from Romans 4:5, where faith is credited to the one who "does not
+work, but believes".
 
 **Zwingli and Eck, 1525.** At Zurich, Huldrych Zwingli printed his *Commentary
 on True and False Religion* in March 1525. Paul, he wrote, "says that Christ is
@@ -79,7 +79,7 @@ when love (*caritas*) gives it its form and life (*fides caritate formata*). Of
 Galatians 5:6, he said, Paul "clearly ascribes power in Christ not to faith of
 any kind but to faith working through love." Luther, lecturing on Galatians in
 1535, named that teaching as the corruption Paul fought. On 2:4–5, where Paul
-would not yield "so that the truth of the gospel would remain", he said: "the
+would not yield, "in order that the truth of the gospel would remain", he said: "the
 truth of the gospel is, that our righteousness cometh by faith alone, without
 the works of the law. The corruption, or falsehood of the gospel is, that we are
 justified by faith, but not without the works of the law. … Even so do our
@@ -111,8 +111,9 @@ justifying faith is that faith which is efficacious through love; but meanwhile
 this is true, that we are justified by this faith in so far as it lays hold of
 the mercy and righteousness which is imputed to us for Christ's sake"; and that
 the faithful soul "does not rest on" a righteousness inherent in it, "but on the
-righteousness of Christ alone, given to us", as Paul counted all things loss
-"not having a righteousness of my own" (Philippians 3:8–9).
+righteousness of Christ alone, given to us", as Paul counted all things loss to
+be found in Christ, "not because I have my own righteousness derived from the
+law" (Philippians 3:8–9).
 
 Both sides then read the same words their own way. On May 11 Calvin, who was
 there, wrote to Farel: "You will be astonished, I am sure, that our opponents
@@ -126,11 +127,11 @@ read it as "faith with works"; by "efficacious" they had meant that "faith itsel
 is a burning motion, consoling, obeying Christ, and giving life."
 
 **An answer proposed here.** Paul writes that love "comes from a pure heart, a
-good conscience, and sincere faith" (1 Timothy 1:5), and that "the fruit of the
-Spirit is love" (Galatians 5:22). Whoever believes is "a slave belonging to
-Christ" (1 Corinthians 7:22), obedient "from the heart" (Romans 6:17–18), and a
-slave wants what his Master wants. So love is faith's fruit, and not its form.
-And "there is no one who is righteous, not even one" (Romans 3:10), so no one has
+good conscience, and a sincere faith" (1 Timothy 1:5), and that "the fruit of
+the Spirit is love" (Galatians 5:22). Whoever believes is "Christ's slave"
+(1 Corinthians 7:22), who "obeyed from the heart" (Romans 6:17–18), and a slave
+wants what his Master wants. So love is faith's fruit, and not its form. And
+"There is no one righteous, not even one" (Romans 3:10), so no one has
 a righteousness of his own beside Christ's. Both steps are the chapter's own,
 marked proposed.
 
@@ -225,10 +226,11 @@ def melanchthonLociStep : Source :=
   , tradition := .reformedProtestant
   , confidence := .disputed }
 
-/-- **Faith alone justifies, as Melanchthon read Paul in 1521.** Abram "believed
-the LORD, and He counted it to him as righteousness" (Genesis 15:6), and Paul
-says that to the one "who does not work but believes in Him who justifies the
-ungodly, his faith is counted as righteousness" (Romans 4:5). So "nothing of our
+/-- **Faith alone justifies, as Melanchthon read Paul in 1521.** "Abram believed
+the Lord, and the Lord credited it as righteousness to him" (Genesis 15:6), and
+Paul says that "to the one who does not work, but believes in the one who
+declares the ungodly righteous, his faith is credited as righteousness" (Romans
+4:5), where "declares righteous" renders δικαιόω ("justify"). So "nothing of our
 works … is righteousness, but faith alone", and "therefore faith alone
 justifies". -/
 @[solaFideDefs]
@@ -259,7 +261,7 @@ remission of sins, for grace or justification (for these we obtain only by
 faith), but for other rewards", and "those who merit this are justified before
 they do the Law" (Triglot pp. 175, 221). Paul is writing of those who build on
 the one foundation, "Jesus Christ" (1 Corinthians 3:11), and of a builder whose
-work is burned up he says that "the builder will be saved, but only as through
+work is burned up he says that "He himself will be saved, but only as through
 fire" (3:15). So the reward follows salvation, and does not decide it. -/
 def zwingliStep : Source :=
   { primary := .work zwingliTrueAndFalseReligion (.page 137)
@@ -562,7 +564,7 @@ def apologyJamesStep : Source :=
 /-- **By faith alone we are justified, as the *Apology* answered in 1531.** "The
 particle alone offends some, although even Paul says, Rom. 3, 28", that a man is
 justified by faith apart from the works of the law, and we are saved by grace
-through faith, "not of works" (Ephesians 2:8–9). The two verses are one argument
+through faith, "not from works" (Ephesians 2:8–9). The two verses are one argument
 only if "faith" means the same in both, and Melanchthon reads it so. What is
 excluded is "the opinion of merit", and so "by faith alone we are justified." -/
 @[solaFideDefs]
@@ -788,8 +790,8 @@ def regensburgRestStep : Source :=
 
 /-- **The believer rests on Christ's righteousness alone, as the Regensburg
 article holds.** The article joins its faith to Paul's words in Philippians
-3:8–9, "not having a righteousness of my own", but the righteousness from God
-through faith. "The justifying faith is that faith which is efficacious through
+3:8–9, "not because I have my own righteousness derived from the law", but the
+righteousness from God. "The justifying faith is that faith which is efficacious through
 love; but meanwhile this is true, that we are justified by this faith in so far
 as it lays hold of the mercy and righteousness which is imputed to us for
 Christ's sake", and the faithful soul "does not rest on" a righteousness
@@ -881,8 +883,9 @@ def contariniFormedCase : ArgumentPackage Claim :=
 
 /-- **Who draws the step, on May 25, 1541.** Contarini, p. 591. Rated
 `disputed`, because the answer proposed below grants both texts and denies that
-the righteousness is ours, since "there is no one who is righteous, not even
-one" (Romans 3:10) and "no one living is righteous before you" (Psalm 143:2);
+the righteousness is ours, since "There is no one righteous, not even
+one" (Romans 3:10) and "no one alive is innocent before you" (Psalm 143:2,
+where "innocent" renders the Hebrew verb for being righteous);
 no reader of 1541 has yet been found who denies it. -/
 def contariniInherentStep : Source :=
   { primary := .work contariniOnJustification (.page 591)
@@ -935,15 +938,15 @@ def faithsFruitStep : Source :=
   , tradition := .reformedProtestant
   , confidence := .disputed }
 
-/-- **Love is faith's fruit, not its form.** Paul writes that "the aim of such
-instruction is love that comes from a pure heart, a good conscience, and sincere
-faith" (1 Timothy 1:5), and that "the fruit of the Spirit is love" (Galatians
+/-- **Love is faith's fruit, not its form.** Paul writes that "the aim of our
+instruction is love that comes from a pure heart, a good conscience, and a
+sincere faith" (1 Timothy 1:5), and that "the fruit of the Spirit is love" (Galatians
 5:22). Those who believe are "created in Christ Jesus for good works" (Ephesians
-2:10), and James says, "I by my works will show you faith" (James 2:18). Whoever
-believes belongs to Christ as a slave belongs to his master: "whoever was free
-when called is a slave belonging to Christ" (1 Corinthians 7:22), and those once
-slaves of sin "have become obedient from the heart" and "enslaved to
-righteousness" (Romans 6:17–18). A slave wants what his Master wants. So love
+2:10), and James says, "I will show you faith by my works" (James 2:18). Whoever
+believes belongs to Christ as a slave belongs to his master: "the one who was
+called as a free person is Christ's slave" (1 Corinthians 7:22), and those once
+slaves to sin "obeyed from the heart" and "became enslaved to righteousness"
+(Romans 6:17–18). A slave wants what his Master wants. So love
 comes out of faith, as its fruit, and the faith that justifies is not faith
 formed by love. -/
 @[solaFideDefs]
@@ -972,10 +975,10 @@ def noneRighteousStep : Source :=
   , tradition := .reformedProtestant
   , confidence := .disputed }
 
-/-- **No one has a righteousness of his own.** "There is no one who is righteous,
-not even one" (Romans 3:10), and "no one living is righteous before you" (Psalm
-143:2). So the justified have no righteousness of their own beside Christ's: the
-righteousness they have is His, given to them. -/
+/-- **No one has a righteousness of his own.** "There is no one righteous, not even
+one" (Romans 3:10), and "no one alive is innocent before you" (Psalm 143:2,
+where "innocent" renders the Hebrew verb for being righteous). So the justified have no
+righteousness of their own beside Christ's: the righteousness they have is His, given to them. -/
 @[solaFideDefs]
 def noneRighteousLine : Line Claim :=
   { name := "No one is righteous, not even one (proposed)"
@@ -1105,7 +1108,7 @@ voice of the years before Trent, named with the work it comes from and that
 work's date, and the turns come in the order of those dates; the answer
 proposed here comes last. Where a turn is said to meet an earlier one, the two
 defeat each other, as the solver computes from their premises. -/
-declare_bundle reformationExchange in reformationDispute.finite where
+declare_bundle reformationExchange in reformationDispute.finite dated where
   /-- In December 1521 Melanchthon's *Loci* teaches, from Abraham and Romans 4,
   that "faith alone justifies". -/
   turn ReformationParty.melanchthon from melanchthonLoci
@@ -1353,10 +1356,10 @@ every text holds of it, and a statement follows from the texts when it is true
 in every allowed row, so it can be checked by reading down its column.
 
 Works are asked about twice, at first and afterwards, because every example
-Scripture gives believes first and acts after. Abraham "believed God, and it was
-reckoned to him as righteousness" (Genesis 15:6) years before he offered Isaac
-(Genesis 22). Rahab confessed "the Lord your God is indeed God in heaven above
-and on earth below" (Joshua 2:11) before she hid the spies. A table with one
+Scripture gives believes first and acts after. "Abram believed the Lord, and the Lord
+credited it as righteousness to him" (Genesis 15:6) years before he offered Isaac
+(Genesis 22). Rahab confessed "the Lord your God is God in heaven above and on
+earth below" (Joshua 2:11) before she hid the spies. A table with one
 column for works would have to strike them or leave James out.
 -/
 
@@ -1428,9 +1431,9 @@ def faithTable : TruthTable OnePerson where
 /-! Read down the columns. Rows 2, 4, 6 and 8 break ①: he believes and is not
 justified. Rows 9, 11, 13 and 15 break ②: he is justified without believing,
 which Romans 4:2 calls something "to boast about, but not before God". Rows 3
-and 7 break only ③. They are the faith James calls dead, of one who "says he has
-faith" (James 2:14) and whose works never come: "faith by itself, if it has no
-works, is dead" (James 2:17). They are struck because such faith is not the
+and 7 break only ③. They are the faith James calls dead, of one who "claims to
+have faith" (James 2:14) and whose works never come: "faith, if it does not have
+works, is dead being by itself" (James 2:17). They are struck because such faith is not the
 faith of ①, not because a believer is condemned for lacking works.
 
 Six rows are left: 1, 5, 10, 12, 14 and 16. In each of them Ⓐ, Ⓑ and Ⓒ are
@@ -1444,13 +1447,13 @@ of Isaac came years after Genesis 15:6, and James says it showed his faith:
 together with them), "and by works faith was brought to completion" (ἐκ τῶν
 ἔργων ἐτελειώθη ("as a result of the works, faith was perfected"), James 2:22).
 Rahab confessed before she acted (James 2:25). The thief believed, and his one
-work was to confess Jesus with his mouth: "Jesus, remember me when you come into
-your kingdom" (Luke 23:42). Romans 10:10 joins the two: "one believes with the
-heart, leading to righteousness, and one confesses with the mouth, leading to
+work was to confess Jesus with his mouth: "Jesus, remember me when you come in your
+kingdom" (Luke 23:42). Romans 10:10 joins the two: "with the heart one believes
+and thus has righteousness and with the mouth one confesses and thus has
 salvation". He heard "today you will be with me in paradise" (Luke 23:43). Row 1
 is a believer whose works are there from the start.
 
-James says what the works do: "I by my works will show you faith" (James 2:18),
+James says what the works do: "I will show you faith by my works" (James 2:18),
 κἀγώ σοι δείξω ἐκ τῶν ἔργων μου τὴν πίστιν ("I will show you my faith by my
 works"), "I will show you, out of my works, my faith". The works show the faith;
 they are its evidence. Tyndale drew the same order from Abraham and Rahab in

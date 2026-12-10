@@ -6,12 +6,13 @@ import Testimony.Logic.Credibility
 # TestimonyArguments.BornOfAVirgin.Dispute.Matthew — Scripture's own reading of the Greek word
 
 The chapter "What the Septuagint's word meant" weighs what the Septuagint's
-παρθένος ("virgin" or "young woman") meant by what scholars say of the Greek. A reader of the Bible
-asks another question first: **what does Scripture itself make of the word?** Matthew
-quotes the Septuagint's Isaiah 7:14 word for word, ἡ παρθένος ("the virgin"), of Mary, who
-conceived "before they came together" (1:18) and whom Joseph "knew not until she
-had borne a son" (1:25). If Scripture is its own interpreter, the word in the
-text Matthew quotes has the sense he gives it: "virgin".
+παρθένος ("virgin" or "young woman") meant by what scholars say of the Greek. A
+reader of the Bible asks another question first: **what does Scripture itself
+make of the word?** Matthew quotes the Septuagint's Isaiah 7:14 word for word, ἡ
+παρθένος ("the virgin"), of Mary, who conceived "before they came together"
+(1:18) and of whom Matthew says Joseph "did not have marital relations with her
+until she gave birth to a son" (1:25). If Scripture is its own interpreter, the
+word in the text Matthew quotes has the sense he gives it: "virgin".
 
 Two positions meet:
 

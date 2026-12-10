@@ -7,6 +7,7 @@ import Testimony.Checks.Prose
 import Testimony.Checks.Ontology
 import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
+import Testimony.Checks.Rebuttals
 import Testimony.Checks.Readings
 import Testimony.Checks.Refutations
 import Testimony.Checks.Standings
@@ -49,9 +50,9 @@ instance sources : Testimony.Semantics.HasSources TestimonyArguments.SolaFide.Cl
 /--
 info: the shared ontology, in every argument:
 Sola fide
-  joins: 7, with no definition: 4
+  joins: 8, with no definition: 5
   not a ground: held by 5, used of a text or voice by 14; derives nothing
-  the only means: held by 4, used of a text or voice by 14; derives:
+  the only means: held by 4, used of a text or voice by 15; derives:
     justificationByFaithAlone excludes baptismIsInstrumentalCause
   the whole ground: held by 4, used of a text or voice by 6; derives nothing
   a means is moved by its user: held by 2, used of a text or voice by 0; derives:
@@ -69,7 +70,7 @@ Sola fide
 /--
 info: the fallacy checks, over every argument's lines, each named with its reader:
 Sola fide
-  lines: 110, read: 73, Scripture's own: 0
+  lines: 110, read: 74, Scripture's own: 0
   commit what they declare, as declared:
     bellarmineFormedFaithLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     bellarminePassiveLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
@@ -85,11 +86,14 @@ Sola fide
     rheimsSoulLine (English College at Rheims): ἀγάπη at work in ἐνεργουμένη;
         the author's: θεός, εἷς, πνεῦμα, ἀγαπητός
   attribute a view, against the argument's record:
-    chemnitzAccretionLine (Chemnitz): gregoryTheGreat, unrecorded
-    hippoLine (Augustine): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
-    renewalLine (Augustine): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
+    chemnitzAccretionLine (Chemnitz): gregoryTheGreat, borne out by gregoryHeldAFireBeforeJudgment
+    hippoLine (Augustine): augustine, borne out by augustineGivesBothSenses;
+        latinWest, borne out by latinWestReadJustifyAsAChange
+    renewalLine (Augustine): augustine, borne out by augustineGivesBothSenses;
+        latinWest, borne out by latinWestReadJustifyAsAChange
     sandersLine (Dunn): secondTempleJudaism, unrecorded
-    trentWordLine (Trent): augustine, borne out by augustineGivesBothSenses; latinWest, unrecorded
+    trentWordLine (Trent): augustine, borne out by augustineGivesBothSenses;
+        latinWest, borne out by latinWestReadJustifyAsAChange
   state that a word keeps its sense, argued by no reader they cite at both places:
     bellarmineFaithIsAWorkLine (Bellarmine): ergaNomou
     catholicJamesWordLine (Trent): erga, dikaioo
@@ -108,6 +112,14 @@ Sola fide
 -/
 #guard_msgs in
 #check_fallacies under TestimonyArguments.SolaFide
+
+/--
+info: rebuttals, each checked against the reading it answers: 2
+  loveMovesFaithAgainstPaulsUsage (Bellarmine: loveMovesFaith, against the author's usage)
+  loveMovesFaithExcludedByCalvin (Bellarmine: loveMovesFaith, excluded by faithWorksThroughLove)
+-/
+#guard_msgs in
+#check_rebuttals under TestimonyArguments.SolaFide
 
 /-- info: each sentence calling a need unstated, borne out: 0 -/
 #guard_msgs in
@@ -168,7 +180,7 @@ historyDispute.finite:
 jamesDispute.finite:
   hidden premises: 0; lines not read: 4
 jesusWordsDispute.finite:
-  hidden premises: 0; lines not read: 1
+  hidden premises: 0; lines not read: 0
 reformationDispute.finite:
   hidden premises: 0; lines not read: 11
 reformersAnswerDispute.finite:

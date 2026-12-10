@@ -16,16 +16,17 @@ signs of Justification obtained, but not a cause of the increase thereof".
 
 The Reformed answer is short, and it starts in a courtroom.
 
-> "If there is a dispute between men and they come into court and the judges
-> decide between them, acquitting the innocent and condemning the guilty"
-> (Deuteronomy 25:1).
+> "If controversy arises between people, they should go to court for judgment.
+> When the judges hear the case, they shall exonerate the innocent but condemn
+> the guilty" (Deuteronomy 25:1).
 
-> "He who justifies the wicked and he who condemns the righteous are both alike
-> an abomination to the LORD" (Proverbs 17:15).
+> "The one who acquits the guilty and the one who condemns the innocent—both of
+> them are an abomination to the Lord" (Proverbs 17:15).
 
-Paul uses the same pair of words of God: "It is God who justifies. Who is to
-condemn?" (Romans 8:33–34). A judge's verdict acquits or condemns. Nobody leaves
-a courtroom more acquitted than the man beside him, and nobody is acquitted a
+Where the NET has "exonerate" and "acquits", the Greek Old Testament has δικαιόω
+("justify"). Paul uses the same pair of words of God: "It is God who justifies.
+Who is the one who will condemn?" (Romans 8:33–34). A judge's verdict acquits or condemns. Nobody
+leaves a courtroom more acquitted than the man beside him, and nobody is acquitted a
 little now and more later. So if justification is a verdict, it has no
 degrees, and there is no "increase of justification" for works to cause.
 
