@@ -176,7 +176,8 @@ declare_dispute genesisDispute := genesisPartyNode using bornOfAVirginDefs
   /-- **Who defeats whom**, all nine pairs: Luther and Leupold defeat each other,
   Luther and Lewis defeat each other, and nothing else. Every cell is computed
   from what the parties hold by `Horn.defeats?` and checked by the kernel. -/
-  defeats [(.wording, .posterity), (.posterity, .wording), (.wording, .idiom), (.idiom, .wording)]
+  defeats
+    both [.wording] × [.posterity, .idiom]
   /-- **No support**, in all nine pairs: no party's conclusion is another's
   premise. Every cell is computed by `supports?` and checked by the kernel. -/
   supports []

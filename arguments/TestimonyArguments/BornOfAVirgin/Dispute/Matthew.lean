@@ -140,7 +140,8 @@ declare_dispute matthewDispute := matthewPartyNode using bornOfAVirginDefs
   /-- **Who defeats whom**, all four pairs: Matthew's reading and Wegner defeat
   each other, and nothing else. Every cell is computed from what the parties hold
   by `Horn.defeats?` and checked by the kernel. -/
-  defeats [(.matthew, .drift), (.drift, .matthew)]
+  defeats
+    both [.matthew] × [.drift]
 
 /-- Why nothing prevails: each party is defeated by the other. -/
 declare_verdict matthewStandoff for matthewDispute :

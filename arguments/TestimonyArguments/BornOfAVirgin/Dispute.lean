@@ -537,9 +537,8 @@ declare_dispute isaiahDispute := partyNode using bornOfAVirginDefs
   checked by the kernel; the table is what the computation is checked
   against. -/
   defeats
-    [ (.critical, .scriptural), (.scriptural, .critical), (.berry, .critical)
-    , (.postell, .critical), (.motyer, .critical), (.micah, .critical)
-    , (.critical, .berry), (.critical, .motyer), (.critical, .micah) ]
+    both [.critical] × [.scriptural, .berry, .motyer, .micah]
+    oneWay [(.postell, .critical)]
   /-- **Nothing supports anything** in the Isaiah dispute, in all thirty-six pairs:
   no party's conclusion entails a claim another rests on. Several conclusions do
   entail other parties' inference steps — Berry's and Postell's entail each

@@ -343,8 +343,7 @@ declare_dispute promiseDispute := promisePartyNode using bornOfAVirginDefs
   the syntax and the scene, and each defeats him back; and nothing else. Every cell is computed
   from what the parties hold by `Horn.defeats?` and checked by the kernel. -/
   defeats
-    [ (.fulfilment, .westermann), (.westermann, .fulfilment), (.syntax, .westermann)
-    , (.westermann, .syntax), (.scene, .westermann), (.westermann, .scene) ]
+    both [.westermann] × [.fulfilment, .syntax, .scene]
 
 /-- Why nothing prevails: every party has a defeater. -/
 declare_verdict promiseStandoff for promiseDispute :

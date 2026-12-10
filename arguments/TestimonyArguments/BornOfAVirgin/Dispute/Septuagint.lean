@@ -489,10 +489,8 @@ declare_dispute septuagintDispute := septuagintPartyNode using bornOfAVirginDefs
   neither defeats it; and nothing else. Every cell is computed from what the
   parties hold by `Horn.defeats?` and checked by the kernel. -/
   defeats
-    [ (.drift, .witness), (.witness, .drift), (.drift, .usage), (.usage, .drift)
-    , (.drift, .laws), (.laws, .drift), (.dinah, .drift)
-    , (.miller, .witness), (.witness, .miller), (.miller, .usage), (.usage, .miller)
-    , (.miller, .laws), (.laws, .miller), (.dinah, .miller) ]
+    both [.drift, .miller] × [.witness, .usage, .laws]
+    oneWay [(.dinah, .drift), (.dinah, .miller)]
   /-- **One support**, in all thirty-six pairs: Rico and Gentry's conclusion is the
   witness's contested ground, that "virgin" is a sense of παρθένος ("virgin" or "young woman"). The
   library draws a support only where one party's conclusion is, word for word, another's
