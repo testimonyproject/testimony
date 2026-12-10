@@ -90,10 +90,7 @@ declare_dispute spiritBaptismDispute := viewNode using spiritBaptismDefs
   subsequence view defeat each other on the same point. Every cell is checked by
   the kernel. -/
   defeats
-    [ (.conversion, .pentecostal), (.conversion, .holiness)
-    , (.pentecostal, .conversion), (.pentecostal, .sacramental)
-    , (.holiness, .conversion), (.holiness, .sacramental)
-    , (.sacramental, .pentecostal), (.sacramental, .holiness) ]
+    both [.conversion, .sacramental] × [.pentecostal, .holiness]
   /-- **Nothing supports anything**, in all 16 pairs. Every cell is checked by
   the kernel. -/
   supports []
