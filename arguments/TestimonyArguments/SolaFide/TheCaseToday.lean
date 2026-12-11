@@ -104,24 +104,31 @@ then there is no inner righteousness for works to increase, and canon 24 has
 nothing to act on. If justification includes "the sanctification and renewal of
 the inward man" (Session VI, ch. 7), works done in grace can increase it. The
 chapter "What Trent means by justification" weighs the step from the courtroom
-sense of the word to "and nothing more". It is rated `disputed` there, which
-means a cited writer grants its grounds and denies its conclusion: Trent grants
-the courtroom sense and denies "nothing more". Craig's argument from Romans
-8:33–34, "It is God who justifies. Who is the one who will condemn?", shows the
-courtroom sense, which Trent already grants. It does not reach "nothing more",
-so the rating stands, and on this question the modern case leaves Rome and the
-Reformers parting at that one step.
+sense of the word to "and nothing more" in two ways, because Trent's definition
+can be read in two ways.
 
-So canon 24 is not false by the meaning of the word alone. A verdict has no
-degrees: Calvin and the Westminster Assembly answered the canon that way ("The
-Reformers answer"), and that answer stands only if "justify" means the verdict
-and nothing more. The same chapter on Trent's definition takes it both ways. Read
-as a claim about what Paul's word means, the definition meets the argument from
-usage, and Romans 4, at that `disputed` step. Read as a claim about what God does
-in justifying, nothing about the word reaches it, and it meets Paul only through
-Galatians and Romans 4 read for the reality, again at `disputed` steps. The canon
-rests on that definition, so it falls for a reader who grants the disputed step
-on the horn he takes, and stands for one who denies it, as Trent does.
+Read as a claim about what Paul's word means, the definition loses. Trent grants
+the courtroom sense and denies "nothing more", but every road it and its modern
+defenders take to "renewal" gives the Greek verb a sense its own uses do not
+show: Augustine's Latin *iustificare*, "make righteous", read as Paul's Greek;
+the adjective of Romans 5:19 read as the verb; or a verdict said to do what it
+declares. The build strikes such a step from a dissent, whichever side takes it,
+so the step about the word is rated `wellSupported`, and Trent's definition,
+taken as a claim about the word, cannot be defended
+(`trent_on_pauls_word_indefensible`). Craig's argument from Romans 8:33–34, "It
+is God who justifies. Who is the one who will condemn?", is the same courtroom
+sense, and the meaning of the word is settled on his side.
+
+Read as a claim about what God does in justifying, the definition is untouched,
+because nothing about a word reaches what God does. There it meets Paul only
+through Galatians and Romans 4 read for the reality, at steps rated `disputed`:
+a cited reader grants their grounds and denies their conclusion, as Augustine
+accepts Romans 4 and reads it as God making the ungodly godly. So canon 24 does
+not fall by the meaning of the word alone. A verdict has no degrees, and Calvin
+and the Westminster Assembly answered the canon that way ("The Reformers
+answer"). That answer stands for a reader who grants the disputed step about the
+reality, and the canon stands for one who denies it, as Trent does. On this
+question the modern case leaves Rome and the Reformers parting at that one step.
 
 ## The thief on the cross
 

@@ -173,12 +173,37 @@ The case depends on this answer. Take it away and sola fide does not follow
 (`grace_needs_no_answer_to_james`), because James bears on "not by works", the
 part he appears to contradict.
 
-## The positions weighed against each other
+## What is proven, and how
 
-So far the question has been what follows from each position's own premises.
-The chapter "Weighing the positions" asks a different one: when the positions
-are set against one another, which survive? It uses three words in a sense of
-its own.
+Everything this book claims to prove falls into four kinds. Each is a result the
+build checks, named in brackets after the sentence that states it.
+
+The first kind is what follows from a position's own premises, whatever anyone
+thinks of those premises. These are proofs of logic, and a reader who rejects a
+conclusion has to reject a premise.
+
+- Grant the Reformed premises, and sola fide follows (`reformed_establishes`).
+  Trent's premises do not lead to it, and a consistent reading of them shows how
+  (`tridentine_not_establishes`).
+- The case does not hang on one text. Paul's "works of the law", Luke's
+  "saved", Peter's yoke and John's "believe" each carry it alone, so someone who
+  denies sola fide has to answer all four (`lexical_premises_jointly_load_bearing`).
+- Grace, and "not by works", depend on none of those disputed readings, because
+  other verses say "not of works" in as many words
+  (`grace_and_works_rest_on_no_lexical_premise`). What the readings decide is
+  whether faith is named as the means.
+- The answer to James 2:24 is load-bearing: take it away and sola fide does not
+  follow (`james_harmonisation_is_load_bearing`).
+- Trent's objection rests on its definition of justification. Keep all the rest
+  of Trent's case, put the Reformed distinction between justification and the
+  sanctification that follows it in place of that definition, and "salvation is
+  not apart from works" no longer follows (`trent_objection_rests_on_its_definition`).
+  Denying that justification is a verdict only does not by itself deny sola
+  fide, as the Finnish reading of Luther shows
+  (`forensic_justification_not_load_bearing`).
+
+The second kind is what survives when the positions are set against each other.
+Here the ratings count, and three words are used in a sense of their own.
 
 - One position **defeats** another when it contradicts it and rests on premises
   rated at least as well.
@@ -190,24 +215,60 @@ its own.
 Seventeen positions are heard: the four strands, each argued alone; Trent; the
 apocalyptic reading; Sanders and his critics; Jervell; Aquinas on John, and
 Luther's answer; Chrysostom on John 3:36, and the Reformed answer; Paul's gospel
-in Galatians; and three positions on what Paul's word "justify" means.
+in Galatians; and three positions on what Paul's word "justify" means. Two
+things are forced.
 
-The meaning of Paul's verb "justify" (δικαιόω) is forced
-(`pauls_word_prevails`). It is argued two ways, from the word's usage and from
-Romans 4, and both take the step from the courtroom sense of the verb to "and it
-means nothing more". Trent grants the courtroom sense and denies the "nothing
-more", but its reason reads the Greek word through the Latin *iustificare*,
-"make righteous", a sense found in no use of the Greek word. A step like that
-does not count as a dissent, whichever side takes it, so the step is rated
-`wellSupported`, and Trent's definition, taken as a claim about what Paul's word
-means, cannot be defended (`trent_on_pauls_word_indefensible`).
+- The meaning of Paul's verb "justify" (δικαιόω) is forced
+  (`pauls_word_prevails`). It is argued two ways, from the word's usage and from
+  Romans 4, and both take the step from the courtroom sense of the verb to "and
+  it means nothing more". Trent grants the courtroom sense and denies the
+  "nothing more", but its reason reads the Greek word through the Latin
+  *iustificare*, "make righteous", a sense found in no use of the Greek word. A
+  step like that does not count as a dissent, whichever side takes it, so the
+  step is rated `wellSupported`, and Trent's definition, taken as a claim about
+  what Paul's word means, cannot be defended (`trent_on_pauls_word_indefensible`).
+  The same holds when only Rome and the Reformers are heard
+  (`reformation_settles_pauls_word`), and when Trent is left out, where Paul's
+  gospel, that justification is not the renewal of the inward person, is forced
+  too (`without_trent_pauls_gospel_and_word_prevail`).
+- Jesus' own sayings in Luke are forced when they are heard with Trent and with
+  each reading of Matthew 7 and 19 (`jesus_words_force_luke`). The tax collector
+  "went down to his home justified" (Luke 18:14) on a plea for mercy, and the
+  step from that plea to "faith suffices" outranks Trent's definition, so Trent
+  cannot be defended against Jesus' words (`trent_indefensible_against_luke18`).
+  This holds under the evidence standard. Under the tradition standard, where a
+  council's word counts as evidence, the step is weighed as `disputed`, and
+  nothing is forced (`luke_eighteen_turns_on_the_standard`).
 
-Everything else ties. Every other position rests on something rated `disputed`,
-and every other attack between Trent and a Reformed strand runs in both
-directions.
-Luke's case, Paul's gospel and Trent can each be defended, and none is forced.
-John's case ties with Trent, the apocalyptic reading, Aquinas and Chrysostom, as
-the other strands tie with their rivals.
+The third kind is a reading shown wrong, for a reason the build checks against
+the Greek. Paul writes "the payoff (ὀψώνιον) of sin is death, but the gift
+(χάρισμα) of God is eternal life" (Romans 6:23). Aquinas holds that eternal life
+is merited, and merit, as he defines it, is a price paid for work, so his reading
+makes the gift also a payoff. The build finds the "but" between the two words in
+the Greek, and charges the reading as taking a word for what its own verse sets
+it against (`aquinas_reads_the_gift_as_a_payoff`). So Calvin's step, that the
+reward is an inheritance given to sons by adoption, and his reading of the
+verse, stand at `wellSupported` against Aquinas, under every standard
+(`calvin_step_stands_against_aquinas`). Trent's own word, that eternal life is
+rendered to merits, is still rated `disputed`, because the Catholic side of the
+*Joint Declaration* takes "meritorious" to mean only that a reward is promised,
+which makes no gift a payoff.
+
+The fourth kind is what stays open, each side defensible and neither forced.
+
+- *Faith alone* itself. Trent, as Trent states its definition, is a claim about
+  what God does in justifying, not about the word, and nothing about the word
+  reaches it (`lexical_case_does_not_reach_what_god_does`). It meets Paul at
+  steps rated `disputed`, and every Reformed strand ties with it (`trent_defensible`,
+  `trent_not_forced`, `trent_defensible_with_pauls_word`,
+  `sola_fide_not_forced_in_the_reformation_dispute`).
+- Each strand against its own rival: Paul's case against the apocalyptic
+  reading, Peter's against Jervell, John's against Aquinas and Chrysostom,
+  Sanders against his critics.
+- Matthew 7:21–23 and 19:16–22, each read both ways; Abraham, where the texts of
+  Genesis alone do not decide; and whether works are a cause of the increase of
+  justification, which is the one question on which Trent and the modern case
+  part (`trent_and_the_modern_case_part_on_the_cause`).
 
 ## The story, in the order it was told
 
@@ -275,7 +336,8 @@ compared case by case.
   Paul").
 - **Is Trent's definition about Paul's word, or about what God does?** Taken as
   a claim about the word, it cannot be held with the arguments about the word,
-  and ties with them at the step from the courtroom sense to "nothing more".
+  and loses to them at the step from the courtroom sense to "nothing more",
+  because its reasons give the Greek verb senses its own uses do not show.
   Taken as a claim about what God does, nothing about the word reaches it, and
   it meets Paul at steps rated `disputed`: Augustine accepts Romans 4 and reads
   it as God making the ungodly godly ("What Trent means by justification").
@@ -315,12 +377,12 @@ reached.
   John 3:5 is examined under each of the four readings of its "water" ("Is
   baptism how we are justified?").
 - **What did the Reformation itself decide? And without Trent, would Scripture
-  establish sola fide?** Heard as Rome and the Reformers alone, nothing is
-  forced, not even the meaning of Paul's word. Heard without Trent, two things
-  are forced: Paul's gospel, and the meaning of Paul's word. *Faith alone* still is not, and
-  neither is Luke's "faith suffices". Campbell, Sanders and Dunn, Jervell, and
-  Aquinas each still stand against one strand, and Chrysostom against all four
-  ("Weighing the positions").
+  establish sola fide?** Heard as Rome and the Reformers alone, one thing is
+  forced, the meaning of Paul's word, and *faith alone* is not. Heard without
+  Trent, two things are forced: Paul's gospel, and the meaning of Paul's word.
+  *Faith alone* still is not, and neither is Luke's "faith suffices". Campbell,
+  Sanders and Dunn, Jervell, and Aquinas each still stand against one strand, and
+  Chrysostom against all four ("Weighing the positions").
 - **How firm are the ratings?** Each rating a verdict depends on is recomputed
   under three standards ("Why each step is rated as it is").
 
@@ -335,9 +397,11 @@ that distinction is checked case by case. Craig's and Ortlund's rules grant that
 the justified do good works, so the charge fails against them; and that rule
 cannot decide between Rome and the Reformers, because Sanders keeps it with
 either side. On the justified believer who does good works they part on one
-question, whether those works increase his justification. That turns on the step
-from the courtroom sense of "justify" to "and nothing more", which is rated
-`disputed` ("Necessary, or a cause? The case today").
+question, whether those works increase his justification. That turns on what
+justification is. The meaning of Paul's word is settled on Craig's side, but
+Trent's definition, read as a claim about what God does, meets Paul at steps
+rated `disputed`, so the question stays open ("Necessary, or a cause? The case
+today").
 
 The claims themselves, each with its number, its source and its rating, are
 listed in the appendix, "The claims and their sources".
