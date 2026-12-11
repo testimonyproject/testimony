@@ -14,23 +14,27 @@ had proposed a New Perspective on Paul or an apocalyptic reading of him. Heard
 that way (`reformationAlone`), the apocalyptic reading, Sanders and his
 critics, and Jervell are set aside. Aquinas and Luther, and Chrysostom and the
 Reformed answer to him, are still heard, and modern scholars are still cited
-for the premises of the positions that remain. Nothing is forced
-(`reformation_dispute_forces_nothing`), not even what Paul's "justify"
-(δικαιόω) means. The arguments from the word step from the courtroom sense of
-the verb to "and it means nothing more", and Trent grants the first and denies
-the second. Trent keeps the verdict, for the justified "are not only reputed,
-but are truly called, and are, just" (Session VI, ch. 7), and Augustine, whom
-Trent follows, gives the courtroom sense himself. So that step is rated
-`disputed`, and Trent's reading of the word ties with the Reformers'.
+for the premises of the positions that remain. One thing is forced, and only
+one: what Paul's "justify" (δικαιόω) means (`reformation_settles_pauls_word`).
+The arguments from the word step from the courtroom sense of the verb to "and it
+means nothing more". Trent grants the first and denies the second, for the
+justified "are not only reputed, but are truly called, and are, just" (Session
+VI, ch. 7). But Trent reaches "renewal" from Augustine's Latin *iustificare*,
+reading the Greek verb off a kindred word, and its modern defenders reach it from
+the adjective of Romans 5:19 or from what God's verdict does. Each of those
+steps gives the verb a sense its own uses do not show, and the build strikes it
+from the dissent. So the step about the word is rated `wellSupported`, and
+Romans 4, read for the word, defeats Trent's reading without being defeated in
+return.
 
 Trent's definition taken as a claim about what God does is not touched by
 anything about the word. There too Trent and the Reformers tie: each defeats the
 other, and the ratings, all `disputed`, cannot choose. Trent as it states its
 definition can be held together with the arguments about the word
 (`trent_defensible_with_pauls_word`). So the Reformation debate, heard alone,
-comes down to two questions: whether Paul's word means more than a verdict, and
-what justification *is*, which is the question of the chapter "What Trent means
-by justification" (`whatTrentsDefinitionClaims`).
+settles what Paul's word means and leaves one question: what justification
+*is*, which is the question of the chapter "What Trent means by justification"
+(`whatTrentsDefinitionClaims`).
 
 ### If Trent were not heard, would Scripture establish sola fide?
 
@@ -63,10 +67,11 @@ make them go away.
 Augustine stays where the full debate has him. In the Reformation hearing,
 his explanation is what Trent's reading of Paul's word rests on. Without Trent,
 it goes out with that reading, since nothing else rests on it. In both he
-remains the cited reader who accepts Romans 4:5–8 and reads it the other way,
-which is why the step from Romans 4 is rated `disputed`. A reader is not removed
-from these pages because he is judged mistaken. The pages show where his reading
-fails, and where it does not.
+remains the cited reader who accepts Romans 4:5–8 and reads it the other way.
+He reads it from the Latin, so where his reading is a reading of Paul's Greek
+verb the step is struck, and the step from Romans 4 is rated `wellSupported`.
+A reader is not removed from these pages because he is judged mistaken. The
+pages show where his reading fails, and where it does not.
 -/
 
 namespace TestimonyArguments.SolaFide
@@ -86,33 +91,34 @@ critics, and Jervell. -/
 declare_hearing reformationAlone := solaFideDispute
   except [Party.apocalyptic, .sanders, .critics, .jervell]
 
-/-- Why the Reformation debate forces nothing. Each Reformed position is defeated
-by Trent. Trent is defeated by Paul's case, and by Luke's, Peter's and Paul's
-gospel. Trent taken as a claim about Paul's word is defeated by the argument
-from the word, and that argument, and Romans 4 read for the word, by Trent
-taken that way. Aquinas and Luther, and Chrysostom and the Reformed answer to
-him, defeat each other. Every one of these attacks is answered in return. -/
-declare_verdict reformationSettlesNothing for reformationAlone :
-    .nothingGrounded
+/-- How the Reformation debate is settled as far as it can be, in two stages.
+Nothing defeats Romans 4 read for Paul's word, so it comes first. It defeats
+Trent taken as a claim about the word, the one attacker of the argument from
+usage, which comes second. Every other position has an attacker it leaves
+unanswered: each Reformed strand has Trent, and Trent has Paul's case, Luke's,
+Peter's and Paul's gospel; Trent taken as a claim about the word has Romans 4;
+Aquinas and Luther, and Chrysostom and the Reformed answer to him, have each
+other. -/
+declare_verdict reformationSettlesTheWord for reformationAlone :
+    .groundedExactly [Witness.listSub _ [.romansOnTheWord], Witness.listSub _ [.lexical]]
       (Witness.Table.sub _
         [ (.pauline, .trent), (.dominical, .trent), (.apostolic, .trent)
-        , (.trent, .pauline), (.gospel, .trent), (.trentOnPaulsWord, .lexical)
-        , (.lexical, .trentOnPaulsWord), (.romansOnTheWord, .trentOnPaulsWord)
+        , (.trent, .pauline), (.gospel, .trent), (.trentOnPaulsWord, .romansOnTheWord)
         , (.johannine, .trent), (.aquinas, .luther), (.luther, .aquinas)
         , (.chrysostom, .pauline), (.sanctification, .trent) ])
-  /-- **The Reformation debate, heard alone, forces nothing.** Heard as Rome and the
-  Reformers alone, every position is in a tie the debate cannot settle, the
-  meaning of Paul's word among them. The arguments from the word take a step,
-  from the courtroom sense of "justify" (δικαιόω) to "and nothing more", that
-  Trent grants the starting points of and denies, because the justified "are not
-  only reputed, but are truly called, and are, just" (Session VI, ch. 7). So that
-  step is rated `disputed`, and Trent's reading of the word ties with them, so
-  both it and the Reformers' can be defended (`trent_defensible_with_pauls_word`
-  holds Trent as it states its definition together with the arguments about the
-  word). -/
-  proves @[headline] reformation_dispute_forces_nothing
+  /-- **The Reformation debate, heard alone, settles what Paul's word means, and
+  nothing else.** Heard as Rome and the Reformers alone, exactly two positions are
+  forced: Romans 4 read for Paul's "justify" (δικαιόω), and the argument from how
+  Paul uses the word. Both step from the courtroom sense of the verb to "and
+  nothing more". Trent grants the first and denies the second, but every road it
+  and its modern defenders take to "renewal" gives the verb a sense its own uses
+  do not show, and those steps are struck. So the step is rated `wellSupported`,
+  and Trent's reading of the word cannot be defended. Every other position is in a
+  tie the debate cannot settle, and Trent as it states its definition can be held
+  with the arguments about the word (`trent_defensible_with_pauls_word`). -/
+  proves @[headline] reformation_settles_pauls_word
 
-#print axioms reformation_dispute_forces_nothing
+#print axioms reformation_settles_pauls_word
 
 /-- Why Trent can be defended in the Reformation debate: it can be held with the
 arguments about Paul's word, and it answers every position that attacks it. -/

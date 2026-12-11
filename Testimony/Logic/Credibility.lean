@@ -209,6 +209,22 @@ structure Dissent (α : Type) where
   position : ArgumentPackage α
   /-- Claims the position asserts that a text refutes. -/
   refuted : List (Refutation α) := []
+  /-- Steps of the position that give a word a sense the word's own uses do not
+  show: drawn from no use of the word, or read off a kindred word. They are filled
+  in by the check that finds them (`Dissent.strikingMadeUpSenses`, in
+  `Testimony.Semantics.MadeUp`),
+  never by hand. -/
+  madeUp : List (Formula α) := []
+
+/-- **Whether two formulas are written the same**, by structural recursion, so
+that the kernel can reduce it; the derived `DecidableEq` of `Formula` does not. -/
+def Formula.same [DecidableEq α] : Formula α → Formula α → Bool
+  | .atom a, .atom b => decide (a = b)
+  | .falsum, .falsum => true
+  | .and a b, .and c d => Formula.same a c && Formula.same b d
+  | .or a b, .or c d => Formula.same a c && Formula.same b d
+  | .imp a b, .imp c d => Formula.same a c && Formula.same b d
+  | _, _ => false
 
 namespace Dissent
 
@@ -229,11 +245,12 @@ def struck (d : Dissent α) : List α :=
 
 variable [DecidableEq α] in
 /-- **The premises the checks weigh**: the position's, with every struck claim
-taken out, and every step drawn from one. A dissent counts only on evidence the
+taken out, and every step drawn from one, and every step that makes up a word's
+sense. A dissent counts only on evidence the
 texts leave standing. A denial of a struck claim is not drawn from it, and
 stays. -/
 def premises (d : Dissent α) : List (Formula α) :=
-  d.position.premises.filter fun
+  d.position.premises.filter fun φ => !d.madeUp.any (Formula.same φ) && match φ with
     | .atom a => !d.struck.contains a
     | .imp (.atom _) .falsum => true
     | .imp b _ => !(atomsOf b).any d.struck.contains

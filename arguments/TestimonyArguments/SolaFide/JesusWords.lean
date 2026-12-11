@@ -120,9 +120,10 @@ definition is taken.
   is at the step from the courtroom sense to "and nothing more", which Trent
   grants the start of and denies, because the justified "are not only reputed,
   but are truly called, and are, just" (Session VI, ch. 7). In the main debate,
-  Trent taken this way ties with the arguments about the word
-  (`trent_on_pauls_word_defensible`). Luke 18 adds no fourth meeting: no reader
-  cited here takes "justified" at 18:14 as the renewal itself.
+  Trent taken this way cannot be defended, because Romans 4 read for the word
+  defeats it and nothing answers that (`trent_on_pauls_word_indefensible`).
+  Luke 18 adds no fourth meeting: no reader cited here takes "justified" at
+  18:14 as the renewal itself.
 - **As a claim about what God does**, that when He justifies He also renews,
   nothing about the word reaches it. Taken this way, Trent can be held with
   every premise of the argument from usage

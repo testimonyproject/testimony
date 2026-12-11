@@ -41,7 +41,7 @@ info: every claim resting where the copies differ takes a reading, rated no high
 
 /--
 info: every dispute, as an AIF graph meeting Definition 1.1:
-Howell2003.hearingFinite: 87 I, 38 RA, 45 CA, 1 PA, 212 edges
+Howell2003.hearingFinite: 87 I, 38 RA, 45 CA, 2 PA, 214 edges
 and 0 hearings, drawn with the disputes they restrict
 -/
 #guard_msgs in

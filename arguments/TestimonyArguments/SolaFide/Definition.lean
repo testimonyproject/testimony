@@ -90,12 +90,14 @@ Put together, the two ways come to this (`whatTrentsDefinitionClaims`). Each way
 of taking the definition is fair, since
 Trent read either way can still be held without contradiction, and each is
 answered. The first cannot be held with the arguments about Paul's word: it
-meets them three times, each at the same step, rated `disputed`. The second is
+meets them three times, each at the same step, rated `wellSupported`, because
+its own step there reads Paul's verb through the Latin and is struck. The
+second is
 untouched by anything about the word, and conflicts with Paul's gospel and with
 Romans 4, each time at a step
 rated `disputed`. So a reader who grants that step rejects the definition taken
-that way, and a reader who denies it need not. This chapter does not decide
-which way Trent means it.
+that way, and a reader who denies it need not. Which way Trent means it is left
+to the reader.
 
 One premise, that Paul has his own words for renewal
 (`paulNamesRenewalOtherwise`), is cited to Scripture alone: it says what the
@@ -584,10 +586,12 @@ theorem lexical_case_does_not_reach_what_god_does :
 turns on one step: with the courtroom sense, Paul's own words for renewal and
 the rule of least meaning, "justify" does not mean renewal. What that
 contradicts is Trent's definition together with this way of taking it, and
-nothing else in Trent. Every link is rated above `disputed` but that step, which is
-`disputed`: Trent grants its starting points and denies its conclusion, because
-the justified "are not only reputed, but are truly called, and are, just,
-receiving justice within us" (Session VI, ch. 7). -/
+nothing else in Trent. Every link is rated above `disputed`, that step
+`wellSupported`. Trent grants its starting points and denies its conclusion,
+because the justified "are not only reputed, but are truly called, and are,
+just, receiving justice within us" (Session VI, ch. 7), but it reaches "make
+righteous" through the Latin *iustificare*, a sense no use of the Greek word
+shows, so its step does not count as a dissent. -/
 def whereTrentsWordReadingFalls : Because lexicalCase tridentineOnPaulsWord :=
   Because.ofChecks lexicalLine.step lexicalLine.grounds [] lexicalLine.grounds
     [ p .justificationIncludesSanctification
@@ -609,10 +613,10 @@ what the Greek word means. That Augustine explained it so is not in question; it
 is rated `consensus`. But a Latin explanation does not settle what the Greek
 word means in Paul, and the courtroom sense, Paul's own words for renewal and
 the rule of least meaning say it does not mean renewal. That last step is rated
-`disputed`, so the break is a tie, not a refutation: Trent grants the starting
-points and denies the step, reading Paul with Augustine, for whom "being
-justified" signifies "being made righteous" (*On the Spirit and the Letter*
-26.45). -/
+`wellSupported`. Trent grants the starting points and denies the step, reading
+Paul with Augustine, for whom "being justified" signifies "being made righteous"
+(*On the Spirit and the Letter* 26.45), and that sense of the Latin word is
+found in no use of the Greek one, so the denial is struck. -/
 def whereTheLatinReadingFalls : Because lexicalCase tridentineOnPaulsWord :=
   Because.ofChecks lexicalLine.step lexicalLine.grounds [] lexicalLine.grounds
     [ p .augustineReadsJustifyAsMakeRighteous
@@ -701,7 +705,7 @@ counted to the ungodly is sin not counted, by the rule of least meaning, to "the
 verb does not also mean renewal". What it contradicts is Trent's definition
 taken this way. Every link is rated `wellSupported` or better but that step,
 which uses the rule of least meaning as the argument from usage does, and is
-rated `disputed` for the same reason. It arrives from one passage where the
+rated `wellSupported` for the same reason. It arrives from one passage where the
 argument from usage arrives from the word. -/
 def whereRomansFourMeetsTheWordReading : Because romansFourOnTheWord tridentineOnPaulsWord :=
   Because.ofChecks glossByLeastMeaning
@@ -754,12 +758,13 @@ justification is the sanctification and renewal of the inward person.
 *Taken as a claim about what Paul's word means*, namely that "justify" (δικαιόω)
 means that renewal, it cannot be held with the arguments about the word. It meets
 them three times, each at the step from the courtroom sense to "and nothing
-more", rated `disputed`: against the argument from usage, as Trent states the
+more", rated `wellSupported`: against the argument from usage, as Trent states the
 definition; against the same argument, at the Latin explanation this reading
 rests on ("being justified" as "being made righteous"); and against Romans 4
 read for the word. A reader who grants that step rejects the definition taken
-this way. A reader who denies it, as Trent does because the justified are "truly
-called, and are, just" (Session VI, ch. 7), need not.
+this way. Trent denies it, because the justified are "truly called, and are,
+just" (Session VI, ch. 7), but reaches that sense of the word through the Latin,
+so its denial does not count against the step.
 
 *Taken as a claim about what God does in justifying*, namely that He also
 renews, nothing about the word reaches it: neither the argument from usage nor

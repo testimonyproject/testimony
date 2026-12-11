@@ -325,9 +325,12 @@ shows one that does not (`faithDenialAnswered`), the James dispute one that does
 
 The library says a reading is right in one sense only: the dispute forces it. A reading is
 forced when it is in the grounded extension — every rival reading is indefensible, given
-premises that are cited and rated. Paul's word is not forced in that sense
-(`sola_fide_dispute_forces_nothing`): the lexical case takes a step rated `disputed`, from the
-courtroom sense of the verb to "and nothing more", and Trent's reading of the word ties with it.
+premises that are cited and rated. Paul's word is forced in that sense
+(`pauls_word_prevails`): the lexical case's step from the courtroom sense of the verb to "and
+nothing more" is rated `wellSupported`, because Trent's dissent from it reads the Greek verb
+through the Latin *iustificare* ("make righteous"), a sense no use of the Greek word shows, and
+such a step is struck from every side's dissent. Trent's reading of the word cannot be defended
+(`trent_on_pauls_word_indefensible`).
 For James, four things are missing.
 
 1. **The dispute now exists** (`TestimonyArguments.SolaFide.James`), with the Catholic reading as
