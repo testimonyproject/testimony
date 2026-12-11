@@ -303,7 +303,10 @@ reached.
   justification ("James 2:24" and "Trent's two Latin texts").
 - **What does Jesus Himself say?** The tax collector "went down to his home
   justified" (Luke 18:14). Trent's case is consistent with every word of the
-  parable, and meets it where it meets Luke 7:50. Matthew 7:21–23 and 19:16–22
+  parable, and meets it where it meets Luke 7:50, at its own definition. Calvin's
+  step from the plea to "faith suffices" outranks that definition, so Luke's
+  sayings are forced, except under the tradition standard, where a council's
+  word counts and nothing is. Matthew 7:21–23 and 19:16–22
   are each read both ways, and neither settles its question alone ("What Jesus'
   own words say about faith and works").
 - **Is baptism necessary?** Trent makes water baptism the instrument of

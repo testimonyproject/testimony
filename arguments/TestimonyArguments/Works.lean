@@ -177,6 +177,24 @@ which Open Library records as OL7171440M. It carries no ISBN. -/
   , publisher := "John Murray"
   , place := some "London" }
 
+/-- Stettler's article: Paul did not invent justification without works, because
+Jesus taught it first, in narrative form, in the parable of the Pharisee and the
+tax collector (Luke 18:9–14), and the formulas Paul quotes in Galatians 2:16 and
+Romans 3:28 may have been framed from that parable. Known from the article's
+abstract and the Tübingen repository's record; the identifiers were checked
+against Crossref. -/
+@[bib_entry] def stettlerJustificationByFaith : BibEntry := .article
+  { core :=
+      { key := "stettler-did-paul-invent-justification-2015"
+      , contributors := { authors := [.person "Hanna" "Stettler"] }
+      , title := "Did Paul Invent Justification by Faith?"
+      , year := some { value := 2015 }
+      , identifiers := [.doi "10.53751/001c.29395"] }
+  , journal := "Tyndale Bulletin"
+  , volume := some "66"
+  , issue := some "2"
+  , pages := some (161, 196) }
+
 /-- Schreiner's article on James and Paul: "the works necessary for justification
 aren't the basis for salvation and in that sense don't contribute to salvation.
 They are the necessary evidence for and fruit of salvation" (p. 55). Read in the

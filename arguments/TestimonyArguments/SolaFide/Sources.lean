@@ -56,19 +56,31 @@ def trentOnMerit : Source :=
   , tradition := .romanCatholic
   , confidence := .consensus }
 
-/-- **Trent, applied to Luke 18, contests the step from it.** Trent never cites Luke
-18, and accepts that nothing before justification, "whether faith or works",
-merits it (ch. 8). But it requires the dispositions it lists, fear, hope,
-beginning to love God, and penitence (ch. 6), and it condemns whoever says
-"nothing else is required to co-operate" (canon 9). Read by those chapters, the
-tax collector's humility and contrition are dispositions his justification
-required, and not a plea that was enough alone. So the step from the plea to
-"faith suffices" is `disputed`. -/
-def trentAgainstThePleaAlone : Source :=
-  { primary := .work waterworthTrent (.page 45)
-  , supporting := [.work waterworthTrent (.pages 33 34)]
-  , tradition := .romanCatholic
-  , confidence := .disputed }
+/-- **Who draws the step from Luke 18 to "faith suffices".** Calvin, on 18:13–14:
+the tax collector "trusts to a free pardon", and "relying on no merits of works,
+obtained righteousness solely by imploring pardon, because he had no other ground
+of hope than the pure mercy of God" (*Harmony*, vol. 2, pp. 206–207). He takes
+the man's shame as part of that plea, "the cause of that shame which always
+accompanies repentance". Stettler argues that in this parable Jesus taught
+justification without works before Paul did (*Tyndale Bulletin* 66.2, 2015).
+
+Rated `wellSupported` as support. Trent grants the parable and denies that the
+plea was enough alone, because it requires the dispositions of Session VI, ch.
+6, and condemns whoever says "nothing else is required to co-operate" (canon 9).
+Whether that objection brings the step down is worked out under each standard
+(`luke_eighteen_step_ratings`): it rests on Trent's definition, the council's own
+word, so it counts under the tradition standard and not under the evidence or
+the Scripture standard. Trent's own ch. 6 puts faith first, "conceiving faith by
+hearing" and "confiding that God will be propitious to them for Christ's sake",
+and the penitence after it, so the order of faith and contrition is not where
+they part. -/
+def luke18StepSource : Source :=
+  { primary := .work calvinHarmony2 (.pages 206 207)
+  , supporting :=
+      [ .work stettlerJustificationByFaith .whole
+      , .work waterworthTrent (.pages 33 34) ]
+  , tradition := .reformedProtestant
+  , confidence := .wellSupported }
 
 /-- **Calvin contests the Catholic step from Matthew 7:21.** He accepts the text,
 and that entry requires doing the Father's will. He denies that the doing is
@@ -1495,8 +1507,11 @@ def baseCite : Claim → AtomMeta
       -- say "reward", not "merit". Dulles, defending Trent's teaching, grants
       -- that "the fact that a reward is promised does not make it merited",
       -- and grounds merit instead in what "justification makes us capable
-      -- of". No reader was found who argues it from the texts, so it rests on
-      -- the council's word. `disputed`: Westminster holds the reward to be of
+      -- of". Aquinas argues it from the texts: eternal life is an inheritance
+      -- due by adoption (Rom 8:17), and works done in grace merit it, the
+      -- Spirit's water "a fountain of water springing up into life
+      -- everlasting" (John 4:14; I-II q.114 a.3; `aquinasMeritLine`).
+      -- `disputed`: Westminster holds the reward to be of
       -- grace, given to works accepted in Christ (XVI.5, XVI.6). In the Joint
       -- Declaration, Catholics say that by "meritorious" they mean that "a
       -- reward in heaven is promised to these works" (§38).
@@ -1535,6 +1550,64 @@ def baseCite : Claim → AtomMeta
         , supporting :=
             [ .work tannerDecrees (.sectionRef "Trent, Session VI (1547), ch. 16")
             , .work westminsterConfession (.sectionRef "XVI.6") ]
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
+  | .inheritanceBySonship =>
+    { label := "Rom 8:17; Gal 4:7; Titus 3:7: the justified are heirs, as children, of " ++
+        "eternal life"
+    , kind := .textual
+      -- Common ground: Aquinas grants that the inheritance "is due by right of
+      -- adoption", citing Romans 8:17 (I-II q.114 a.3), and Trent's ch. 7 says
+      -- the justified become "an heir according to hope of life everlasting",
+      -- the words of Titus 3:7. Calvin argues from it that the reward is of
+      -- grace. What the inheritance makes of the works is the dispute.
+    , source :=
+        { primary :=
+            .scripture
+              [ { ref := .verse ⟨.romans, 8, 17⟩ }, { ref := .verse ⟨.galatians, 4, 7⟩ }
+              , { ref := .verse ⟨.titus, 3, 7⟩ } ]
+        , supporting :=
+            [ .work tannerDecrees (.sectionRef "Trent, Session VI (1547), ch. 7")
+            , .work aquinasSumma (.sectionRef "I-II q.114 a.3") ]
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
+  | .colossians3_24InheritanceTheReward =>
+    { label := "Colossians 3:24: the inheritance is received from the Lord as the reward"
+    , kind := .textual
+      -- NET: "you will receive your inheritance from the Lord as the reward". The
+      -- Greek is "the reward of the inheritance" (τὴν ἀνταπόδοσιν τῆς
+      -- κληρονομίας). Both sides read the inheritance as the reward; Calvin takes
+      -- it that "the very thing that is bestowed in reward of works is freely
+      -- given to us by God, for inheritance comes from adoption".
+    , source :=
+        { primary := .scripture [ { ref := .verse ⟨.colossians, 3, 24⟩ } ]
+        , supporting := [.work calvinPhilippians (.adLoc ⟨.colossians, 3, 24⟩)]
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
+  | .paulsInheritanceVersesNameNoWorks =>
+    { label := "In Paul's eighteen verses on inheritance, ‘works’ is never named, and " ++
+        "‘law’ only against the promise"
+    , kind := .linguistic
+      -- Computed from the SBL Greek text (`paul_inheritance_usage`): Paul uses
+      -- κληρονομία ("inheritance"), κληρονόμος ("heir"), κληρονομέω ("inherit")
+      -- and συγκληρονόμος twenty-one times, in eighteen verses. ἔργον ("work")
+      -- stands in none of them. νόμος ("law") stands in three, Romans 4:13, 4:14
+      -- and Galatians 3:18, and ἐπαγγελία ("promise") in each of those three.
+      -- `consensus`: it is a count of the text, not a reading of it.
+    , source :=
+        { primary := .work maculaGreek (.sectionRef "Paul's letters, κληρονομ- words")
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
+  | .john4_14FountainToEternalLife =>
+    { label := "John 4:14: the water Christ gives becomes a fountain springing up to " ++
+        "eternal life"
+    , kind := .textual
+      -- Trent quotes it for merit (Session VI, ch. 16), and Aquinas for the worth
+      -- of a work done in grace (I-II q.114 a.3). The words are common ground;
+      -- what they make of works is the dispute.
+    , source :=
+        { primary := .scripture [ { ref := .verse ⟨.john, 4, 14⟩ } ]
+        , supporting := [.work aquinasSumma (.sectionRef "I-II q.114 a.3")]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
   | .james2_24NotByFaithAlone =>
