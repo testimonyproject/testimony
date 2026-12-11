@@ -1,0 +1,5 @@
+[[accept]]
+benchmark = "satisfied_by: Trent grants the subjective genitive"
+metric = "time"
+up_to = 0.12
+reason = "Sola fide's meanings gain one exclusion, that the gift of eternal life (Rom 6:23) cannot be both a gift and a payoff (giftOfLifeIsAlsoAPayoff against giftOfLifeIsNoPayoff), so every sola fide premise set carries one more postulate, and every named reading one more arm to check. Measured at +6.7% in CI (83 ms to 89 ms). The reading still satisfies every premise; nothing else about the check changed."
