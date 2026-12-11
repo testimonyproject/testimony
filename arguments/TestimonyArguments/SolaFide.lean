@@ -25,6 +25,7 @@ import TestimonyArguments.SolaFide.Ratings
 import TestimonyArguments.SolaFide.Verdict
 import TestimonyArguments.SolaFide.Abraham
 import TestimonyArguments.SolaFide.Burdens
+import TestimonyArguments.SolaFide.TheCaseToday
 
 /-!
 # TestimonyArguments.SolaFide — justified by grace, through faith, not by works
@@ -207,8 +208,8 @@ the other strands tie with their rivals.
 
 ## The story, in the order it was told
 
-The chapters after this one come in two parts. The first tells the story of the
-doctrine in the order its voices wrote. It begins with the texts themselves
+The first part of the book tells the story of the doctrine in the order its
+voices wrote. It begins with the texts themselves
 ("What Scripture says"). Then it asks whether faith alone was read in Paul by
 the fathers and the schoolmen, from the 350s to the 1270s ("Was faith alone read
 in Paul before Trent?"), and traces the penalty the medieval church held was still
@@ -222,13 +223,48 @@ Confession of 1647 ("The Reformers answer the council, 1547–1647"). Each
 chapter after the texts hears the voices of its own time, with the earlier
 voices they answer, and cites for what they hold only what was written by then,
 so that a reply never comes before what it answers; the ratings name readers of
-any date. Each closes with which positions survive the
-others and which have been defeated so far.
+any date. The library checks that too: each exchange is told turn by turn, every
+turn dated by the work it comes from, and a hearing limited to a year is proved
+to cite nothing written after it. Each chapter closes with which positions
+survive the others and which have been defeated so far.
 
-## The questions the later chapters take
+## The questions, in three parts
 
-The second part takes one question a reader brings to this debate in each
-chapter.
+The rest of the book takes the questions a reader brings to this debate, one
+chapter each. They fall into three parts, because they need three kinds of
+answer, and each part shows a different kind of checking at work. The table at
+the end of this chapter lists every kind, the question it answers, and the
+chapters that use it, read off the chapters themselves.
+
+### What follows from what
+
+The first part asks what each position can reach from its own premises, and
+what it loses if one premise goes. Each position is written out premise by
+premise, each step says who draws it, and where a premise is load-bearing the
+chapter shows a *countermodel*: a way the facts could stand on which every other
+premise holds and the conclusion fails.
+
+- **Does the case hang on one text?** No. Paul, Luke, Peter in Acts and John
+  each reach "through faith" on their own, and only when a reading is taken from
+  every one of them at once does sola fide fail to follow ("Four witnesses:
+  Paul, Luke, Acts and John").
+- **What does John add?** "This is the deed God requires—to believe in the one
+  whom he sent" (John 6:29), read against Aquinas and Chrysostom ("John").
+- **What does Genesis say about Abraham?** "Abram believed the Lord, and the Lord
+  credited it as righteousness to him" (Genesis 15:6), and then God alone passes
+  between the pieces of the covenant. Read so, Abraham was counted righteous with
+  no work as a condition; read from his testing in Genesis 22, as 1 Maccabees
+  reads it, he was not. The texts of Genesis alone do not decide ("Abraham,
+  counted righteous").
+
+### Where the positions part
+
+The second part asks where, exactly, two positions stop agreeing. Each chapter
+uses a different tool for it: the one step two positions part at, with what
+each side grants; every reading of a rival's ambiguous claim, each answered;
+the list of what an opponent would have to deny; a reading shown wrong for a
+reason the build checks; and positions set as tests over the same facts, and
+compared case by case.
 
 - **Where exactly do Trent and Paul part?** At one step: that a verdict on
   Christ's finished work excludes the renewal worked in us. Trent can grant
@@ -240,13 +276,28 @@ chapter.
   Taken as a claim about what God does, nothing about the word reaches it, and
   it meets Paul at steps rated `disputed`: Augustine accepts Romans 4 and reads
   it as God making the ungodly godly ("What Trent means by justification").
-- **What did the Reformation itself decide? And without Trent, would Scripture
-  establish sola fide?** Heard as Rome and the Reformers alone, nothing is
-  forced, not even the meaning of Paul's word. Heard without Trent, two things
-  are forced: Paul's gospel, and the meaning of Paul's word. *Faith alone* still is not, and
-  neither is Luke's "faith suffices". Campbell, Sanders and Dunn, Jervell, and
-  Aquinas each still stand against one strand, and Chrysostom against all four
-  ("Weighing the positions").
+- **What would each side have to deny?** Every way of rejecting the arguments
+  about Paul's word, listed ("What each side must deny about Paul's word").
+- **Does faith justify only once it works through love?** Bellarmine's reading
+  of Galatians 5:6, and why it is wrong ("Faith working through love").
+- **Was the thief on the cross justified, and does charity come first?** Trent,
+  Rome today, Feeney and Westminster set as rules over the same facts, every row
+  checked ("Where the positions part, row by row").
+
+### How the evidence is weighed
+
+The third part sets the positions against each other and asks which survive.
+Some chapters hear only a few voices, or only what could be said by a given
+year; the last two weigh everything heard, and show how each rating was
+reached.
+
+- **Does justification have degrees?** A verdict acquits or condemns, and has no
+  degrees, so if justification is only a verdict, Trent's "increase of
+  justification" has nothing to increase. Trent can grant the courtroom texts;
+  the two part only at the definition ("Does justification have degrees?").
+- **What does "justified by works" mean in James?** The same kind of hearing,
+  over James 2:24 and the two other texts Trent cites for the increase of
+  justification ("James 2:24" and "Trent's two Latin texts").
 - **What does Jesus Himself say?** The tax collector "went down to his home
   justified" (Luke 18:14). Trent's case is consistent with every word of the
   parable, and meets it where it meets Luke 7:50. Matthew 7:21–23 and 19:16–22
@@ -257,21 +308,30 @@ chapter.
   apart, so that no argument slides from one sense of "baptism" to another, and
   John 3:5 is examined under each of the four readings of its "water" ("Is
   baptism how we are justified?").
-- **Does justification have degrees?** A verdict acquits or condemns, and has no
-  degrees, so if justification is only a verdict, Trent's "increase of
-  justification" has nothing to increase. Trent can grant the courtroom texts;
-  the two part only at the definition ("Does justification have degrees?").
-- **What does "justified by works" mean in James?** The same kind of hearing,
-  over James 2:24 and the two other texts Trent cites for the increase of
-  justification ("James 2:24" and "Trent's two Latin texts").
-- **What does Genesis say about Abraham?** "Abram believed the Lord, and the Lord
-  credited it as righteousness to him" (Genesis 15:6), and then God alone passes between
-  the pieces of the covenant. Read so, Abraham was counted righteous with no work
-  as a condition; read from his testing in Genesis 22, as 1 Maccabees reads it,
-  he was not. The texts of Genesis alone do not decide ("Abraham, counted
-  righteous").
+- **What did the Reformation itself decide? And without Trent, would Scripture
+  establish sola fide?** Heard as Rome and the Reformers alone, nothing is
+  forced, not even the meaning of Paul's word. Heard without Trent, two things
+  are forced: Paul's gospel, and the meaning of Paul's word. *Faith alone* still is not, and
+  neither is Luke's "faith suffices". Campbell, Sanders and Dunn, Jervell, and
+  Aquinas each still stand against one strand, and Chrysostom against all four
+  ("Weighing the positions").
 - **How firm are the ratings?** Each rating a verdict depends on is recomputed
   under three standards ("Why each step is rated as it is").
+
+## The case today
+
+After the questions comes the case as it is argued now. The philosopher William Lane
+Craig and the historical theologian Gavin Ortlund both answer the oldest charge
+against faith alone, that it makes good works unnecessary, by one distinction:
+works are necessary as the fruit of faith, and are no cause of being justified.
+Set beside the Council of Trent and E. P. Sanders as rules over the same facts,
+that distinction is checked case by case. Craig's and Ortlund's rules grant that
+the justified do good works, so the charge fails against them; and that rule
+cannot decide between Rome and the Reformers, because Sanders keeps it with
+either side. On the justified believer who does good works they part on one
+question, whether those works increase his justification. That turns on the step
+from the courtroom sense of "justify" to "and nothing more", which is rated
+`disputed` ("Necessary, or a cause? The case today").
 
 The claims themselves, each with its number, its source and its rating, are
 listed in the appendix, "The claims and their sources".
