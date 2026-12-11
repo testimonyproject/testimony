@@ -243,12 +243,14 @@ def camelWords (s : String) : List String :=
     else (ws, c :: cur, c.isLower)) ((#[] : Array String), ([] : List Char), false)
   (ws.push (String.ofList cur.reverse)).toList.filter (· ≠ "")
 
-/-- An identifier set in mathematics: the last component of its name, in sans
-serif, its underscores escaped. A long one may break between its words: a name
-like `harmonyOnRewardAssessment` is wider than the narrow column a statement is
-set in, and TeX cannot break inside a single `\mathsf{…}`, so each word is its
-own, with a break allowed between them (`\\allowbreak{}`, which the site, unlike
-a break between the parts of a statement, drops). Set side by side they look
+/-- An identifier set in mathematics: the last component of its name, as a
+name (`\mathsf`, which the PDF sets in upright FreeSerif, see `Latex.fonts`,
+and the site in sans serif), its underscores escaped. A long one may break
+between its words: a name like `harmonyOnRewardAssessment` is wider than the
+narrow column a statement is set in, and TeX cannot break inside a single
+`\mathsf{…}`, so each word is its own, with a break allowed between them
+(`\\allowbreak{}`, which the site, unlike a break between the parts of a
+statement, drops). Set side by side they look
 the same. -/
 def mathIdent (n : Name) : String :=
   let s := match n with
@@ -410,7 +412,7 @@ partial def symOf (atomTy : Option Name) (e : Expr) (short : List (Name × Strin
       let ty ← inferType e
       if atomTy.isSome && ty.constName? == atomTy then `(Logic.Page.Sym.atom $(mkIdent c))
       else match short.lookup c with
-        | some k => symTex ("\\mathsf{" ++ k ++ "}")
+        | some k => symTex k
         | none => symTex (mathIdent c)
   | .app .. =>
     let f := e.getAppFn
@@ -563,13 +565,85 @@ where
       as Lean:{indentExpr x}\nAdd a case for it to `Testimony.Doc.symOf`."
 
 
-/-- The parties a statement names, written short, and the key that says which
-is which. A statement naming two or more values of one enumeration (the
-parties of a dispute) writes each as `shortNames` gives it, shortened against
-every value of the type, so a party is written the same way in every statement
-on the page. The key gives each short name the full name of the position it
-stands for, the dispute's own name for it when the statement names a dispute
-over those parties, and the value's name otherwise. -/
+/-- The letter a set of positions is written as: the first letter of a word of
+its type's name, the first word first, that is not `S`, `P` or `V`, which a
+statement already uses (`S` for the pairs of a defeat table, `P` with a number
+for a claim, `V` for a position), nor `taken` by another set in the same
+statement; a script capital (`\mathcal`) when every word's letter is spoken
+for. So `WordsParty` is `W`, `ReformationParty` is `R`, and a type named only
+`Party` is `𝒫`. -/
+def setLetter (typeName : String) (taken : List String) : String :=
+  let firsts := (camelWords typeName).filterMap fun w =>
+    (w.toList.head?.map fun c => c.toUpper.toString)
+  let reserved : List String := ["S", "P", "V"]
+  let free := firsts.filter fun l =>
+    !(reserved.contains l) && !(taken.contains l) &&
+      ((l.toList.head?.map Char.isAlpha).getD false)
+  match free.head? with
+  | some l => l
+  | none => "\\mathcal{" ++ (firsts.head?.getD "X") ++ "}"
+
+#guard setLetter "WordsParty" [] == "W"
+#guard setLetter "SeptuagintParty" [] == "\\mathcal{S}"
+#guard setLetter "Party" [] == "\\mathcal{P}"
+#guard setLetter "Mark7Party" [] == "M"
+#guard setLetter "TrentAnswerParty" ["T"] == "A"
+
+/-- What a set of positions is, in words, for the key: the first sentence of
+its type's docstring, its bold and its capital dropped, so "The positions heard
+in the debate over what Jesus' own words say." is "the positions heard in the
+debate over what Jesus' own words say". -/
+def setWords (doc : String) : String :=
+  let d := (doc.replace "**" "").trimAscii.toString
+  let first := ((d.splitOn ". ").head?.getD d).trimAscii.toString
+  let first := if first.endsWith "." then (first.dropEnd 1).toString else first
+  let first := " ".intercalate (first.splitOn "\n")
+  match first.toList with
+  | c :: cs => String.ofList (c.toLower :: cs)
+  | [] => "the positions heard"
+
+#guard setWords "The positions heard in the debate over what Jesus' own words say." ==
+  "the positions heard in the debate over what Jesus' own words say"
+#guard setWords "**The positions of the canonical witness**, each a package. More." ==
+  "the positions of the canonical witness, each a package"
+
+/-- The enumerations a statement ranges over: those it
+quantifies over (`∀ i j : WordsParty`) or takes a subset of (`{i : JamesParty
+// …}`), in the order it names them. -/
+partial def rangedSets (env : Environment) (atomTy : Option Name) (e : Expr) : List Name :=
+  let here : List Name := match e with
+    | .forallE _ d _ _ => match d.constName? with
+      | some t => if some t != atomTy && (enumCtors env t).isSome then [t] else []
+      | none => []
+    | .app .. =>
+      if e.isAppOfArity ``Subtype 2 then
+        match (e.getArg! 0).constName? with
+        | some t => if some t != atomTy && (enumCtors env t).isSome then [t] else []
+        | none => []
+      else []
+    | _ => []
+  let below := match e with
+    | .forallE _ d b _ => rangedSets env atomTy d ++ rangedSets env atomTy b
+    | .lam _ d b _ => rangedSets env atomTy d ++ rangedSets env atomTy b
+    | .app f a => rangedSets env atomTy f ++ rangedSets env atomTy a
+    | .letE _ t v b _ => rangedSets env atomTy t ++ rangedSets env atomTy v ++
+        rangedSets env atomTy b
+    | .mdata _ x => rangedSets env atomTy x
+    | _ => []
+  (here ++ below).eraseDups
+
+/-- The positions a statement names, written short, and the key that says
+which is which. A set of positions the statement ranges over (the parties of a
+dispute it names) is written as one letter (`setLetter`), `W` for the debate
+over Jesus' words, and the key says in words what the set is, from its type's
+docstring. A statement naming two or more of its positions writes each as `V`
+with a subscript, `V` with `Luke7` beneath it, the subscript as `shortNames`
+gives it, shortened against every value of the type, so a position is written
+the same way in every statement on the page; two or more values of any other
+enumeration are written as the short name alone. The key gives each the full
+name of the position it stands for, the dispute's own name for it when the
+statement names a dispute over those parties, and the value's name otherwise.
+The key's left side is LaTeX, as the statement is. -/
 def shortKey (atomTy : Option Name) (ty : Expr) :
     MetaM (List (Name × String) × Array (TSyntax `term)) := do
   let env ← getEnv
@@ -581,13 +655,35 @@ def shortKey (atomTy : Option Name) (ty : Expr) :
     if let some (.ctorInfo cv) := env.find? c then
       if some cv.induct != atomTy && (enumCtors env cv.induct).isSome then
         found := found.push (cv.induct, c)
-  let types := (found.map (·.1)).toList.eraseDups
+  -- The parties of a dispute the statement names: a set of positions. Any other
+  -- enumeration it ranges over keeps its name.
+  let mut parties : List Name := []
+  for d in used do
+    let some info := env.find? d | continue
+    let dty ← whnfR info.type
+    if dty.isAppOf ``Logic.Dispute then
+      -- A hearing's parties are a subset of the dispute's: their type's.
+      let ι := (dty.getAppArgs.back?.getD (mkConst `none)).consumeMData
+      let ι := if ι.isAppOfArity ``Subtype 2 then ι.getArg! 0 else ι
+      if let some t := ι.constName? then parties := parties ++ [t]
+  let ranged := (rangedSets env atomTy ty).filter parties.contains
+  let types := (ranged ++ (found.map (·.1)).toList).eraseDups
   let mut short : List (Name × String) := []
   let mut key : Array (TSyntax `term) := #[]
+  let mut letters : List String := []
+  -- A position is `V` with a subscript; a second set's positions, in the rare
+  -- statement that names two, take their own set's letter in lower case.
+  let mut elemLetter := "V"
   for t in types do
-    let vals := (found.filter (·.1 == t)).map (·.2)
-    if vals.size < 2 then continue
     let ctors := (enumCtors env t).getD []
+    let vals := (found.filter (·.1 == t)).map (·.2)
+    if ranged.contains t then
+      let l := setLetter t.getString! letters
+      letters := letters ++ [l]
+      short := short ++ [(t, l)]
+      let doc := (← findDocString? env t).getD ""
+      key := key.push (← `(($(quote l), $(quote (setWords doc)))))
+    if vals.size < 2 then continue
     let names := shortNames (ctors.map fun c => c.getString!)
     -- A dispute over these parties, which names each one's position.
     let mut dispute : Option Name := none
@@ -598,11 +694,19 @@ def shortKey (atomTy : Option Name) (ty : Expr) :
         dispute := some d
     for (c, k) in ctors.zip names do
       if !vals.contains c then continue
-      short := short ++ [(c, k)]
+      -- A position is `V` with a subscript; a value of any other enumeration
+      -- (a register, say) is its short name.
+      let tex := if parties.contains t then elemLetter ++ "_{\\mathsf{" ++ k ++ "}}"
+        else "\\mathsf{" ++ k ++ "}"
+      short := short ++ [(c, tex)]
       let full ← match dispute with
         | some d => `(($(mkIdent d).node $(mkIdent c)).name)
         | none => pure (quote c.getString!)
-      key := key.push (← `(($(quote k), $full)))
+      key := key.push (← `(($(quote tex), $full)))
+    if !parties.contains t then continue
+    elemLetter := match letters.getLast? with
+      | some l => (l.toList.filter Char.isAlpha |>.getLast?.map (·.toLower.toString)).getD "v"
+      | none => "v"
   return (short, key)
 
 /-! The two cases the notation must get right. A long list written out reaches

@@ -966,16 +966,19 @@ def symTex [DecidableEq α] (n : Numbering α) : Page.Sym α → String
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symTex n p)
   | .key st _ => symTex n st
 
-/-- The key under a statement whose positions are written short: each short
-name, then the position it stands for. Nothing for a statement written in
-full. -/
+/-- The key under a statement whose positions are written short: each letter
+or short name, as the statement writes it (LaTeX, `V_{\mathsf{Luke7}}`), then
+the set or position it stands for. Nothing for a statement written in full. -/
 def statedKey (st : Page.Sym α) : String :=
   match st.keyOf with
   | [] => ""
   | es =>
-    "\\par\\smallskip{\\footnotesize\\noindent Where\n" ++
+    -- A legend: a justified block, set in from both margins further than the
+    -- text, a gap between it and the formula above.
+    "\\par\\bigskip{\\footnotesize\\leftskip=0.1\\textwidth\\rightskip=0.1\\textwidth" ++
+      "\\parfillskip=0pt plus 1fil\\noindent Where\n" ++
       String.intercalate ";\n" (es.map fun (k, full) =>
-        "\\(\\mathsf{" ++ escape k ++ "}\\) is \\emph{" ++ escape full ++ "}") ++
+        "\\(" ++ k ++ "\\) is \\emph{" ++ escape full ++ "}") ++
       ".\\par}\n"
 
 /-- **A result, stated twice**: first in logic notation, centred on lines of
@@ -983,12 +986,14 @@ its own with space above and below, then in the docstring's English at full
 width, so a reader who does not read the symbols reads the sentence under them,
 and one who does can check that the two say the same. A long formula breaks
 into centred lines; its key, when its positions are written short, sits under
-it. -/
+it as a legend, after a gap, justified and set in from both margins. -/
 def stated [DecidableEq α] (n : Numbering α) (st : Page.Sym α) (doc : String) : String :=
-  "\\par\\medskip{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
+  -- Twice a `\\bigskip` above the formula and below it (or below its key), so
+  -- a statement stands apart from the prose on either side.
+  "\\par\\vskip 2\\bigskipamount{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
     "\\rightskip=0.08\\textwidth plus 1fil\\parfillskip=0pt\\noindent\\(" ++
-    symTex n st ++ "\\)\\par" ++ statedKey st ++
-    "}\\medskip\\noindent " ++ prose doc ++ "\n"
+    symTex n st ++ "\\)\\par}" ++ statedKey st ++
+    "\\par\\vskip 2\\bigskipamount\\noindent " ++ prose doc ++ "\n"
 
 /-- Which of a package's premises are readings taken from the text alone
 (`AtomMeta.readsScriptureAlone`), as a note under its derivation; nothing when
@@ -1677,11 +1682,31 @@ a group set in the font that has them, so the rest of the line is untouched:
 - the modifier letters of a manuscript siglum (1QIsaᵃ) and the n-ary logical
   operators (`⋀`), which the italic and the monospace fonts lack.
 
+The formulas are set in TeX Gyre Termes Math, through `unicode-math`. FreeSerif
+and Termes are both drawn from the same Times design (URW's Nimbus Roman), so a
+variable's italic in a formula is the italic of the words around it, and the
+symbols (`∀`, `∈`, `↔`, `×`, `⇝`) are drawn to the same weight. A name in a
+formula (`\mathsf{…}`: a party, a group of claims, a test) is set in FreeSerif
+upright, as a word in the text is, rather than in the sans-serif face: set
+beside the serif italic of the variables and of the key under the formula, a
+sans name read as a different hand. Before this, the formulas fell back to
+Computer Modern for their symbols and to FreeSans for their names, three faces
+on one line. Termes Math is a font file in Tectonic's bundle and TeX Live, so
+it is named by file as the others are.
+
 Foundation's implication arrow `🡒` (U+1F852) is in no font the distribution
 carries, so it is set as `→`, the glyph `Notation` already reads it as. -/
 def fonts : String :=
   "\\setmainfont{FreeSerif}[Extension=.otf,UprightFont=*,BoldFont=*Bold,\n" ++
   "  ItalicFont=*Italic,BoldItalicFont=*BoldItalic,Ligatures=TeX]\n" ++
+  -- Formulas: Termes Math for the symbols and variables, FreeSerif for the
+  -- upright names, so a formula is in the face of the sentence it sits in.
+  "\\usepackage{unicode-math}\n" ++
+  "\\setmathfont{texgyretermes-math.otf}\n" ++
+  "\\setmathrm{FreeSerif}[Extension=.otf,UprightFont=*,BoldFont=*Bold,\n" ++
+  "  ItalicFont=*Italic,BoldItalicFont=*BoldItalic]\n" ++
+  "\\setmathsf{FreeSerif}[Extension=.otf,UprightFont=*,BoldFont=*Bold,\n" ++
+  "  ItalicFont=*Italic,BoldItalicFont=*BoldItalic]\n" ++
   "\\setmonofont{DejaVuSansMono}[Extension=.ttf,UprightFont=*,BoldFont=*-Bold,\n" ++
   "  ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Scale=MatchLowercase]\n" ++
   -- One family per fallback, upright in italic too: none of them has an italic of
