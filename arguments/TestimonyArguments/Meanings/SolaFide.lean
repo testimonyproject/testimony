@@ -370,6 +370,14 @@ def means : Claim → Statement
   | .rewardRenderedToMerits => .holds (rl .merits (cn .works) (cn .eternalLife))
   | .rewardTextsPromiseReward =>
     .opaque "God rewards the labor of believers (1 Cor 15:58; Heb 6:10; 10:35; 2 Tim 4:8)"
+  | .inheritanceBySonship =>
+    .opaque "The justified are heirs of eternal life as children (Rom 8:17; Gal 4:7; Tit 3:7)"
+  | .colossians3_24InheritanceTheReward =>
+    .opaque "The inheritance is received from the Lord as the reward (Col 3:24)"
+  | .paulsInheritanceVersesNameNoWorks =>
+    .opaque "Where Paul speaks of inheritance, works are never named; law only against promise"
+  | .john4_14FountainToEternalLife =>
+    .opaque "The water Christ gives becomes a fountain springing up to eternal life (John 4:14)"
   | .justificationHasDegrees =>
     .opaque "Justification has degrees: the justified are still further justified"
   | .deut25_1JudgesAcquitOrCondemn =>
@@ -568,6 +576,8 @@ def all : List Claim :=
   , .james2_18ShowFaithByWorks, .romans6_22FruitToSanctification, .luke17_10UnworthyServants
   , .rewardTextsPromiseReward, .jamesUsesDikaioAsPaul
   , .rewardRenderedToMerits, .firstPeter2_5AcceptableThroughChrist
+  , .inheritanceBySonship, .colossians3_24InheritanceTheReward
+  , .paulsInheritanceVersesNameNoWorks, .john4_14FountainToEternalLife
   , .justificationHasDegrees, .deut25_1JudgesAcquitOrCondemn, .verdictAdmitsNoDegrees
   , .gen15_6AbramBelieved, .gen15_17GodAlonePasses, .romans4_10BeforeCircumcision
   , .gen15CovenantIsGodsOathAlone, .abrahamCountedRighteousWithoutWorks
@@ -615,14 +625,15 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and fifty-two of the two hundred are analysed.** The forty-eight
-that are not each wait on something the grammar of meanings cannot yet say: one
-person or one event as the subject of a claim (Abraham believing, the thief
-promised paradise, the tax collector going home justified), a degree or a "no
-one" (Romans 3:10), a text's authority (the Vulgate's), a command, a curse, a
-reward, a time ("in the age to come"), a practice, the words of the Reformation
-chapter (a form, an efficacy, an inherence and a resting on), and three of
-Gregory the Great's premises for a fire after death: a person judged in the
+/-- **A hundred and fifty-two of the two hundred and four are analysed.** The
+fifty-two that are not each wait on something the grammar of meanings cannot yet
+say: one person or one event as the subject of a claim (Abraham believing, the
+thief promised paradise, the tax collector going home justified), a degree or a
+"no one" (Romans 3:10), a text's authority (the Vulgate's), a command, a curse, a
+reward, an inheritance by sonship or a reward named as one, a time ("in the age
+to come"), a practice, the words of the Reformation chapter (a form, an
+efficacy, an inherence and a resting on), and three of Gregory the Great's
+premises for a fire after death: a person judged in the
 state he dies in (a time and a state), light sins as against grave ones (a
 measure), and a favour earned in life (merit). The record that Gregory held a
 fire before judgment has a meaning, and so does Aquinas's record that the Latin
@@ -632,7 +643,7 @@ regeneration, or the desire thereof" is read as one alternative held necessary
 read as the verse says it, believing enough for eternal life and refusing the Son
 inconsistent with it, and the Reformed reading of the obedience Matthew 7:21 asks
 is read as sanctification, the fruit of faith. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (152, 200) := by decide +kernel
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (152, 204) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the

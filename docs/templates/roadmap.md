@@ -124,17 +124,19 @@ pronounces a verdict there, and the tax collector brings no meriting works.
 Trent never cites Luke 18, but its case is consistent with every word of the
 parable (`trent_grants_the_parable`), since nothing before justification,
 "whether faith or works", merits it (Session VI, ch. 8). What divides them is
-the step to "faith suffices", which Trent's dispositions (ch. 6) and canon 9,
-applied to the parable, deny; so Luke 18 can be defended and is not forced
-(`luke18_defensible`, `luke18_not_forced`), meeting Trent where Luke 7:50 does
-(`whyLukeEighteenStandsAgainstTrent`). Matthew 7:21–23 and 19:16–22 are encoded
+the step to "faith suffices". Calvin draws it ("solely by imploring pardon"),
+and Trent's objection rests on its own definition, so the step is rated
+`wellSupported`, and `disputed` only under the tradition standard
+(`luke_eighteen_step_ratings`). Luke 18 meets Trent where Luke 7:50 does
+(`whyLukeEighteenStandsAgainstTrent`), and defeats it
+(`trent_indefensible_against_luke18`). Matthew 7:21–23 and 19:16–22 are encoded
 as readings, never as what the text plainly says: the texts alone leave open
 whether obedience is a ground and whether the commandments are the way to life
 (`matthew7_leaves_the_ground_open`, `matthew19_leaves_the_way_open`), and each
 reading stands off against its rival. Heard together, Jesus' words force
-nothing (`jesus_words_force_nothing`); heard without Trent, Luke's two sayings
-are forced (`without_trent_luke_is_forced`) — that faith sufficed, not faith
-alone — and Matthew is still not.
+Luke's two sayings (`jesus_words_force_luke`) — that faith sufficed, not faith
+alone — and Matthew is still not. Under the tradition standard, where Trent's
+definition counts, nothing is forced (`luke_eighteen_turns_on_the_standard`).
 
 **Baptism, with its senses kept apart** ([#122]). Trent makes water baptism the
 instrumental cause of justification, and chapter 4 qualifies it: "or the desire

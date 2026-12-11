@@ -346,7 +346,7 @@ not here said to be the cause of pardon, but a subsequent manifestation"; on
 forgiveness of sins is purchased by charity", for Christ teaches "that we
 embrace by faith the offered mercy" (*Harmony*, vol. 2, pp. 139–141).
 Melanchthon reads the passage the same way (*Apology* IV). Trent, applied to the
-woman as the library applies it to the tax collector (`trentAgainstThePleaAlone`),
+woman as the library applies it to the tax collector (`luke18StepSource`),
 grants that her faith saved her and that her love followed, and still requires
 the dispositions of Session VI, ch. 6, and condemns "nothing else is required"
 (canon 9). The step passes from one woman to whoever believes, and that is where

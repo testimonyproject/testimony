@@ -6,6 +6,7 @@ import Testimony.Semantics.MadeUp
 import TestimonyArguments.Meanings.SolaFide
 import TestimonyArguments.SolaFide.Definition
 import TestimonyArguments.SolaFide.JesusWords
+import Testimony.Corpus.Greek
 
 /-!
 # TestimonyArguments.SolaFide.Ratings — is an objection an argument, or only a disagreement?
@@ -173,6 +174,43 @@ and to VanLandingham, and keeps the courtroom sense beside it. Neither premise,
 by what it means, denies the other, so each is an argument against the other
 (`lexicalOnWordAssessment`, `trentWordOnLexicalAssessment`). Romans 4 argues
 against Trent's reading from the text as well.
+
+## Luke 18's step, and what Jesus' words force
+
+Luke 18's own step runs from the tax collector's plea, "God, be merciful to me,
+sinner that I am!" (Luke 18:13), and God's verdict, to "faith suffices". Calvin
+draws it: he "obtained righteousness solely by imploring pardon". Trent's
+objection, set out above, is argued and accepts the parable, but its starting
+points are its definition and its premise that the renewal grows through good
+works, and both rest on the council's word. So the step stands at
+`wellSupported` under the evidence and Scripture standards, and is `disputed`
+under the tradition standard (`luke_eighteen_step_ratings`).
+
+The debate over Jesus' words is heard again under each standard
+(`luke_eighteen_turns_on_the_standard`). Under the evidence standard Trent is
+not heard, and Luke 7:50 and Luke 18 are forced. Under the tradition standard
+Trent is heard, the step is weighed as `disputed`, and nothing is forced.
+
+## The reward: an inheritance by adoption, or merit
+
+Trent holds that eternal life is rendered to the works of the justified as
+merits (ch. 16, canon 32). Calvin answers from Colossians 3:24, "you will
+receive your inheritance from the Lord as the reward": "the very thing that is
+bestowed in reward of works is freely given to us by God, for inheritance comes
+from adoption". Paul's own words bear him out as far as they go. Where Paul
+speaks of inheritance, twenty-one times in eighteen verses, the word for works
+never stands, and the word for law stands only where it is set against the
+promise (`paul_inheritance_usage`). Calvin's objection is an argument under every
+standard.
+
+Aquinas grants every starting point of it and argues the other way. Eternal life
+is "due by right of adoption" (Romans 8:17), and a work done in grace merits it,
+because the Spirit is in the one who does it "a fountain of water springing up
+into life everlasting" (John 4:14; *Summa* I-II q.114 a.3). His starting points
+are Scripture too, so his reply is an argument under every standard as well. So
+Calvin's step and Trent's premise are each `disputed` under all three standards
+(`the_reward_stays_disputed`). What divides them is whether an inheritance due
+by adoption can also be merited, and no text cited here says.
 
 ## Claims that exclude each other by their meaning
 
@@ -944,6 +982,305 @@ theorem the_word_step_after_the_strike :
   decide +kernel
 
 #print axioms the_word_step_after_the_strike
+
+/-! ### Luke 18's step, under each standard -/
+
+/-- **Trent's case, against Luke 18's step.** The same objection as
+`trentSufficiencyOnLuke18Assessment`, made by Trent's case as it is heard in the
+debate over Jesus' words, which concludes that salvation is not apart from works.
+It accepts the parable and argues from its definition of justification, which
+rests on the council's word, and on its premise that the renewal grows through
+good works (ch. 10), which rests on the council's word too. -/
+def tridentineOnLuke18Assessment : Assessment Claim where
+  dissenter := "Trent, ch. 7 and canon 9"
+  against := luke18Line.name
+  dissent :=
+    { claim := p .faithIsSufficient
+    , grounds := luke18Line.grounds
+    , position := tridentineCase }
+  findings :=
+    { consistent := true, denies := true, grants := true, argued := true, bareDenial := false
+    , unadmitted :=
+        [ (.evidence, [.justificationIncludesSanctification, .renewalGrowsThroughGoodWorks])
+        , (.tradition, [])
+        , (.scriptural, [.justificationIncludesSanctification, .renewalGrowsThroughGoodWorks])
+        ] }
+  checked := by horn_certify
+
+/-- **Luke 18's step, with the objection to it**: Trent's, from its definition, the
+strongest known. Trent's chapter 6 grounds the dispositions it lists in Hebrews
+11:6, Matthew 9:2, Acts 2:38 and Matthew 28:19, but what it sets against the plea
+at Luke 18 is the definition: justification is renewal, so faith alone does not
+suffice. -/
+def luke18Step : RatedStep Claim where
+  step := luke18Line.name
+  support := luke18StepSource
+  register := [tridentineOnLuke18Assessment]
+  strongest := some 0
+
+/-- **The rating of Luke 18's step depends on whether a council's word counts.**
+The tax collector brings no works, only "God, be merciful to me, sinner that I
+am!" (Luke 18:13), and goes home justified (18:14). Calvin draws the step: he
+"obtained righteousness solely by imploring pardon". Trent's objection is
+argued, and it accepts the parable, but its one starting point is its own
+definition of justification, which rests on the council's word. So under the
+evidence and the Scripture standards the step stands at `wellSupported`, and
+under the tradition standard it is `disputed`, by Trent. -/
+@[headline]
+theorem luke_eighteen_step_ratings :
+    luke18Step.ratings =
+      [ (.evidence, .stands .wellSupported)
+      , (.tradition, .disputedBy ["Trent, ch. 7 and canon 9"])
+      , (.scriptural, .stands .wellSupported) ] := by
+  decide +kernel
+
+#print axioms luke_eighteen_step_ratings
+
+/-! ### The debate over Jesus' words, heard under each standard -/
+
+
+/-- **The register for the debate over Jesus' words**: Trent entered as a dissent
+from Luke 18's step, and the step it is rated against. -/
+def jesusWordsRegister : Register jesusWordsDispute where
+  assessmentOf
+    | .trent => some tridentineOnLuke18Assessment
+    | _ => none
+  ownPosition i a h := by
+    cases i <;> simp only [Option.some.injEq, reduceCtorEq] at h
+    subst h; rfl
+  steps := [luke18Step]
+
+/-- The debate over Jesus' words at each standard's ratings. Each position's
+weakest link is as cited, except that under the tradition standard Luke 18's step
+is weighed as `disputed`, its computed rating there. -/
+declare_rerated jesusWordsRegister
+  /-- **Who defeats whom at each standard's ratings**: under the evidence and
+  Scripture standards, as in the full debate; under the tradition standard, Trent
+  defeats Luke 18 as well, because the two are then rated alike at the link Trent
+  attacks. Computed from the positions' premises and the re-rated steps, and
+  checked by the kernel. -/
+  defeats fun
+    | .tradition => (.trent, .luke18) :: jesusWordsDispute.defeatsTable
+    | _ => jesusWordsDispute.defeatsTable
+
+/-- How the debate over Jesus' words is settled under the evidence standard:
+Trent's dissent rests on its definition, which the standard does not admit, so
+Trent is not heard, and Luke's two sayings stand unattacked. -/
+declare_verdict jesusWordsUnderEvidenceSettled for (jesusWordsRegister.hearing .evidence)
+    using (jesusWordsRegister.under .evidence) :
+    .groundedExactly [Witness.listSub _ [.luke7, .luke18]]
+      (Witness.Table.sub _
+        [ (.matthew7Obedience, .matthew7Faith), (.matthew7Faith, .matthew7Obedience)
+        , (.matthew19Way, .matthew19Legal), (.matthew19Legal, .matthew19Way) ])
+
+/-- How it is settled under the tradition standard: Trent is heard, Luke 18's
+step is weighed as `disputed`, and Trent ties with each of Luke's sayings, so
+nothing is forced. -/
+declare_verdict jesusWordsUnderTraditionSettled for (jesusWordsRegister.hearing .tradition)
+    using (jesusWordsRegister.under .tradition) :
+    .nothingGrounded
+      (Witness.Table.sub _
+        [ (.luke7, .trent), (.luke18, .trent), (.trent, .luke7)
+        , (.matthew7Obedience, .matthew7Faith), (.matthew7Faith, .matthew7Obedience)
+        , (.matthew19Way, .matthew19Legal), (.matthew19Legal, .matthew19Way) ])
+
+/-- **What Jesus' words force turns on the standard, and the hearing and the
+rating agree.** Under the evidence standard Trent is not heard, because its one
+objection to Luke 18 is its own definition of justification, and Luke 7:50 and
+Luke 18 are forced: faith sufficed. Under the tradition standard, where a
+council's word counts, Trent is heard, the step from the tax collector's plea to
+"faith suffices" is weighed as `disputed`, and nothing is forced. -/
+@[headline]
+theorem luke_eighteen_turns_on_the_standard :
+    grounded (jesusWordsRegister.hearing .evidence).defeats =
+        Solver.toSet (Witness.listSub _ [WordsParty.luke7, .luke18]) ∧
+      grounded (jesusWordsRegister.hearing .tradition).defeats = ∅ :=
+  ⟨jesusWordsUnderEvidenceSettled.holds, jesusWordsUnderTraditionSettled.holds⟩
+
+#print axioms luke_eighteen_turns_on_the_standard
+
+/-! ### The reward and the inheritance: Calvin and Aquinas -/
+
+greek_usage inheritanceNounInPaul of "κληρονομία" in Paul
+greek_usage heirInPaul of "κληρονόμος" in Paul
+greek_usage inheritVerbInPaul of "κληρονομέω" in Paul
+greek_usage fellowHeirInPaul of "συγκληρονόμος" in Paul
+greek_usage workInPaul of "ἔργον" in Paul
+greek_usage lawInPaul of "νόμος" in Paul
+greek_usage promiseInPaul of "ἐπαγγελία" in Paul
+
+/-- Every use of a word for inheritance in Paul's letters: κληρονομία
+("inheritance"), κληρονόμος ("heir"), κληρονομέω ("inherit"), and the word for
+"fellow heir". -/
+def inheritanceInPaul : List Testimony.Corpus.Greek.Token :=
+  inheritanceNounInPaul ++ heirInPaul ++ inheritVerbInPaul ++ fellowHeirInPaul
+
+/-- The verses a list of words stands in, each once, in order. -/
+def versesOf (u : List Testimony.Corpus.Greek.Token) : List (Book × Nat × Nat) :=
+  (u.map fun t => (t.book, t.chapter, t.verse)).eraseDups
+
+/-- **Where Paul speaks of inheritance, he never names works.** Paul uses the
+words for inheritance twenty-one times, in eighteen verses. ἔργον ("work") stands
+in none of those verses. νόμος ("law") stands in three, Romans 4:13, 4:14 and
+Galatians 3:18, and ἐπαγγελία ("promise") stands in each of those three: "if the
+inheritance is based on the law, it is no longer based on the promise, but God
+graciously gave it to Abraham through the promise" (Galatians 3:18). This is a
+count of the SBL Greek text, read word by word, and it says nothing beyond what
+stands in those verses. -/
+theorem paul_inheritance_usage :
+    inheritanceInPaul.length = 21 ∧ (versesOf inheritanceInPaul).length = 18 ∧
+      (versesOf inheritanceInPaul).filter (· ∈ versesOf workInPaul) = [] ∧
+      (versesOf inheritanceInPaul).filter (· ∈ versesOf lawInPaul) =
+        [(.galatians, 3, 18), (.romans, 4, 13), (.romans, 4, 14)] ∧
+      [(Book.romans, 4, 13), (.romans, 4, 14), (.galatians, 3, 18)].all
+        (· ∈ versesOf promiseInPaul) := by
+  decide +kernel
+
+/-- **Who draws the step from the inheritance to "not rendered to merits".**
+Calvin, on Colossians 3:24: "it is the reward of inheritance, by which he means
+that the very thing that is bestowed in reward of works is freely given to us by
+God, for inheritance comes from adoption". On Matthew 25:34–35, Christ "does not
+simply invite believers to possess the kingdom, as if they had obtained it by
+their merits, but expressly says that it is bestowed on them as heirs", and the
+"for" of "For I was hungry" marks "the order of procedure", not the cause.
+Rated `disputed`, because Aquinas grants that the inheritance is due by right of
+adoption and holds that works done in grace merit it (I-II q.114 a.3). -/
+def calvinAdoptionSource : Source :=
+  { primary := .work calvinPhilippians (.adLoc ⟨.colossians, 3, 24⟩)
+  , supporting := [.work calvinHarmony3 (.adLoc ⟨.matthew, 25, 34⟩)]
+  , tradition := .reformedProtestant
+  , confidence := .disputed }
+
+/-- **The reward is the inheritance, and the inheritance is of adoption** (Calvin).
+God rewards the labour of believers. The justified are heirs as children
+(Romans 8:17, Galatians 4:7, Titus 3:7). The reward is the inheritance (Colossians
+3:24). And where Paul speaks of inheritance he never names works, and names the
+law only to set it against the promise (`paul_inheritance_usage`). So the reward
+is not rendered to the works as merits. -/
+@[solaFideDefs]
+def calvinAdoptionLine : Line Claim :=
+  { name := "The reward of inheritance, of adoption (Calvin, on Colossians 3:24)"
+  , grounds :=
+      [ p .rewardTextsPromiseReward, p .inheritanceBySonship
+      , p .colossians3_24InheritanceTheReward, p .paulsInheritanceVersesNameNoWorks ]
+  , step :=
+      ⋀ [ p .rewardTextsPromiseReward, p .inheritanceBySonship
+        , p .colossians3_24InheritanceTheReward, p .paulsInheritanceVersesNameNoWorks ]
+      ➝ notP .rewardRenderedToMerits
+  , delivers := notP .rewardRenderedToMerits
+  , inference := some calvinAdoptionSource }
+
+/-- Calvin on the reward, as a position of its own. -/
+@[solaFideDefs]
+def calvinOnReward : ArgumentPackage Claim :=
+  calvinAdoptionLine.asPackage baseCite "The reward is of inheritance, not rendered to merits"
+
+/-- **Who draws the step from the inheritance to merit.** Aquinas: a work "inasmuch
+as it proceeds from the grace of the Holy Ghost moving us to life everlasting, it
+is meritorious of life everlasting condignly", because its worth "depends on the
+dignity of grace, whereby a man ... is adopted as a son of God, to whom the
+inheritance is due by right of adoption, according to Romans 8:17". Romans 6:23,
+"the gift of God is eternal life", he takes of "the first cause of our reaching
+everlasting life, viz. God's mercy. But our merit is a subsequent cause" (I-II
+q.114 a.3, ad 2). Rated `disputed`, because Calvin grants the adoption and
+denies the merit. -/
+def aquinasMeritSource : Source :=
+  { primary := .work aquinasSumma (.sectionRef "I-II q.114 a.3")
+  , tradition := .romanCatholic
+  , confidence := .disputed }
+
+/-- **The inheritance is due by adoption, and a work done in grace merits it**
+(Aquinas). The justified are heirs as children (Romans 8:17). The water Christ
+gives becomes in them "a fountain of water springing up to eternal life" (John
+4:14). So a work moved by that grace merits eternal life, and the reward is
+rendered to the works as merits. -/
+@[solaFideDefs]
+def aquinasMeritLine : Line Claim :=
+  { name := "Merit by the grace of the Holy Spirit (Aquinas, I-II q.114 a.3)"
+  , grounds := [p .inheritanceBySonship, p .john4_14FountainToEternalLife]
+  , step :=
+      ⋀ [p .inheritanceBySonship, p .john4_14FountainToEternalLife]
+      ➝ p .rewardRenderedToMerits
+  , delivers := p .rewardRenderedToMerits
+  , inference := some aquinasMeritSource }
+
+/-- Aquinas on merit, as a position of its own. -/
+@[solaFideDefs]
+def aquinasOnMerit : ArgumentPackage Claim :=
+  aquinasMeritLine.asPackage baseCite "The reward is rendered to works done in grace as merits"
+
+/-- **Calvin, against Trent's premise that the reward is given to merits.** He
+argues from texts, and from the count of Paul's words, by a step of his own:
+the reward is the inheritance, and the inheritance is of adoption. Every claim
+he states outright is a text or a count of the text. So it is an argument under
+all three standards, as Westminster's is. -/
+def calvinAdoptionAssessment : Assessment Claim where
+  dissenter := "Calvin, on Colossians 3:24"
+  against := "Trent: the reward is rendered to merits (ch. 16, canon 32)"
+  dissent :=
+    { claim := p .rewardRenderedToMerits
+    , position := calvinOnReward }
+  findings :=
+    { consistent := true, denies := true, grants := true, argued := true, bareDenial := false
+    , unadmitted := [(.evidence, []), (.tradition, []), (.scriptural, [])] }
+  checked := by horn_certify
+
+/-- **Aquinas, against Calvin's step.** He grants every starting point of Calvin's:
+the reward texts, the inheritance by adoption, Colossians 3:24, and that Paul
+never names works where he speaks of inheritance. He argues from Romans 8:17
+and John 4:14, by a step of his own, that a work done in grace merits what
+adoption makes due. Every claim he states outright is a text. So it is an
+argument under all three standards. -/
+def aquinasOnAdoptionAssessment : Assessment Claim where
+  dissenter := "Aquinas, I-II q.114 a.3"
+  against := calvinAdoptionLine.name
+  dissent :=
+    { claim := notP .rewardRenderedToMerits
+    , grounds := calvinAdoptionLine.grounds
+    , position := aquinasOnMerit }
+  findings :=
+    { consistent := true, denies := true, grants := true, argued := true, bareDenial := false
+    , unadmitted := [(.evidence, []), (.tradition, []), (.scriptural, [])] }
+  checked := by horn_certify
+
+/-- **Calvin's step, with the objection to it**: Aquinas's, the strongest known,
+because it grants the inheritance by adoption and argues merit from it. -/
+def adoptionStep : RatedStep Claim where
+  step := calvinAdoptionLine.name
+  support := calvinAdoptionSource
+  register := [aquinasOnAdoptionAssessment]
+  strongest := some 0
+
+/-- **Trent's premise that the reward is given to merits, with both objections
+entered**: Westminster's and Calvin's from the inheritance by adoption. -/
+def meritPremiseWithAdoption : RatedStep Claim where
+  step := meritPremise.step
+  support := meritPremise.support
+  register := [westminsterAssessment, calvinAdoptionAssessment]
+  strongest := some 0
+
+/-- **Whether the reward is merit stays disputed, between Calvin and Aquinas.**
+Calvin's step, from the inheritance by adoption to "not rendered to merits", is
+`disputed` under every standard, because Aquinas grants each of its starting
+points and argues the opposite from Romans 8:17 and John 4:14. Trent's premise
+that the reward is given to merits is `disputed` under every standard too, by
+Westminster and now by Calvin, each arguing from texts. Neither side's word
+alone decides it under any standard: what divides them is whether an inheritance
+due by adoption can also be merited, and no text cited here says. -/
+@[headline]
+theorem the_reward_stays_disputed :
+    adoptionStep.ratings =
+        [ (.evidence, .disputedBy ["Aquinas, I-II q.114 a.3"])
+        , (.tradition, .disputedBy ["Aquinas, I-II q.114 a.3"])
+        , (.scriptural, .disputedBy ["Aquinas, I-II q.114 a.3"]) ] ∧
+      meritPremiseWithAdoption.ratings =
+        [ (.evidence, .disputedBy ["Westminster XVI.5, XVI.6", "Calvin, on Colossians 3:24"])
+        , (.tradition, .disputedBy ["Westminster XVI.5, XVI.6", "Calvin, on Colossians 3:24"])
+        , (.scriptural, .disputedBy ["Westminster XVI.5, XVI.6", "Calvin, on Colossians 3:24"])
+        ] := by
+  decide +kernel
+
+#print axioms the_reward_stays_disputed
 
 /-! ### The debate heard under each standard -/
 

@@ -70,7 +70,7 @@ Sola fide
 /--
 info: the fallacy checks, over every argument's lines, each named with its reader:
 Sola fide
-  lines: 110, read: 74, Scripture's own: 0
+  lines: 112, read: 74, Scripture's own: 0
   commit what they declare, as declared:
     bellarmineFormedFaithLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     bellarminePassiveLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
@@ -125,19 +125,19 @@ info: rebuttals, each checked against the reading it answers: 2
 #guard_msgs in
 #check_prose under TestimonyArguments.SolaFide
 
-/-- info: every package has a model with its postulates: 138, and 0 undecided -/
+/-- info: every package has a model with its postulates: 140, and 0 undecided -/
 #guard_msgs in
 #check_postulates under TestimonyArguments.SolaFide
 
 /--
-info: every reading and step has a reader or is marked proposed: 138 packages, 110 lines
+info: every reading and step has a reader or is marked proposed: 140 packages, 112 lines
 -/
 #guard_msgs in
 #check_readers under TestimonyArguments.SolaFide
 
 /--
 info: every claim resting where the copies differ takes a reading, rated no higher:
-138 packages, 102 claims citing Scripture, 0 naming the edition they read
+140 packages, 105 claims citing Scripture, 0 naming the edition they read
 -/
 #guard_msgs in
 #check_readings under TestimonyArguments.SolaFide
@@ -157,7 +157,7 @@ faithAndCharityDispute.finite: 26 I, 13 RA, 12 CA, 7 PA, 81 edges
 forgivenessDispute.finite: 12 I, 6 RA, 2 CA, 0 PA, 19 edges
 historyDispute.finite: 5 I, 2 RA, 2 CA, 0 PA, 9 edges
 jamesDispute.finite: 38 I, 13 RA, 11 CA, 4 PA, 83 edges
-jesusWordsDispute.finite: 27 I, 11 RA, 6 CA, 0 PA, 43 edges
+jesusWordsDispute.finite: 27 I, 11 RA, 6 CA, 1 PA, 45 edges
 reformationDispute.finite: 41 I, 20 RA, 11 CA, 0 PA, 83 edges
 reformersAnswerDispute.finite: 14 I, 5 RA, 9 CA, 0 PA, 37 edges
 solaFideDispute.finite: 80 I, 36 RA, 42 CA, 1 PA, 198 edges

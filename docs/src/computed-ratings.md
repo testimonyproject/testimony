@@ -315,7 +315,10 @@ the denial they need as a premise (`trent_on_the_word_is_asserted`,
   reputed, but are truly called, and are, just", ch. 7) and argues from Augustine that the word
   means making righteous as well. So that step's computed rating is `disputed`. Its definition
   read as what God does is asserted, not argued. Its denial of sufficiency is a critique of
-  Luke 18 under the tradition standard only.
+  Luke 18 under the tradition standard only. So Luke 18's step, which Calvin draws ("solely by
+  imploring pardon"), stands at `wellSupported` under the evidence and Scripture standards and
+  is `disputed` under the tradition standard (`luke_eighteen_step_ratings`), and what Jesus'
+  words force turns on the standard (`luke_eighteen_turns_on_the_standard`).
 - **On the word itself, both sides argue.** The lexical case holds the forensic sense, cited to
   the lexicon, and argues from it that the word means no more; Trent holds the renewal sense
   beside the verdict, cited to itself and VanLandingham. Neither premise denies the other, so

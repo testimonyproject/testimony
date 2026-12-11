@@ -36,9 +36,19 @@ cites Luke 18. But it requires the dispositions it lists, namely fear, hope,
 beginning to love God, and penitence (ch. 6), and it condemns whoever says that
 nothing else is required to cooperate (canon 9). Read by those chapters, the tax
 collector's humility and contrition are dispositions his justification required,
-and not a plea that was enough alone. So the step is rated `disputed`, and Luke
-18 meets Trent where Luke 7:50 does: at Trent's definition of justification
-(`whyLukeEighteenStandsAgainstTrent`).
+and not a plea that was enough alone. Luke 18 meets Trent where Luke 7:50 does:
+at Trent's definition of justification (`whyLukeEighteenStandsAgainstTrent`).
+
+Calvin draws the step from the parable itself. The tax collector "trusts to a
+free pardon", and "relying on no merits of works, obtained righteousness solely
+by imploring pardon" (*Harmony of the Gospels*, at Luke 18:13–14). Trent's own
+order puts faith first: sinners, "conceiving faith by hearing, ... are freely
+moved towards God", and fear, hope, love and penitence follow (ch. 6). What
+Trent sets against the step is its definition, which rests on the council's
+word. So the step is rated
+`wellSupported`, and computed so under the evidence and Scripture standards;
+under the tradition standard, where a council's word counts, Trent's objection
+is heard and the step is `disputed` (`luke_eighteen_step_ratings`).
 
 The verdict sense at 18:14 is what the argument from Paul's word claims of
 "justify" in Paul, found in Jesus' own parable. It is not added to that
@@ -70,10 +80,18 @@ faith. Here too each reading is cited, and each is rated `disputed`.
 ## What the debate decides
 
 Heard together, with Luke 7:50, Luke 18, Trent, and each reading of Matthew 7
-and 19, nothing is forced (`jesus_words_force_nothing`). That is, nothing has to
-be accepted however the ties are settled. Every position is in a tie the debate
-cannot settle: each saying in Luke with Trent, and each reading of Matthew with
-its rival.
+and 19, Luke's two sayings are forced (`jesus_words_force_luke`). That is, they
+have to be accepted however the ties are settled. Trent's attack on Luke 18
+fails, because Luke 18's step is rated above Trent's definition, and Luke 18
+defeats Trent in return, which answers Trent's attack on Luke 7:50. So Trent
+cannot be defended against Jesus' words (`trent_indefensible_against_luke18`).
+Each reading of Matthew still ties with its rival.
+
+The verdict turns on the standard (`luke_eighteen_turns_on_the_standard`).
+Under the evidence standard Trent is not heard, because its one objection to
+Luke 18 is its own definition, and Luke's sayings are forced. Under the
+tradition standard Trent is heard, the step is weighed as `disputed`, each of
+Luke's sayings ties with Trent, and nothing is forced.
 
 Heard without Trent, Luke 7:50 and Luke 18 are forced
 (`without_trent_luke_is_forced`). What is forced is that faith sufficed, not
@@ -86,16 +104,19 @@ not through that conclusion. Rome's readings of Matthew reach the same
 conclusion without the definition, and so do not conflict with Luke
 (`luke_stands_with_rome_on_matthew`).
 
-So Jesus' words do not settle the Reformation debate alone. Without Trent,
-Luke's two sayings stand. Matthew's are argued both ways, and the ratings cannot
+So Jesus' words settle that faith sufficed for the tax collector, unless a
+council's word counts against them, and they do not settle the Reformation
+debate alone. Matthew's sayings are argued both ways, and the ratings cannot
 choose.
 
 ## What it depends on: two accounts of justification
 
-Every tie between Luke and Trent here sets Luke's step, from the saying to
-"faith sufficed", rated `disputed`, against Trent's definition of justification
-together with the step from it to canon 9. Nothing else in Trent's case meets
-Luke (`whyLukeEighteenStandsAgainstTrent`,
+Each meeting between Luke and Trent here sets Luke's step, from the saying to
+"faith sufficed", against Trent's definition of justification together with the
+step from it to canon 9. Luke 7:50's step is rated `disputed`, so it ties with
+Trent; Luke 18's is rated `wellSupported`, so it defeats Trent, except under the
+tradition standard. Nothing else in Trent's case meets Luke
+(`whyLukeEighteenStandsAgainstTrent`,
 `whyTheDominicalCaseStandsAgainstTrent`). Trent accepts every word of the
 parable (`trent_grants_the_parable`). So the words do not divide them. What
 justification is does.
@@ -128,7 +149,9 @@ definition is taken.
   nothing about the word reaches it. Taken this way, Trent can be held with
   every premise of the argument from usage
   (`lexical_case_does_not_reach_what_god_does`). It meets Paul (Galatians,
-  Romans 4) and Luke only at steps rated `disputed`. A reader who grants those
+  Romans 4) and Luke 7:50 only at steps rated `disputed`, and Luke 18 at a step
+  rated `wellSupported`, which the tradition standard weighs as `disputed`. A
+  reader who grants those
   steps rejects it, and one who denies them, as Augustine and the *Joint
   Declaration* do, need not. Augustine denies them because "being justified"
   signifies "being made righteous" (*On the Spirit and the Letter* 26.45), and
@@ -182,7 +205,7 @@ def luke18Line : Line Claim :=
       , p .taxCollectorBringsNoWorks ]
   , step := luke18ToSufficiency
   , delivers := p .faithIsSufficient
-  , inference := some trentAgainstThePleaAlone }
+  , inference := some luke18StepSource }
 
 /-- **Luke 18's case**: what the parable says, and no more. It claims that the tax
 collector's faith sufficed, not that faith *alone* saves. Luke 7:50 makes the
@@ -442,8 +465,10 @@ exactly where Luke 7:50 does (`whyTheDominicalCaseStandsAgainstTrent`): not over
 what the parable says, which Trent's case is consistent with, but over what
 justification is.
 
-The dispositions of chapter 6 are why the step is rated `disputed`. They are not
-a premise of Trent's case here. What can be shown against Trent's definition
+The dispositions of chapter 6 are not a premise of Trent's case here, and Trent
+puts faith before them. The step is rated `wellSupported`, and `disputed` only
+under the tradition standard, where Trent's definition counts
+(`luke_eighteen_step_ratings`). What can be shown against Trent's definition
 from the meaning of the word, and what cannot, is checked in
 `whatTrentsDefinitionClaims`. -/
 def whyLukeEighteenStandsAgainstTrent : Because luke18Case tridentineCase :=
@@ -461,13 +486,17 @@ def whyLukeEighteenStandsAgainstTrent : Because luke18Case tridentineCase :=
 
 A position's weakest link is the lowest-rated premise or step it rests on. An
 attack fails only when the position attacked is rated above its attacker at that
-link. The words of Luke 18 and its verdict are rated above `disputed`, but its
-step is not, and each reading of Matthew rests on a reading rated `disputed`. So
-here every weakest link is `disputed`, and every attack stands. -/
+link. The words of Luke 18, its verdict and its step are each rated above
+`disputed`, so Luke 18's weakest link is `wellSupported`, and Trent's attack on
+it fails. Each reading of Matthew rests on a reading rated `disputed`, so there
+every attack stands. -/
 
-/-- Luke 18's case rests on a step Trent contests, so its weakest link is
-`disputed`. -/
-theorem luke18Case_strength : luke18Case.strength = 1 := by decide
+/-- Luke 18's case rests on the parable's words, God's verdict and Calvin's step
+from the plea to "faith suffices", each rated `wellSupported` or above, so its
+weakest link is `wellSupported`. Under the tradition standard the step is
+weighed as `disputed`, because Trent's dissent is heard there
+(`luke_eighteen_step_ratings`). -/
+theorem luke18Case_strength : luke18Case.strength = 3 := by decide
 /-- Rome's reading of Matthew 7 rests on that reading, so its weakest link is
 `disputed`. -/
 theorem matthew7ObedienceCase_strength : matthew7ObedienceCase.strength = 1 := by decide
@@ -514,15 +543,17 @@ def wordsPartyNode : WordsParty → ArgumentPackage Claim
 without contradiction, its conclusion follows from them, and every step it uses
 is rated. Each position's weakest link is `disputed`. -/
 declare_dispute jesusWordsDispute := wordsPartyNode using solaFideDefs
-  /-- **Who defeats whom**, for all 49 pairs: four ties, and nothing else. Luke 7:50
-  and Trent defeat each other, and so do Luke 18 and Trent, over Trent's
-  definition of justification. Each reading of Matthew defeats its rival and is
-  defeated in return. Every answer is worked out from the positions' premises and
-  checked by machine. -/
+  /-- **Who defeats whom**, for all 49 pairs: three ties and one defeat that runs
+  one way. Luke 7:50 and Trent defeat each other, over Trent's definition of
+  justification. Luke 18 defeats Trent at the same place, and Trent's attack on
+  Luke 18 fails, because Luke 18 is the stronger at the link Trent attacks. Each
+  reading of Matthew defeats its rival and is defeated in return. Every answer is
+  worked out from the positions' premises and checked by machine. -/
   defeats
-    both [.trent] × [.luke7, .luke18],
+    both [.trent] × [.luke7],
          [.matthew7Obedience] × [.matthew7Faith],
          [.matthew19Way] × [.matthew19Legal]
+    oneWay [(.luke18, .trent)]
   /-- **No position supports another, and no position's case is contained in
   another's**, in any of the 49 pairs. Every answer is worked out and checked by
   machine. -/
@@ -567,34 +598,40 @@ defended**: included in some consistent set of positions that answers every
 attack on its members. **Not forced**: some such set leaves it out, which is not
 the same as false. -/
 
-/-- Why nothing is forced: every position has an attacker. Luke 7:50 and Luke 18
-each have Trent, Trent has Luke 7:50, and each reading of Matthew has its rival. -/
-declare_verdict jesusWordsSettleNothing for jesusWordsDispute :
-    .nothingGrounded
-      [ (.luke7, .trent), (.luke18, .trent), (.trent, .luke7)
+/-- Why Luke's sayings are forced: nothing attacks Luke 18, so it is accepted
+first. It defeats Trent, the one attacker of Luke 7:50, so Luke 7:50 is accepted
+next. Trent is left out, defeated by Luke 18, and each reading of Matthew is left
+out by its rival. -/
+declare_verdict jesusWordsForceLuke for jesusWordsDispute :
+    .groundedExactly [[.luke18], [.luke7]]
+      [ (.trent, .luke18)
       , (.matthew7Obedience, .matthew7Faith), (.matthew7Faith, .matthew7Obedience)
       , (.matthew19Way, .matthew19Legal), (.matthew19Legal, .matthew19Way) ]
-  /-- **Heard together, Jesus' words force nothing.** Every position is in a tie the
-  debate cannot settle: each saying in Luke with Trent, over what justification
-  is, and each reading of Matthew with its rival. Every weakest link is
-  `disputed`, so no rating breaks a tie.
+  /-- **Heard together, Jesus' words force Luke's two sayings, and Matthew is not
+  forced.** Luke 18 is unattacked: Trent's only objection to it is its definition
+  of justification, and the step from the tax collector's plea to "faith
+  suffices" is rated `wellSupported`, so Trent, rated `disputed` at that link,
+  does not defeat it. Luke 18 defeats Trent in return, and so answers Trent's
+  attack on Luke 7:50. Each reading of Matthew still ties with its rival.
 
-  Each position can be defended, and Trent accepts every word of Luke 18
-  (`trent_grants_the_parable`); what the debate cannot do is choose between
-  readings rated alike. -/
-  proves @[headline] jesus_words_force_nothing
+  What is forced is that faith suffices, short of faith *alone*. The result turns
+  on the step's rating: under the tradition standard, where Trent's dissent from
+  its own definition is heard, the step is weighed as `disputed` and nothing is
+  forced (`luke_eighteen_turns_on_the_standard`). Trent accepts every word of
+  Luke 18 (`trent_grants_the_parable`). -/
+  proves @[headline] jesus_words_force_luke
 
-#print axioms jesus_words_force_nothing
+#print axioms jesus_words_force_luke
 
-/-- Why Luke 18 can be defended: it can be held with Luke 7:50 and with Rome's
-readings of Matthew, and Trent, its one attacker, is defeated from within that
-set, by Luke 7:50 and by Luke 18 itself. -/
+/-- Why Luke 18 can be defended with Rome's readings of Matthew: it can be held
+with Luke 7:50 and with them, nothing attacks it, and Trent, which attacks Luke
+7:50, is defeated from within that set. -/
 declare_verdict luke18StandsWithLuke7 for jesusWordsDispute :
     .credulous .luke18 [.luke7, .luke18, .matthew7Obedience, .matthew19Way]
   /-- **Luke 18 can be defended.** A consistent set of positions that answers every
-  attack holds it, with Luke 7:50. Its only attacker is Trent, over Trent's
-  definition of justification, and it defeats Trent in return. It does not
-  conflict with either reading of Matthew. The set that holds it here holds Rome's
+  attack holds it, with Luke 7:50. Nothing attacks it, and it defeats Trent over
+  Trent's definition of justification. It does not conflict with either reading
+  of Matthew. The set that holds it here holds Rome's
   readings of Matthew 7 and 19 as well (`luke_stands_with_rome_on_matthew`), and
   the set that holds Calvin's readings holds it too
   (`matthew7RomeAnsweredByCalvin`). -/
@@ -602,19 +639,20 @@ declare_verdict luke18StandsWithLuke7 for jesusWordsDispute :
 
 #print axioms luke18_defensible
 
-/-- Why Luke 18 is not forced: a set of positions that can be defended includes
-Trent, and Trent defeats it. -/
-declare_verdict luke18AnsweredByTrent for jesusWordsDispute :
-    .notSkeptical .luke18 .trent [.trent, .matthew7Obedience, .matthew19Way]
-  /-- **Nor is Luke 18 forced.** A consistent set of positions that answers every
-  attack holds Trent, and cannot hold Luke 18 with it. What would decide it is the
-  step from the plea to "faith suffices". That step is rated `disputed`, because
-  Trent requires the dispositions of chapter 6 and condemns "nothing else is
-  required" (canon 9). Behind the step is Trent's definition of justification
-  (`whyLukeEighteenStandsAgainstTrent`). -/
-  proves @[headline] luke18_not_forced
+/-- Why Trent cannot be defended here: Luke 18, which nothing attacks, defeats
+it, so no consistent set of positions that answers every attack can hold it. -/
+declare_verdict trentAnsweredByLuke18 for jesusWordsDispute :
+    .indefensible .trent [(.trent, .luke18)]
+  /-- **Trent's case cannot be defended against Jesus' words.** Luke 18 defeats it
+  at Trent's definition of justification, and nothing answers Luke 18. Behind the
+  defeat is the step from the plea to "faith suffices", rated `wellSupported`
+  (`luke18StepSource`), and Trent's definition (`whyLukeEighteenStandsAgainstTrent`).
+  Under the tradition standard the step is weighed as `disputed`, Trent and Luke
+  18 defeat each other, and nothing is forced
+  (`luke_eighteen_turns_on_the_standard`). -/
+  proves @[headline] trent_indefensible_against_luke18
 
-#print axioms luke18_not_forced
+#print axioms trent_indefensible_against_luke18
 
 /-- Why Rome's reading of Matthew 7 is not forced: a set of positions that can be
 defended includes Calvin's reading, which defeats Rome's. -/

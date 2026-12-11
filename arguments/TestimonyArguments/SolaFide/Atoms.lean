@@ -508,6 +508,20 @@ inductive Claim
   them as merits: by those works they "have truly merited eternal life" (Trent,
   Session VI, ch. 16; canon 32). -/
   | rewardRenderedToMerits
+  /-- Romans 8:17, Galatians 4:7 and Titus 3:7 — "if children, then heirs"; "if you
+  are a son, then you are also an heir through God"; "since we have been justified
+  by his grace, we become heirs with the confident expectation of eternal life". -/
+  | inheritanceBySonship
+  /-- Colossians 3:24 — "you will receive your inheritance from the Lord as the
+  reward". -/
+  | colossians3_24InheritanceTheReward
+  /-- In the eighteen verses where Paul uses a word for inheritance, the word for
+  "works" never stands; "law" stands in three, each time set against the
+  promise. -/
+  | paulsInheritanceVersesNameNoWorks
+  /-- John 4:14 — "the water that I will give him will become in him a fountain of
+  water springing up to eternal life". -/
+  | john4_14FountainToEternalLife
   /-- 1 Peter 2:5 — "a holy priesthood, to offer spiritual sacrifices acceptable to
   God through Jesus Christ". -/
   | firstPeter2_5AcceptableThroughChrist
