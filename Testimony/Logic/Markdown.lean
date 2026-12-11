@@ -861,16 +861,16 @@ def symMd [DecidableEq α] (order : List α) : Sym α → String
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symMd order p)
   | .key st _ => symMd order st
 
-/-- The key under a statement whose positions are written short: each short
-name, then the position it stands for. Nothing for a statement written in
-full. -/
+/-- The key under a statement whose positions are written short: each letter
+or short name, as the statement writes it, then the set or position it stands
+for. Nothing for a statement written in full. -/
 def statedKey (st : Sym α) : String :=
   match st.keyOf with
   | [] => ""
   | es =>
     "\n\nWhere " ++
       String.intercalate "; " (es.map fun (k, full) =>
-        inlineMath ("\\mathsf{" ++ mathEscape k ++ "}") ++ " is *" ++ escape full ++ "*") ++
+        inlineMath (mathEscape k) ++ " is *" ++ escape full ++ "*") ++
       "."
 
 /-- Pieces set one after another: the last of the first runs on into the first

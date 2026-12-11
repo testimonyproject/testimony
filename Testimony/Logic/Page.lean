@@ -584,10 +584,12 @@ inductive Sym (α : Type) where
   | tex (s : String)
   /-- Pieces set one after another. -/
   | seq (parts : List (Sym α))
-  /-- A statement whose positions are written short, and its key: each short
-  name with the full name of the position it stands for. A set of twenty pairs
-  of positions is unreadable with every name in full, so each is written as a
-  few letters, and the key under the statement says which is which. -/
+  /-- A statement whose positions are written short, and its key: each set of
+  positions as its letter (`W`), and each position as `V` with a few letters
+  beneath it (`V` with `Luke7`), with what the set is and the full name of the
+  position. A set of twenty pairs of positions is unreadable with every name in
+  full, so each is written short, and the key under the statement says which
+  is which. -/
   | key (stmt : Sym α) (entries : List (String × String))
 
 namespace Sym

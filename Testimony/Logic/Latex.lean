@@ -966,16 +966,16 @@ def symTex [DecidableEq α] (n : Numbering α) : Page.Sym α → String
   | .seq ps => String.join (ps.attach.map fun ⟨p, _⟩ => symTex n p)
   | .key st _ => symTex n st
 
-/-- The key under a statement whose positions are written short: each short
-name, then the position it stands for. Nothing for a statement written in
-full. -/
+/-- The key under a statement whose positions are written short: each letter
+or short name, as the statement writes it (LaTeX, `V_{\mathsf{Luke7}}`), then
+the set or position it stands for. Nothing for a statement written in full. -/
 def statedKey (st : Page.Sym α) : String :=
   match st.keyOf with
   | [] => ""
   | es =>
     "\\par\\smallskip{\\footnotesize\\noindent Where\n" ++
       String.intercalate ";\n" (es.map fun (k, full) =>
-        "\\(\\mathsf{" ++ escape k ++ "}\\) is \\emph{" ++ escape full ++ "}") ++
+        "\\(" ++ k ++ "\\) is \\emph{" ++ escape full ++ "}") ++
       ".\\par}\n"
 
 /-- **A result, stated twice**: first in logic notation, centred on lines of
@@ -985,10 +985,10 @@ and one who does can check that the two say the same. A long formula breaks
 into centred lines; its key, when its positions are written short, sits under
 it. -/
 def stated [DecidableEq α] (n : Numbering α) (st : Page.Sym α) (doc : String) : String :=
-  "\\par\\medskip{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
+  "\\par\\bigskip{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
     "\\rightskip=0.08\\textwidth plus 1fil\\parfillskip=0pt\\noindent\\(" ++
     symTex n st ++ "\\)\\par" ++ statedKey st ++
-    "}\\medskip\\noindent " ++ prose doc ++ "\n"
+    "}\\bigskip\\noindent " ++ prose doc ++ "\n"
 
 /-- Which of a package's premises are readings taken from the text alone
 (`AtomMeta.readsScriptureAlone`), as a note under its derivation; nothing when

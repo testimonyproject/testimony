@@ -264,7 +264,10 @@ def latexAppendix (used : List Symbol) : String :=
   "A \\(P\\) with a number is one of the argument's claims, listed with its source in " ++
   "the table of numbered claims, and every one links there. A name in a plain typeface, " ++
   "such as \\(\\mathsf{citesOnlyBefore}\\), is the library's own name for a group of " ++
-  "things or a test, and the English beside it says what it is.\n\n" ++
+  "things or a test, and the English beside it says what it is. A single capital " ++
+  "such as \\(W\\) is the set of positions a debate hears, and a \\(V\\) with a " ++
+  "name beneath it, such as \\(V_{\\mathsf{Luke7}}\\), is one of those positions; " ++
+  "the key under the statement says what each is.\n\n" ++
   "\\begin{longtable}{@{}>{\\centering\\arraybackslash}p{0.09\\textwidth} " ++
     ">{\\raggedright\\arraybackslash}p{0.24\\textwidth} " ++
     ">{\\raggedright\\arraybackslash}p{0.6\\textwidth}@{}}\n" ++
@@ -303,7 +306,10 @@ def markdownPage : String :=
   "A \\\\(P\\\\) with a number is one of the argument's claims, listed with its source " ++
   "in the argument's table of numbered claims, and every one links there. A name in a " ++
   "plain typeface, such as \\\\(\\mathsf{citesOnlyBefore}\\\\), is the library's own name " ++
-  "for a group of things or a test, and the English beside it says what it is.\n\n" ++
+  "for a group of things or a test, and the English beside it says what it is. A " ++
+  "single capital such as " ++ m "W" ++ " is the set of positions a debate hears, " ++
+  "and a " ++ m "V" ++ " with a name beneath it, such as " ++ m "V_{\\mathsf{Luke7}}" ++
+  ", is one of those positions; the key under the statement says what each is.\n\n" ++
   "| Symbol | Example | What the example says |\n|---|---|---|\n" ++
   String.join (table.map fun s =>
     "| <a id=\"sym-" ++ s.key ++ "\"></a>" ++ m s.shown ++ " | " ++ m s.sample ++
