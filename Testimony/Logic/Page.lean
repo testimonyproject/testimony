@@ -900,6 +900,125 @@ def atoms [DecidableEq α] : Item α → List α
 
 end Item
 
+/-- **A tool of the library, as a reader meets it on a page.** Each kind of item
+a page is made of shows one of these, and each answers a question a reader
+brings to an argument: what a position holds, where two positions part, what an
+opponent must give up. An argument set as chapters lists, in its opening
+chapter, which tools each chapter uses (`Item.tool`), read off the items the
+chapter is made of, so the list cannot name a tool a chapter does not use. -/
+inductive Tool
+  /-- A position written out premise by premise, each premise cited. -/
+  | position
+  /-- A line of reason: its grounds, the step from them, and who draws it. -/
+  | step
+  /-- A reading of the claims on which a position's premises hold and its
+  conclusion fails. -/
+  | countermodel
+  /-- A result proved from the premises: what follows, or what does not. -/
+  | result
+  /-- A claim set out as a truth table, every row checked. -/
+  | truthTable
+  /-- Rival positions set as tests over the same facts, compared row by row. -/
+  | positions
+  /-- The one step where two positions part, with what each grants. -/
+  | crux
+  /-- Every reading of a rival's ambiguous claim, each answered. -/
+  | dilemma
+  /-- The readings an opponent must reject, every way of rejecting them listed. -/
+  | burden
+  /-- The positions heard against each other, who defeats whom, and what survives. -/
+  | dispute
+  /-- An exchange told in the order its voices wrote, each turn dated. -/
+  | exchange
+  /-- A reading shown wrong, for a reason the build checks. -/
+  | rebuttal
+  /-- A rating computed from who grants a step's grounds and denies it. -/
+  | rating
+  /-- The Greek or Hebrew words themselves, with their English. -/
+  | original
+  /-- How a later text stands to an earlier one: quotation, allusion, type. -/
+  | intertext
+  deriving DecidableEq, Repr, Inhabited
+
+namespace Tool
+
+/-- Every tool, in the order a reader meets them: what a position is and what
+follows from it, then where positions part, then how they are weighed. -/
+def all : List Tool :=
+  [ .position, .step, .result, .countermodel, .truthTable, .positions, .crux, .dilemma
+  , .burden, .rebuttal, .dispute, .exchange, .rating, .original, .intertext ]
+
+/-- The tool's name, in plain words. -/
+def name : Tool → String
+  | .position => "A position, premise by premise"
+  | .step => "A line of reason"
+  | .countermodel => "A countermodel"
+  | .result => "A checked result"
+  | .truthTable => "A truth table"
+  | .positions => "Positions compared row by row"
+  | .crux => "Where two positions part"
+  | .dilemma => "Every reading answered"
+  | .burden => "What an opponent must give up"
+  | .dispute => "The positions weighed"
+  | .exchange => "An exchange told in order"
+  | .rebuttal => "A reading shown wrong"
+  | .rating => "How a rating is reached"
+  | .original => "The original words"
+  | .intertext => "How one text uses another"
+
+/-- The question a reader brings that the tool answers. -/
+def question : Tool → String
+  | .position => "What does each side hold, and on whose word?"
+  | .step => "How does a conclusion follow from its grounds, and who draws it?"
+  | .countermodel => "If I deny this premise, what do I lose?"
+  | .result => "What follows from these premises, and what does not?"
+  | .truthTable => "What does this claim allow, case by case?"
+  | .positions => "Where do these positions agree, and in which case do they part?"
+  | .crux => "Where exactly do these two part?"
+  | .dilemma => "What if the other side means something else by it?"
+  | .burden => "What would the other side have to deny?"
+  | .rebuttal => "Why is this reading wrong?"
+  | .dispute => "When the positions meet, which survive?"
+  | .exchange => "Who answered whom, and when?"
+  | .rating => "How firm is this step, and who disputes it?"
+  | .original => "What do the Greek and Hebrew actually say?"
+  | .intertext => "How does a later text use an earlier one?"
+
+-- Every tool is listed once, and each has a name and a question.
+#guard all.length == 15 && all.eraseDups.length == 15
+#guard all.all fun t => !t.name.isEmpty && t.question.endsWith "?"
+
+end Tool
+
+/-- The tool an item shows a reader, if it shows one. Prose shows none, nor does
+a helper, a bare source or citation, or a declaration the renderer has no
+reading of: they carry an argument without being one of its tools. -/
+def Item.tool : Item α → Option Tool
+  | .package .. | .fromLine .. | .positions .. => some .position
+  | .line .. => some .step
+  | .reading .. => some .countermodel
+  | .result .. => some .result
+  | .truthTable .. | .table .. => some .truthTable
+  | .standings .. => some .positions
+  | .because .. | .contested .. => some .crux
+  | .dilemma .. | .dilemmaReading .. => some .dilemma
+  | .burden .. => some .burden
+  | .dispute .. | .verdict .. | .graph .. => some .dispute
+  | .exchange .. => some .exchange
+  | .rebuttal .. | .refutation .. => some .rebuttal
+  | .register .. | .assessed .. | .rated .. => some .rating
+  | .greek .. => some .original
+  | .edge .. | .interpretation .. => some .intertext
+  | _ => none
+
+/-- The tools a list of items shows, each once, in the order of `Tool.all`. -/
+def toolsOf (items : List (Item α)) : List Tool :=
+  let used := items.filterMap Item.tool
+  Tool.all.filter used.contains
+
+#guard toolsOf ([.prose "x", .greek "g" "" "" [], .helper "h" "", .result "r" "" (.tex "") false]
+  : List (Item Nat)) == [.result, .original]
+
 /-- The atom ordering a page uses.
 
 `allAtoms` is the atom type's own constructor order, which is the order
