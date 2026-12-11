@@ -973,7 +973,10 @@ def statedKey (st : Page.Sym α) : String :=
   match st.keyOf with
   | [] => ""
   | es =>
-    "\\par\\smallskip{\\footnotesize\\noindent Where\n" ++
+    -- A legend: a justified block, set in from both margins further than the
+    -- text, a gap between it and the formula above.
+    "\\par\\bigskip{\\footnotesize\\leftskip=0.1\\textwidth\\rightskip=0.1\\textwidth" ++
+      "\\parfillskip=0pt plus 1fil\\noindent Where\n" ++
       String.intercalate ";\n" (es.map fun (k, full) =>
         "\\(" ++ k ++ "\\) is \\emph{" ++ escape full ++ "}") ++
       ".\\par}\n"
@@ -983,12 +986,12 @@ its own with space above and below, then in the docstring's English at full
 width, so a reader who does not read the symbols reads the sentence under them,
 and one who does can check that the two say the same. A long formula breaks
 into centred lines; its key, when its positions are written short, sits under
-it. -/
+it as a legend, after a gap, justified and set in from both margins. -/
 def stated [DecidableEq α] (n : Numbering α) (st : Page.Sym α) (doc : String) : String :=
   "\\par\\bigskip{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
     "\\rightskip=0.08\\textwidth plus 1fil\\parfillskip=0pt\\noindent\\(" ++
-    symTex n st ++ "\\)\\par" ++ statedKey st ++
-    "}\\bigskip\\noindent " ++ prose doc ++ "\n"
+    symTex n st ++ "\\)\\par}" ++ statedKey st ++
+    "\\bigskip\\noindent " ++ prose doc ++ "\n"
 
 /-- Which of a package's premises are readings taken from the text alone
 (`AtomMeta.readsScriptureAlone`), as a note under its derivation; nothing when
