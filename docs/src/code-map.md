@@ -36,11 +36,16 @@ A large argument is a directory, its files in dependency order. Sola fide is the
 | `SolaFide/<Chapter>.lean` | one chapter: its lines, positions, dispute, bundle, verdicts | read the one you are changing |
 | `SolaFide/Results.lean` | the headline results | search |
 
-The chapters of sola fide, in the order the story tells them: `WhatScriptureSays`,
-`BeforeTrent`, `Reformation`, `TrentAnswers`,
-`ReformersAnswer`; and the topic chapters `Gospel`, `Definition`, `James`, `JesusWords`,
-`Johannine`, `Baptism`, `FaithAndCharity`, `Abraham`, `Verdict`, `Vulgate`, `Hearings`,
-`Burdens`, `Ratings`. The other arguments follow the same layout with fewer files.
+The chapters of sola fide, in the order the book sets them. The story, in time order:
+`WhatScriptureSays`, `BeforeTrent`, `WhatForgivenessLeft`, `Reformation`, `TrentAnswers`,
+`ReformersAnswer`. What follows from what: `Lines`, `Packages` and `Results` (one chapter),
+`Johannine`, `Abraham`. Where the positions part: `Gospel`, `Definition`, `Burdens`,
+`FaithAndCharity`, `WhereTheyPart`. How the evidence is weighed: `Verdict`, `James`,
+`Vulgate`, `JesusWords`, `Baptism`, `Dispute` and `Hearings`, `Ratings`. Sola fide is the
+library's showcase, so its parts are grouped by the kind of checking each chapter shows; the
+opening chapter's table of tools, generated from what each chapter contains
+(`Testimony.Logic.Page.Tool`), says which. The other arguments follow the same layout with
+fewer files.
 
 Beside each argument, in `arguments/TestimonyArguments/`:
 
