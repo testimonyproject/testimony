@@ -1677,11 +1677,31 @@ a group set in the font that has them, so the rest of the line is untouched:
 - the modifier letters of a manuscript siglum (1QIsaᵃ) and the n-ary logical
   operators (`⋀`), which the italic and the monospace fonts lack.
 
+The formulas are set in TeX Gyre Termes Math, through `unicode-math`. FreeSerif
+and Termes are both drawn from the same Times design (URW's Nimbus Roman), so a
+variable's italic in a formula is the italic of the words around it, and the
+symbols (`∀`, `∈`, `↔`, `×`, `⇝`) are drawn to the same weight. A name in a
+formula (`\mathsf{…}`: a party, a group of claims, a test) is set in FreeSerif
+upright, as a word in the text is, rather than in the sans-serif face: set
+beside the serif italic of the variables and of the key under the formula, a
+sans name read as a different hand. Before this, the formulas fell back to
+Computer Modern for their symbols and to FreeSans for their names, three faces
+on one line. Termes Math is a font file in Tectonic's bundle and TeX Live, so
+it is named by file as the others are.
+
 Foundation's implication arrow `🡒` (U+1F852) is in no font the distribution
 carries, so it is set as `→`, the glyph `Notation` already reads it as. -/
 def fonts : String :=
   "\\setmainfont{FreeSerif}[Extension=.otf,UprightFont=*,BoldFont=*Bold,\n" ++
   "  ItalicFont=*Italic,BoldItalicFont=*BoldItalic,Ligatures=TeX]\n" ++
+  -- Formulas: Termes Math for the symbols and variables, FreeSerif for the
+  -- upright names, so a formula is in the face of the sentence it sits in.
+  "\\usepackage{unicode-math}\n" ++
+  "\\setmathfont{texgyretermes-math.otf}\n" ++
+  "\\setmathrm{FreeSerif}[Extension=.otf,UprightFont=*,BoldFont=*Bold,\n" ++
+  "  ItalicFont=*Italic,BoldItalicFont=*BoldItalic]\n" ++
+  "\\setmathsf{FreeSerif}[Extension=.otf,UprightFont=*,BoldFont=*Bold,\n" ++
+  "  ItalicFont=*Italic,BoldItalicFont=*BoldItalic]\n" ++
   "\\setmonofont{DejaVuSansMono}[Extension=.ttf,UprightFont=*,BoldFont=*-Bold,\n" ++
   "  ItalicFont=*-Oblique,BoldItalicFont=*-BoldOblique,Scale=MatchLowercase]\n" ++
   -- One family per fallback, upright in italic too: none of them has an italic of

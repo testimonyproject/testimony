@@ -238,12 +238,14 @@ def camelWords (s : String) : List String :=
     else (ws, c :: cur, c.isLower)) ((#[] : Array String), ([] : List Char), false)
   (ws.push (String.ofList cur.reverse)).toList.filter (· ≠ "")
 
-/-- An identifier set in mathematics: the last component of its name, in sans
-serif, its underscores escaped. A long one may break between its words: a name
-like `harmonyOnRewardAssessment` is wider than the narrow column a statement is
-set in, and TeX cannot break inside a single `\mathsf{…}`, so each word is its
-own, with a break allowed between them (`\\allowbreak{}`, which the site, unlike
-a break between the parts of a statement, drops). Set side by side they look
+/-- An identifier set in mathematics: the last component of its name, as a
+name (`\mathsf`, which the PDF sets in upright FreeSerif, see `Latex.fonts`,
+and the site in sans serif), its underscores escaped. A long one may break
+between its words: a name like `harmonyOnRewardAssessment` is wider than the
+narrow column a statement is set in, and TeX cannot break inside a single
+`\mathsf{…}`, so each word is its own, with a break allowed between them
+(`\\allowbreak{}`, which the site, unlike a break between the parts of a
+statement, drops). Set side by side they look
 the same. -/
 def mathIdent (n : Name) : String :=
   let s := match n with
