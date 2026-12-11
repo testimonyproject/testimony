@@ -6362,6 +6362,144 @@ transcription (`newmanDevelopmentGutenberg`). -/
   , composed := some { value := 1878 }
   , editionUsed := some "newman-development-gutenberg-35110" }
 
+/-- Craig's Defenders lecture setting out the views of justification (Series 3,
+"Doctrine of Salvation", part 12): the Reformers' verdict, Trent's chapters 7
+and 10 and canon 24, and Craig's summary that on the Reformers' view
+justification "is not a process". Read whole on the publisher's site. -/
+@[bib_entry] def craigDefendersSalvation12 : BibEntry := .webPage
+  { core :=
+      { key := "craig-defenders-salvation-12-2020"
+      , role := .scholarship
+      , contributors := { authors := [.person "William Lane" "Craig"] }
+      , title := "Doctrine of Salvation (Part 12): Different Views of Justification"
+      , year := some { value := 2020 }
+      , note := some "Defenders Podcast, Series 3; transcript dated 21 October 2020."
+      , identifiers :=
+          [.url ("https://www.reasonablefaith.org/podcasts/defenders-podcast-series-3/s3-/" ++
+            "doctrine-of-salvation-part-12/") (some "2026-12-10")] }
+  , site := some "Reasonable Faith" }
+
+/-- William Lane Craig's Defenders class on justification, in six transcribed
+lectures of autumn 2020 (Series 3, "Doctrine of Salvation", parts 12 to 17). This
+is part 13: the Reformers read justification as a verdict, its opposite is
+condemnation, and a pardon is not a legal fiction. Read whole on the publisher's
+site. -/
+@[bib_entry] def craigDefendersSalvation13 : BibEntry := .webPage
+  { core :=
+      { key := "craig-defenders-salvation-13-2020"
+      , role := .scholarship
+      , contributors := { authors := [.person "William Lane" "Craig"] }
+      , title := "Doctrine of Salvation (Part 13): Assessment of Competing Views of Justification"
+      , year := some { value := 2020 }
+      , note := some "Defenders Podcast, Series 3; transcript dated 28 October 2020."
+      , identifiers :=
+          [.url ("https://www.reasonablefaith.org/podcasts/defenders-podcast-series-3/s3-/" ++
+            "doctrine-of-salvation-part-13/") (some "2026-12-10")] }
+  , site := some "Reasonable Faith" }
+
+/-- Craig's Defenders lecture on the New Perspective on Paul (Series 3, "Doctrine
+of Salvation", part 14): Sanders's covenantal nomism, and Craig's argument that
+good works are a necessary condition of salvation "in a logical sense" without
+being its instrumental cause. Read whole on the publisher's site. -/
+@[bib_entry] def craigDefendersSalvation14 : BibEntry := .webPage
+  { core :=
+      { key := "craig-defenders-salvation-14-2020"
+      , role := .scholarship
+      , contributors := { authors := [.person "William Lane" "Craig"] }
+      , title := "Doctrine of Salvation (Part 14): The New Perspective on Paul"
+      , year := some { value := 2020 }
+      , note := some "Defenders Podcast, Series 3; transcript dated 5 November 2020."
+      , identifiers :=
+          [.url ("https://www.reasonablefaith.org/podcasts/defenders-podcast-series-3/s3-/" ++
+            "doctrine-of-salvation-part-14/") (some "2026-12-10")] }
+  , site := some "Reasonable Faith" }
+
+/-- Craig's Defenders lecture on the grounds, means and results of justification
+(Series 3, "Doctrine of Salvation", part 17): grounded in God's mercy and Christ's
+atoning death, received by faith as its means. Read whole on the publisher's
+site. -/
+@[bib_entry] def craigDefendersSalvation17 : BibEntry := .webPage
+  { core :=
+      { key := "craig-defenders-salvation-17-2020"
+      , role := .scholarship
+      , contributors := { authors := [.person "William Lane" "Craig"] }
+      , title := "Doctrine of Salvation (Part 17): The Grounds, Means, and Results of Justification"
+      , year := some { value := 2020 }
+      , note := some "Defenders Podcast, Series 3; transcript dated 25 November 2020."
+      , identifiers :=
+          [.url ("https://www.reasonablefaith.org/podcasts/defenders-podcast-series-3/s3-/" ++
+            "doctrine-of-salvation-part-17/") (some "2026-12-10")] }
+  , site := some "Reasonable Faith" }
+
+/-- Gavin Ortlund's case for Protestantism. Chapter 4 sets out justification by
+faith alone (pp. 60–65). The pages have not been seen here: what is quoted from
+them is quoted as two reviewers print it, Louis Markos in *Credo* and Mark
+Powell in *Australian Presbyterian*, and each such quotation says so. -/
+@[bib_entry] def ortlundWhatItMeansToBeProtestant : BibEntry := .book
+  { core :=
+      { key := "ortlund-what-it-means-to-be-protestant-2024"
+      , role := .scholarship
+      , contributors := { authors := [.person "Gavin" "Ortlund"] }
+      , title := "What It Means to Be Protestant"
+      , subtitle := some "The Case for an Always-Reforming Church"
+      , year := some { value := 2024 }
+      , identifiers := [.isbn "9780310156321"]
+      , note := some ("Pages 60, 61 and 65 quoted as printed in the reviews by Louis Markos " ++
+          "(Credo, 2 April 2025) and Mark Powell (Australian Presbyterian, 22 May 2025).") }
+  , publisher := "Zondervan"
+  , place := some "Grand Rapids" }
+
+/-- Gavin Ortlund, interviewed by his publisher on *What It Means to Be
+Protestant*, in his own words: Protestants hold good works necessary, and deny
+that they are instrumental in being made right with God. -/
+@[bib_entry] def ortlundZondervanInterview : BibEntry := .webPage
+  { core :=
+      { key := "ortlund-zondervan-interview-2024"
+      , role := .scholarship
+      , contributors := { authors := [.person "Gavin" "Ortlund"] }
+      , title := "An Interview with Gavin Ortlund, Author of What It Means to Be Protestant"
+      , year := some { value := 2024 }
+      , note := some "Zondervan Academic blog, published 5 September 2024."
+      , identifiers :=
+          [.url ("https://zondervanacademic.com/blog/" ++
+            "an-interview-with-gavin-ortlund-author-of-what-it-means-to-be-protestant")
+            (some "2026-12-10")] }
+  , site := some "Zondervan Academic" }
+
+/-- Louis Markos's review of Ortlund's *What It Means to Be Protestant*, which
+quotes chapter 4 on justification with its pages (60, 61). -/
+@[bib_entry] def markosReviewOfOrtlund : BibEntry := .webPage
+  { core :=
+      { key := "markos-ortlund-review-2025"
+      , role := .scholarship
+      , contributors := { authors := [.person "Louis" "Markos"] }
+      , title := "Gavin Ortlund's Case for Protestantism"
+      , year := some { value := 2025 }
+      , note := some "Credo Magazine, vol. 16, no. 1, 2 April 2025."
+      , identifiers :=
+          [.url "https://credomag.com/article/gavin-ortlunds-case-for-protestantism/"
+            (some "2026-12-10")] }
+  , site := some "Credo Magazine" }
+
+/-- Bob Wilkin, of the Grace Evangelical Society, defending Zane Hodges's account
+of the saving message: justification by faith alone, never lost, with no
+guarantee that good works or growth follow. The "Free Grace" reading, cited here
+because it grants that the believer is justified by faith and stays so, and
+denies that works must follow. -/
+@[bib_entry] def wilkinHodgesSavingMessage2 : BibEntry := .webPage
+  { core :=
+      { key := "wilkin-hodges-saving-message-2-2023"
+      , role := .scholarship
+      , contributors := { authors := [.person "Bob" "Wilkin"] }
+      , title := ("Was Zane Hodges's View of the Saving Message Misguided, Anemic, " ++
+          "Inconsistent, and Evasive? Part 2")
+      , year := some { value := 2023 }
+      , note := some "Grace Evangelical Society blog, 23 March 2023."
+      , identifiers :=
+          [.url ("https://faithalone.org/blog/was-zane-hodgess-view-of-the-saving-message-" ++
+            "misguided-anemic-inconsistent-and-evasive-part-2/") (some "2026-12-10")] }
+  , site := some "Grace Evangelical Society" }
+
 derive_bib_registry registry
 
 /-- **The arguments' bibliography**: the library's entries and the arguments'
