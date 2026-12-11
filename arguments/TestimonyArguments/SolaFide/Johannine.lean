@@ -254,6 +254,7 @@ def thomistReading : Valuation Claim := fun a =>
   | .salvationThroughFaith => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **John's strand depends on reading believing as trust.** Grant Aquinas every
@@ -299,6 +300,7 @@ def concedingJohnReading : Valuation Claim := fun a =>
   | .johannineBelievingIsTrust => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- That package can be held without contradiction, so
@@ -392,6 +394,7 @@ def lutherReading : Valuation Claim := fun a =>
   | .johannineBelievingIsFormedByCharity => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Luther's position can be held without contradiction, so

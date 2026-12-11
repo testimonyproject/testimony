@@ -522,6 +522,17 @@ inductive Claim
   /-- John 4:14 — "the water that I will give him will become in him a fountain of
   water springing up to eternal life". -/
   | john4_14FountainToEternalLife
+  /-- Romans 6:23 — "the payoff (ὀψώνιον) of sin is death, but (δέ) the gift
+  (χάρισμα) of God is eternal life". -/
+  | romans6_23GiftIsEternalLife
+  /-- The gift of eternal life in Romans 6:23 is also a payoff for work: eternal
+  life is given to works done in grace "as a price" for them, merited
+  condignly (Aquinas, I-II q.114 a.1, a.3). -/
+  | giftOfLifeIsAlsoAPayoff
+  /-- The gift of eternal life in Romans 6:23 is not a payoff: "death is due to the
+  deserts of men, but life was treasured up solely in the mercy of God" (Calvin,
+  *Institutes* III.xiv.21). -/
+  | giftOfLifeIsNoPayoff
   /-- 1 Peter 2:5 — "a holy priesthood, to offer spiritual sacrifices acceptable to
   God through Jesus Christ". -/
   | firstPeter2_5AcceptableThroughChrist

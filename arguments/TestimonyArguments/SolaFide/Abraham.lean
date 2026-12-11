@@ -339,6 +339,7 @@ def genesisFifteenReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The reading tied to Genesis 22: every text holds, and the righteousness
@@ -350,6 +351,7 @@ def secondTempleAbrahamReading : Valuation Claim := fun a =>
   | .gen15CovenantIsGodsOathAlone => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-! ### Results -/
@@ -458,6 +460,7 @@ def weinfeldWithWorksReading : Valuation Claim := fun a =>
   | .abrahamCountedRighteousWithoutWorks => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Weinfeld's reading, with the counting of Genesis 15:6 left as the text gives
@@ -468,6 +471,7 @@ def weinfeldWithFaithReading : Valuation Claim := fun a =>
   | .countingWasForTheTesting => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **What Genesis reads**: Genesis 15:6 counts Abram's believing as

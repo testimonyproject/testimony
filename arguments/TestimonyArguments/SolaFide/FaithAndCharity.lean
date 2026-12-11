@@ -824,6 +824,7 @@ def formedFaithReading : Valuation Claim := fun a =>
   | .sir18_22BeJustifiedToDeath => False
   | .energoumeneIsMiddle => False
   | .faithWorksThroughLove => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Aquinas, Trent and Bellarmine can be held together.** One reading satisfies

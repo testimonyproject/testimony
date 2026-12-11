@@ -154,6 +154,7 @@ def piusReading : Valuation Claim := fun a =>
   | .worksAreFruitNotGround => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Taken as Pius XII takes Trent's decree on the Vulgate, Rome is consistent.**

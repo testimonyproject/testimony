@@ -390,4 +390,101 @@ theorem energeo_in_paul :
       agentsNamed energeoInPaul = ["θεός", "εἷς", "πνεῦμα", "ἀγαπητός"] := by
   decide
 
+/-! ### Words a verse sets against each other -/
+
+/-- **Two words a verse sets against each other**: the first, a word of the
+contrast that the verse marks with "but" (ἀλλά, δέ) or "no longer" (οὐκέτι)
+standing between them, and the second. Romans 6:23 sets "the payoff" (ὀψώνια)
+of sin against "the gift" (χάρισμα) of God, and Romans 4:4 "due to grace"
+(κατὰ χάριν) against "due to obligation" (κατὰ ὀφείλημα). Built only by
+`greek_contrast`, which reads both words and the word that marks the contrast
+from the text. -/
+structure Contrast where
+  /-- The first word, where it stands. -/
+  first : Token
+  /-- The second word, where it stands. -/
+  second : Token
+  /-- The word between them that marks the contrast. -/
+  marker : Token
+deriving Repr, DecidableEq
+
+/-- The words that mark a contrast when they stand between two words of one
+verse: "but" (ἀλλά, δέ) and "no longer" (οὐκέτι). -/
+def contrastMarkers : List String := ["ἀλλά", "δέ", "οὐκέτι"]
+
+/-- Write `def n : Contrast` for two words of one verse. Refused, failing the
+build, unless the verse has exactly one word of each dictionary form and a word
+that marks a contrast (`contrastMarkers`) stands between them. -/
+def greekContrast (n : Ident) (code : String) (c v : Nat) (l₁ l₂ : String) :
+    CommandElabM Unit := do
+  let some (_, bookName) := bookCodes.find? (·.1 == code)
+    | throwError "greek_contrast: no book with code {code}"
+  let rows := (← liftIO (readBook code)).filter fun r => r.chapter == c && r.verse == v
+  let one (l : String) : CommandElabM Testimony.Corpus.Row := do
+    match (rows.filter (·.lemma == l)).toList with
+    | [r] => pure r
+    | [] => throwError "greek_contrast: {code} {c}:{v} has no word {l}"
+    | rs => throwError "greek_contrast: {code} {c}:{v} has {rs.length} words {l}"
+  let r₁ ← one l₁
+  let r₂ ← one l₂
+  let lo := min r₁.position r₂.position
+  let hi := max r₁.position r₂.position
+  let some m := rows.find? fun r =>
+      lo < r.position && r.position < hi && contrastMarkers.contains r.lemma
+    | throwError "greek_contrast: in {code} {c}:{v} no word between {l₁} and {l₂} marks a contrast"
+  let book := mkCIdent (``Testimony.Book ++ bookName)
+  let tok (r : Testimony.Corpus.Row) : CommandElabM (TSyntax `term) :=
+    `(term| { book := $book, chapter := $(quote r.chapter), verse := $(quote r.verse)
+            , position := $(quote r.position), role := $(quote r.role)
+            , wordClass := $(quote r.wordClass), text := $(quote r.text)
+            , lemma := $(quote r.lemma), morph := $(quote r.morph)
+            , actors := $(quote r.actors), actorRefs := $(quote r.actorRefs) })
+  elabCommand (← `(command|
+    /-- Two words a verse of the Greek New Testament sets against each other, read
+    from MACULA Greek (SBLGNT) by `greek_contrast`. -/
+    def $n : Contrast := { first := $(← tok r₁), second := $(← tok r₂), marker := $(← tok m) }))
+
+/-- `greek_contrast n from ROM 6 23 "ὀψώνιον" "χάρισμα"` writes
+`def n : Contrast`: the two words of Romans 6:23, and the "but" (δέ) between
+them, read from the data when the module is built. -/
+syntax (name := greekContrastCmd) "greek_contrast " ident " from " ident num num str str :
+  command
+
+elab_rules : command
+  | `(greek_contrast $n from $code $c $v $l₁ $l₂) =>
+    greekContrast n code.getId.toString c.getNat v.getNat l₁.getString l₂.getString
+
+greek_contrast payoffAgainstGift from ROM 6 23 "ὀψώνιον" "χάρισμα"
+greek_contrast graceAgainstObligation from ROM 4 4 "χάρις" "ὀφείλημα"
+
+/-- **The contrasts the library has read**: Romans 6:23, "the payoff of sin is
+death, but the gift of God is eternal life", and Romans 4:4, "his pay is not
+credited due to grace but due to obligation". -/
+def contrasts : List Contrast := [payoffAgainstGift, graceAgainstObligation]
+
+/-- **Whether a verse sets these two words against each other**, in either order:
+one of the contrasts the library has read (`contrasts`) is between them. -/
+def setAgainst (t u : Token) : Bool :=
+  contrasts.any fun c => (c.first == t && c.second == u) || (c.first == u && c.second == t)
+
+/-- **What marks each contrast.** In Romans 6:23 the "but" (δέ) stands between
+"the payoff" (ὀψώνια) and "the gift" (χάρισμα); in Romans 4:4 the "but" (ἀλλά)
+stands between "grace" (χάριν) and "obligation" (ὀφείλημα). -/
+theorem contrasts_marked :
+    contrasts.map (fun c => (c.first.text, c.marker.lemma, c.second.text)) =
+      [("ὀψώνια", "δέ", "χάρισμα"), ("χάριν", "ἀλλά", "ὀφείλημα")] := by
+  decide
+
+/--
+error: greek_contrast: in ROM 6:23 no word between χάρισμα and ζωή marks a contrast
+-/
+#guard_msgs in
+greek_contrast giftAgainstLife from ROM 6 23 "χάρισμα" "ζωή"
+
+/--
+error: greek_contrast: ROM 6:23 has no word μισθός
+-/
+#guard_msgs in
+greek_contrast giftAgainstReward from ROM 6 23 "χάρισμα" "μισθός"
+
 end Testimony.Corpus.Greek

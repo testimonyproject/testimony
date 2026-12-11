@@ -29,6 +29,7 @@ how they are spelled.
 | Argument from silence | does the move state the expectation its silence needs? | `Move.silences` | built |
 | Misreading the original | does a premise give a Greek word a voice its spelling rules out? | `Move.misreadings` | built |
 | Reading against the author's usage | does a claim name as at work in a verb what its author never names there? | `Move.againstUsages` | built |
+| Reading against the verse's contrast | does a claim make a word the thing its verse sets it against? | `Move.againstContrasts` | built |
 | Reversed cause and effect | does the move make a thing the mover of what, by its premises, moves it? | `Move.reversals` | built |
 | Non sequitur | does the conclusion follow from what is stated? | `refute_with` | built |
 | Indefensible claim | can a position survive the dispute it is heard in? | a hearing | built |
@@ -486,6 +487,34 @@ charged. J. Armitage Robinson read the same passive with God as the one at work,
 **Caught.** A move from the passive to love as the one at work in ἐνεργουμένη ("working" or "made
 operative") (`loveAsWorker`). **Passed over.** A move from the passive to God as the one at work
 (`godAsWorker`), and one from the middle (`fromTheMiddle`).
+
+## Reading a word as what its author sets it against
+
+Where an author sets two words against each other in one sentence, he has said that the one is
+not the other. Paul writes that "the payoff (ὀψώνιον) of sin is death, but (δέ) the gift
+(χάρισμα) of God is eternal life" (Romans 6:23), and that "to the one who works, his pay is not
+credited due to grace (χάρις) but (ἀλλά) due to obligation (ὀφείλημα)" (Romans 4:4). A reading
+of such a verse is judged on the verse's own terms: the one word of the pair may not be read as
+also the other.
+
+The library reads each contrast from the Greek when it builds (`greek_contrast`): both words of
+the verse, and a word between them that marks the contrast, "but" (ἀλλά), "but" (δέ) or "no
+longer" (οὐκέτι). The build refuses a contrast the verse does not mark, or a word the verse does not
+have. A claim can say that a word at a place is also another word (`Statement.isAlso`). It
+**reads a word as what its author sets it against** when the verse sets the two against each
+other (`Statement.againstContrast`), and a move does so when it argues from such a claim or
+concludes it (`Move.againstContrasts`). As with the author's usage, the charge fails the build
+unless the line declares it, and the claim is rated `refuted`.
+
+Thomas Aquinas defines a reward as "something given anyone in return for work or toil, as a
+price for it" (*Summa* I-II q.114 a.1), holds that a work done in grace merits eternal life
+(a.3), and meets Romans 6:23 by taking its "gift" of the first cause, with merit a subsequent
+cause (a.3, ad 2). So the life the verse calls a gift is, on his reading, also a payoff for the
+work, and he is charged. Calvin reads the verse as setting the two apart, and he is not.
+
+**Caught.** A move to the claim that the gift of Romans 6:23 is also a payoff (`giftReadAsWages`).
+**Passed over.** A move to the claim that the gift is eternal life, which the verse says itself
+(`giftReadAsLife`), and one to the denial that the gift is a payoff (`giftNotWages`).
 
 ## Reversed cause and effect
 

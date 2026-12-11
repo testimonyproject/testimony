@@ -112,6 +112,10 @@ inductive Fact
   /-- The one at work in this word of the Greek, where it stands, is what the
   Greek word `agent` names. -/
   | worksBy (w : Lexeme) (t : Testimony.Corpus.Greek.Token) (agent : String)
+  /-- What the first word of the Greek names, where it stands, is also what the
+  second names. -/
+  | isAlso (w : Lexeme) (t : Testimony.Corpus.Greek.Token) (v : Lexeme)
+      (u : Testimony.Corpus.Greek.Token)
   /-- Were the first statement so, the second would be: kept whole. -/
   | expects (s t : Statement)
 deriving DecidableEq, Repr
@@ -198,6 +202,7 @@ def Statement.shape : Statement → Shape
   | .occursOnlyIn w p => .lit ⟨true, .occursOnlyIn w p⟩
   | .parses w t v => .lit ⟨true, .parses w t v⟩
   | .worksBy w t a => .lit ⟨true, .worksBy w t a⟩
+  | .isAlso w t v u => .lit ⟨true, .isAlso w t v u⟩
   | .expects s t => .lit ⟨true, .expects s t⟩
   | .denied s => s.shape.deny
   | .also s t => s.shape.union t.shape

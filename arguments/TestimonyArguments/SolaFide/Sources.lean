@@ -1610,6 +1610,58 @@ def baseCite : Claim → AtomMeta
         , supporting := [.work aquinasSumma (.sectionRef "I-II q.114 a.3")]
         , tradition := .christianHistoricalGrammatical
         , confidence := .consensus } }
+  | .romans6_23GiftIsEternalLife =>
+    { label := "Romans 6:23: the payoff of sin is death, but the gift of God is eternal life"
+    , kind := .textual
+      -- NET. The Greek sets the two words against each other with δέ ("but"):
+      -- τὰ ὀψώνια τῆς ἁμαρτίας θάνατος, τὸ δὲ χάρισμα τοῦ θεοῦ ζωὴ αἰώνιος. The
+      -- Vulgate keeps the contrast: *stipendia ... peccati mors, gratia autem
+      -- Dei vita aeterna*. Aquinas and Calvin both quote the verse.
+    , source :=
+        { primary := .scripture [ { ref := .verse ⟨.romans, 6, 23⟩ } ]
+        , tradition := .christianHistoricalGrammatical
+        , confidence := .consensus } }
+  | .giftOfLifeIsAlsoAPayoff =>
+    { label := "The gift of eternal life in Romans 6:23 is also a payoff for work, merited " ++
+        "condignly"
+    , kind := .interpretive
+      -- Aquinas. A reward "means something given anyone in return for work or
+      -- toil, as a price for it" (I-II q.114 a.1); a work done in grace "is
+      -- meritorious of life everlasting condignly" (a.3). Against a.3 he sets
+      -- the gloss on Romans 6:23, "He might have truly said: 'The wages of
+      -- justice, life everlasting'; but He preferred to say 'The grace of God,
+      -- life everlasting'", and answers that the verse is "to be understood of
+      -- the first cause of our reaching everlasting life, viz. God's mercy. But
+      -- our merit is a subsequent cause" (ad 2). So the life the verse calls a
+      -- gift is, on his reading, also paid for the work. `refuted`, computed
+      -- from the Greek: the verse sets the gift (χάρισμα) against the payoff
+      -- (ὀψώνιον) with δέ ("but"), and a reading that makes the one also the
+      -- other reads it as what Paul sets it against
+      -- (`Testimony.Corpus.Greek.payoffAgainstGift`); `#check_readers` holds the
+      -- citation to that.
+    , source :=
+        { primary := .work aquinasSumma (.sectionRef "I-II q.114 a.3, ad 2")
+        , supporting := [.work aquinasSumma (.sectionRef "I-II q.114 a.1")]
+        , tradition := .romanCatholic
+        , confidence := .refuted } }
+  | .giftOfLifeIsNoPayoff =>
+    { label := "The gift of eternal life in Romans 6:23 is not a payoff"
+    , kind := .interpretive
+      -- Calvin, Institutes III.xiv.21, on Romans 6:23: "Why, as he contrasts
+      -- life with death, does he not also contrast righteousness with sin? ...
+      -- the Apostle employed the comparison to express the fact, that death is
+      -- due to the deserts of men, but that life was treasured up solely in the
+      -- mercy of God." The verse's own words set the gift against the payoff
+      -- with δέ ("but"), and the Vulgate's *gratia autem* keeps it.
+      -- `wellSupported`: the one cited reader who denies it, Aquinas, does so by
+      -- reading the gift as also a payoff, which the verse's Greek refutes
+      -- (`giftOfLifeIsAlsoAPayoff`), and his dissent is computed in
+      -- `aquinasOnTheGiftAssessment`.
+    , source :=
+        { primary := .work calvinInstitutes (.sectionRef "III.xiv.21")
+        , supporting := [.scripture [ { ref := .verse ⟨.romans, 6, 23⟩ } ]]
+        , tradition := .reformedProtestant
+        , confidence := .wellSupported } }
   | .james2_24NotByFaithAlone =>
     { label := "James 2:24 says a person is justified by works and not by faith alone"
     , kind := .textual

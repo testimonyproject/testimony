@@ -532,6 +532,7 @@ def lutherIn1517Reading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .justifyingFaithIsFormedByCharity => False
   | .paulsJustifyDenotesRenewal => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **In 1517 Luther held purgatory with Gregory, Aquinas and Florence.** One

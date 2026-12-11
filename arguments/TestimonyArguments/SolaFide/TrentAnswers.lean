@@ -353,6 +353,7 @@ def reformersIn1547Reading : Valuation Claim := fun a =>
   | .sir18_22BeJustifiedToDeath => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The four Reformation voices stand together.** One reading satisfies the
@@ -377,6 +378,7 @@ def councilReading : Valuation Claim := fun a =>
   | .sir18_22BeJustifiedToDeath => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The council's two answers stand together, and with Luther and Calvin as

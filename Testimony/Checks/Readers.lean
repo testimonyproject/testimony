@@ -64,7 +64,8 @@ def unreadByAnyone {α : Type} [DecidableEq α] (pkg : Logic.ArgumentPackage α)
 cited `refuted` exactly where the library computes the refutation: where what it
 asserts gives a Greek word a voice its spelling rules out (`Statement.misreads`),
 or names as at work in a verb what its author's usage never does
-(`Statement.againstUsage`). Each label returned is a claim cited `refuted` that
+(`Statement.againstUsage`), or makes a word the thing the same verse sets it against
+(`Statement.againstContrast`). Each label returned is a claim cited `refuted` that
 neither refutes, or a claim one of them refutes that is cited at a reader's
 rating. -/
 def refutedMismatches {α : Type} [Semantics.HasMeanings α]
@@ -74,7 +75,7 @@ def refutedMismatches {α : Type} [Semantics.HasMeanings α]
       let m := pkg.cite a
       let cited := m.source.confidence == .refuted
       let s := Semantics.HasMeanings.means a
-      let misread := s.misreads || s.againstUsage
+      let misread := s.misreads || s.againstUsage || s.againstContrast
       if cited && !misread then
         some (m.label ++ "\" is cited refuted, and nothing the library computes refutes it")
       else if misread && !cited then
@@ -104,6 +105,8 @@ def lineTextFaults {α : Type} [Semantics.HasMeanings α] (l : Logic.Line α) : 
       (if m.fromSilenceAlone.isEmpty then [] else ["an argument from silence alone"]) ++
       (if ((m.conclusion?.map Semantics.Statement.unusualWorkers).getD []).isEmpty then []
         else ["a conclusion against the author's usage"]) ++
+      (if ((m.conclusion?.map Semantics.Statement.contrastedReadings).getD []).isEmpty then []
+        else ["a conclusion reading a word as what its author sets it against"]) ++
       (if m.reversals.isEmpty then [] else ["a reversal of cause and effect"])
 
 /-- **Whether a dispute weighs a line's step at `refuted`, by computation.** A
@@ -117,7 +120,7 @@ def lineWeighedRefuted {α : Type} [Semantics.HasMeanings α] (l : Logic.Line α
   match l.step with
   | .imp _ (.atom b) =>
     let s := Semantics.HasMeanings.means b
-    s.misreads || s.againstUsage
+    s.misreads || s.againstUsage || s.againstContrast
   | _ => false
 
 /-- **Where a line's rating and its faults disagree.** No step is cited `refuted`:

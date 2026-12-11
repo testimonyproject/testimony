@@ -511,6 +511,7 @@ def reformersAnswerReading : Valuation Claim := fun a =>
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
   | .paulsJustifyDenotesRenewal => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Calvin, Chemnitz and Westminster stand together.** One reading satisfies

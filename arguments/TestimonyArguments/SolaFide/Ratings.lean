@@ -3,6 +3,7 @@ import TestimonyArguments.SolaFide.Vulgate
 import Testimony.Logic.Credibility
 import Testimony.Logic.Contest
 import Testimony.Semantics.MadeUp
+import Testimony.Semantics.Finding
 import TestimonyArguments.Meanings.SolaFide
 import TestimonyArguments.SolaFide.Definition
 import TestimonyArguments.SolaFide.JesusWords
@@ -203,14 +204,42 @@ never stands, and the word for law stands only where it is set against the
 promise (`paul_inheritance_usage`). Calvin's objection is an argument under every
 standard.
 
-Aquinas grants every starting point of it and argues the other way. Eternal life
-is "due by right of adoption" (Romans 8:17), and a work done in grace merits it,
+Calvin also argues from Romans 6:23, "the payoff (ὀψώνιον) of sin is death, but
+(δέ) the gift (χάρισμα) of God is eternal life". He asks why Paul, setting life
+against death, does not also set righteousness against sin, and answers that
+Paul meant "that death is due to the deserts of men, but that life was treasured
+up solely in the mercy of God" (*Institutes* III.xiv.21). So the gift is not a
+payoff.
+
+Aquinas grants every text of Calvin's and argues the other way. Eternal life is
+"due by right of adoption" (Romans 8:17), and a work done in grace merits it,
 because the Spirit is in the one who does it "a fountain of water springing up
-into life everlasting" (John 4:14; *Summa* I-II q.114 a.3). His starting points
-are Scripture too, so his reply is an argument under every standard as well. So
-Calvin's step and Trent's premise are each `disputed` under all three standards
-(`the_reward_stays_disputed`). What divides them is whether an inheritance due
-by adoption can also be merited, and no text cited here says.
+into life everlasting" (John 4:14; *Summa* I-II q.114 a.3). He defines the word
+he uses: "a reward means something given anyone in return for work or toil, as
+a price for it" (a.1). He meets Romans 6:23 through the gloss, which says Paul
+"might have truly said: 'The wages of justice, life everlasting'", and answers
+that the verse speaks "of the first cause of our reaching everlasting life, viz.
+God's mercy. But our merit is a subsequent cause" (a.3, ad 2). On his account,
+then, the life the verse calls a gift is also a payoff for the work.
+
+That is the step Paul's own words rule out. The verse sets the gift against the
+payoff with "but", and a reading that makes the one also the other carries into
+the verse a sense its words exclude. The build reads the contrast from the Greek,
+and the Latin Aquinas read keeps it: *stipendia ... peccati mors, gratia autem
+Dei vita aeterna*. His word "condignly" comes from the Vulgate too, from Romans
+8:18, *non sunt condignae*, where Paul says our sufferings "cannot even be
+compared" (οὐκ ἄξια) to the glory; it names a kind of merit, and no charge
+rests on it. So Aquinas's reading of Romans 6:23 is rated `refuted`
+(`aquinas_reads_the_gift_as_a_payoff`). His position, holding merit as he defines
+it, cannot be held together with the verse, so his objections to Calvin's step
+and to Calvin's reading of the verse both fail, and each stands at
+`wellSupported` under every standard (`calvin_step_stands_against_aquinas`).
+
+Trent's premise that the reward is rendered to merits stays `disputed`. Trent
+does not define the word as Aquinas does, and the Catholic side of the *Joint
+Declaration* takes "meritorious" to mean that "a reward in heaven is promised to
+these works" (§38), which makes no gift a payoff. What settles Aquinas's
+definition does not settle Trent's word.
 
 ## Claims that exclude each other by their meaning
 
@@ -1136,36 +1165,45 @@ theorem paul_inheritance_usage :
         (· ∈ versesOf promiseInPaul) := by
   decide +kernel
 
-/-- **Who draws the step from the inheritance to "not rendered to merits".**
-Calvin, on Colossians 3:24: "it is the reward of inheritance, by which he means
-that the very thing that is bestowed in reward of works is freely given to us by
-God, for inheritance comes from adoption". On Matthew 25:34–35, Christ "does not
-simply invite believers to possess the kingdom, as if they had obtained it by
-their merits, but expressly says that it is bestowed on them as heirs", and the
-"for" of "For I was hungry" marks "the order of procedure", not the cause.
-Rated `disputed`, because Aquinas grants that the inheritance is due by right of
-adoption and holds that works done in grace merit it (I-II q.114 a.3). -/
+/-- **Who draws the step from the inheritance and the gift to "not rendered to
+merits".** Calvin, on Colossians 3:24: "it is the reward of inheritance, by which
+he means that the very thing that is bestowed in reward of works is freely given
+to us by God, for inheritance comes from adoption". On Matthew 25:34–35, Christ
+"does not simply invite believers to possess the kingdom, as if they had obtained
+it by their merits, but expressly says that it is bestowed on them as heirs", and
+the "for" of "For I was hungry" marks "the order of procedure", not the cause. On
+Romans 6:23 (*Institutes* III.xiv.21), Paul "employed the comparison to express
+the fact, that death is due to the deserts of men, but that life was treasured up
+solely in the mercy of God". Rated `wellSupported`: the one cited reader who
+grants the inheritance and argues merit from it, Aquinas, must then read the gift
+of Romans 6:23 as also a payoff, which the verse's Greek refutes
+(`calvin_step_stands_against_aquinas`). -/
 def calvinAdoptionSource : Source :=
   { primary := .work calvinPhilippians (.adLoc ⟨.colossians, 3, 24⟩)
-  , supporting := [.work calvinHarmony3 (.adLoc ⟨.matthew, 25, 34⟩)]
+  , supporting :=
+      [ .work calvinHarmony3 (.adLoc ⟨.matthew, 25, 34⟩)
+      , .work calvinInstitutes (.sectionRef "III.xiv.21") ]
   , tradition := .reformedProtestant
-  , confidence := .disputed }
+  , confidence := .wellSupported }
 
-/-- **The reward is the inheritance, and the inheritance is of adoption** (Calvin).
-God rewards the labour of believers. The justified are heirs as children
-(Romans 8:17, Galatians 4:7, Titus 3:7). The reward is the inheritance (Colossians
-3:24). And where Paul speaks of inheritance he never names works, and names the
-law only to set it against the promise (`paul_inheritance_usage`). So the reward
-is not rendered to the works as merits. -/
+/-- **The reward is the inheritance, and the inheritance is of adoption and gift**
+(Calvin). God rewards the labour of believers. The justified are heirs as
+children (Romans 8:17, Galatians 4:7, Titus 3:7). The reward is the inheritance
+(Colossians 3:24). Where Paul speaks of inheritance he never names works, and
+names the law only to set it against the promise (`paul_inheritance_usage`). And
+the eternal life God gives is His gift, which Paul sets against a payoff (Romans
+6:23). So the reward is not rendered to the works as merits. -/
 @[solaFideDefs]
 def calvinAdoptionLine : Line Claim :=
-  { name := "The reward of inheritance, of adoption (Calvin, on Colossians 3:24)"
+  { name := "The reward of inheritance, of adoption and gift (Calvin, on Colossians 3:24)"
   , grounds :=
       [ p .rewardTextsPromiseReward, p .inheritanceBySonship
-      , p .colossians3_24InheritanceTheReward, p .paulsInheritanceVersesNameNoWorks ]
+      , p .colossians3_24InheritanceTheReward, p .paulsInheritanceVersesNameNoWorks
+      , p .romans6_23GiftIsEternalLife, p .giftOfLifeIsNoPayoff ]
   , step :=
       ⋀ [ p .rewardTextsPromiseReward, p .inheritanceBySonship
-        , p .colossians3_24InheritanceTheReward, p .paulsInheritanceVersesNameNoWorks ]
+        , p .colossians3_24InheritanceTheReward, p .paulsInheritanceVersesNameNoWorks
+        , p .romans6_23GiftIsEternalLife, p .giftOfLifeIsNoPayoff ]
       ➝ notP .rewardRenderedToMerits
   , delivers := notP .rewardRenderedToMerits
   , inference := some calvinAdoptionSource }
@@ -1204,18 +1242,86 @@ def aquinasMeritLine : Line Claim :=
   , delivers := p .rewardRenderedToMerits
   , inference := some aquinasMeritSource }
 
-/-- Aquinas on merit, as a position of its own. -/
+/-- **Who draws the step from merit to a payoff.** Aquinas: "Merit and reward
+refer to the same, for a reward means something given anyone in return for work
+or toil, as a price for it" (I-II q.114 a.1). Against condign merit he sets the
+gloss on Romans 6:23, "He might have truly said: 'The wages of justice, life
+everlasting'; but He preferred to say 'The grace of God, life everlasting'", and
+answers that the verse is "to be understood of the first cause of our reaching
+everlasting life, viz. God's mercy. But our merit is a subsequent cause" (a.3,
+ad 2). He qualifies the debt: God "is made our debtor" not "simply, but His own"
+(a.1, ad 3); the price stays a price. Rated `disputed`: the Catholic side of the
+Joint Declaration takes "meritorious" to mean only that "a reward in heaven is
+promised to these works" (§38), granting the merit and the verse without making
+the gift a payoff. -/
+def aquinasPriceSource : Source :=
+  { primary := .work aquinasSumma (.sectionRef "I-II q.114 a.1; a.3, ad 2")
+  , supporting := [.work jointDeclarationJustification (.sectionRef "§38")]
+  , tradition := .romanCatholic
+  , confidence := .disputed }
+
+/-- **Merit is a price, so the gift is also paid** (Aquinas). A reward is given
+for work "as a price for it", and eternal life is merited by a work done in
+grace. Romans 6:23 calls eternal life the gift of God; that is said of its first
+cause, and merit is a subsequent cause. So the life the verse calls a gift is
+also a payoff for the work. -/
+@[solaFideDefs]
+def aquinasPriceLine : Line Claim :=
+  { name := "Merit a price, the gift a first cause (Aquinas, I-II q.114 a.1, a.3 ad 2)"
+  , grounds := [p .rewardRenderedToMerits, p .romans6_23GiftIsEternalLife]
+  , step :=
+      ⋀ [p .rewardRenderedToMerits, p .romans6_23GiftIsEternalLife] ➝
+        p .giftOfLifeIsAlsoAPayoff
+  , delivers := p .giftOfLifeIsAlsoAPayoff
+  , inference := some aquinasPriceSource }
+
+open Testimony.Semantics in
+/-- **The fault Aquinas's step commits: it reads the gift as what Paul sets it
+against.** Romans 6:23 says "the payoff (ὀψώνιον) of sin is death, but (δέ) the
+gift (χάρισμα) of God is eternal life". The step concludes that the gift is also
+a payoff for work. Paul's own words in the verse set the two apart, and the
+Vulgate Aquinas read keeps them apart (*stipendia ... gratia autem*). So the step
+carries into Paul's verse a sense its own words exclude. The check finds it from
+the Greek, and the claim is rated `refuted`. -/
+def aquinasPriceLine.expected : List (Finding Claim) :=
+  [.againstContrast [.isAlso .charisma Meanings.SolaFide.romansGift .opsonion
+    Meanings.SolaFide.romansPayoff]]
+
+/-- **Aquinas on merit, as a position of its own**: the merit of a work done in
+grace (`aquinasMeritLine`), and what he makes of Romans 6:23 by his own account of
+merit (`aquinasPriceLine`). -/
 @[solaFideDefs]
 def aquinasOnMerit : ArgumentPackage Claim :=
-  aquinasMeritLine.asPackage baseCite "The reward is rendered to works done in grace as merits"
+  { name := "The reward is rendered to works done in grace as merits"
+  , cite := baseCite
+  , premises :=
+      aquinasMeritLine.grounds ++ [p .romans6_23GiftIsEternalLife] ++
+        [aquinasMeritLine.step, aquinasPriceLine.step]
+  , conclusion := p .rewardRenderedToMerits
+  , conclusionLabel := "the reward is rendered to works done in grace as merits"
+  , inferences := [aquinasMeritSource, aquinasPriceSource] }
+
+/-- **What Romans 6:23 reads against Aquinas**: the verse sets the gift against
+the payoff, so the reading that makes the gift also a payoff is refuted by the
+verse itself (`Testimony.Corpus.Greek.payoffAgainstGift`). -/
+def romansSetsTheGiftApart : Refutation Claim :=
+  { claim := .giftOfLifeIsAlsoAPayoff
+  , reads := "Romans 6:23 sets the gift (χάρισμα) of God against the payoff (ὀψώνιον) " ++
+      "of sin, with \"but\" (δέ)"
+  , reading :=
+      { primary := .scripture [{ ref := .verse ⟨.romans, 6, 23⟩ }]
+      , supporting := [.work calvinInstitutes (.sectionRef "III.xiv.21")]
+      , tradition := .christianHistoricalGrammatical
+      , confidence := .consensus } }
 
 /-- **Calvin, against Trent's premise that the reward is given to merits.** He
-argues from texts, and from the count of Paul's words, by a step of his own:
-the reward is the inheritance, and the inheritance is of adoption. Every claim
-he states outright is a text or a count of the text. So it is an argument under
-all three standards, as Westminster's is. -/
+argues from texts, from the count of Paul's words and from his reading of Romans
+6:23, by a step of his own: the reward is the inheritance, the inheritance is of
+adoption, and the life God gives is His gift, which Paul sets against a payoff.
+Every claim he states outright is a text, a count of the text or a reading of
+it. So it is an argument under all three standards, as Westminster's is. -/
 def calvinAdoptionAssessment : Assessment Claim where
-  dissenter := "Calvin, on Colossians 3:24"
+  dissenter := "Calvin, on Colossians 3:24 and Romans 6:23"
   against := "Trent: the reward is rendered to merits (ch. 16, canon 32)"
   dissent :=
     { claim := p .rewardRenderedToMerits
@@ -1225,21 +1331,40 @@ def calvinAdoptionAssessment : Assessment Claim where
     , unadmitted := [(.evidence, []), (.tradition, []), (.scriptural, [])] }
   checked := by horn_certify
 
-/-- **Aquinas, against Calvin's step.** He grants every starting point of Calvin's:
-the reward texts, the inheritance by adoption, Colossians 3:24, and that Paul
-never names works where he speaks of inheritance. He argues from Romans 8:17
-and John 4:14, by a step of his own, that a work done in grace merits what
-adoption makes due. Every claim he states outright is a text. So it is an
-argument under all three standards. -/
+/-- **Aquinas, against Calvin's step.** He grants the reward texts, the
+inheritance by adoption, Colossians 3:24, Paul's inheritance verses and the
+words of Romans 6:23, and argues from Romans 8:17 and John 4:14 that a work done
+in grace merits eternal life. But by his own account a reward is given for work
+"as a price for it" (a.1), so the life Romans 6:23 calls God's gift is, on his
+reading, also a payoff for the work. The verse itself sets the gift against the
+payoff, so his position cannot be held together with what the verse says: the
+checks find it inconsistent, and it cannot grant Calvin's reading of the verse
+either. -/
 def aquinasOnAdoptionAssessment : Assessment Claim where
-  dissenter := "Aquinas, I-II q.114 a.3"
+  dissenter := "Aquinas, I-II q.114 a.1, a.3"
   against := calvinAdoptionLine.name
   dissent :=
     { claim := notP .rewardRenderedToMerits
     , grounds := calvinAdoptionLine.grounds
-    , position := aquinasOnMerit }
+    , position := aquinasOnMerit
+    , refuted := [romansSetsTheGiftApart] }
   findings :=
-    { consistent := true, denies := true, grants := true, argued := true, bareDenial := false
+    { consistent := false, denies := true, grants := false, argued := true, bareDenial := false
+    , unadmitted := [(.evidence, []), (.tradition, []), (.scriptural, [])] }
+  checked := by horn_certify
+
+/-- **Aquinas, against Calvin's reading of Romans 6:23.** The same position: what
+he holds of merit makes the gift also a payoff, and the verse sets the two apart.
+So this dissent fails the same way, as inconsistent with what the verse says. -/
+def aquinasOnTheGiftAssessment : Assessment Claim where
+  dissenter := "Aquinas, I-II q.114 a.1, a.3"
+  against := "Calvin: the gift of Romans 6:23 is not a payoff (Institutes III.xiv.21)"
+  dissent :=
+    { claim := p .giftOfLifeIsNoPayoff
+    , position := aquinasOnMerit
+    , refuted := [romansSetsTheGiftApart] }
+  findings :=
+    { consistent := false, denies := true, grants := false, argued := true, bareDenial := false
     , unadmitted := [(.evidence, []), (.tradition, []), (.scriptural, [])] }
   checked := by horn_certify
 
@@ -1251,36 +1376,72 @@ def adoptionStep : RatedStep Claim where
   register := [aquinasOnAdoptionAssessment]
   strongest := some 0
 
+/-- **Calvin's reading of Romans 6:23, with the objection to it**: Aquinas's, the
+only one cited. -/
+def giftPremise : RatedStep Claim where
+  step := "Calvin: the gift of Romans 6:23 is not a payoff (Institutes III.xiv.21)"
+  support := (baseCite .giftOfLifeIsNoPayoff).source
+  register := [aquinasOnTheGiftAssessment]
+  strongest := some 0
+
 /-- **Trent's premise that the reward is given to merits, with both objections
-entered**: Westminster's and Calvin's from the inheritance by adoption. -/
+entered**: Westminster's and Calvin's from the inheritance and the gift. -/
 def meritPremiseWithAdoption : RatedStep Claim where
   step := meritPremise.step
   support := meritPremise.support
   register := [westminsterAssessment, calvinAdoptionAssessment]
   strongest := some 0
 
-/-- **Whether the reward is merit stays disputed, between Calvin and Aquinas.**
-Calvin's step, from the inheritance by adoption to "not rendered to merits", is
-`disputed` under every standard, because Aquinas grants each of its starting
-points and argues the opposite from Romans 8:17 and John 4:14. Trent's premise
-that the reward is given to merits is `disputed` under every standard too, by
-Westminster and now by Calvin, each arguing from texts. Neither side's word
-alone decides it under any standard: what divides them is whether an inheritance
-due by adoption can also be merited, and no text cited here says. -/
-@[headline]
-theorem the_reward_stays_disputed :
-    adoptionStep.ratings =
-        [ (.evidence, .disputedBy ["Aquinas, I-II q.114 a.3"])
-        , (.tradition, .disputedBy ["Aquinas, I-II q.114 a.3"])
-        , (.scriptural, .disputedBy ["Aquinas, I-II q.114 a.3"]) ] ∧
-      meritPremiseWithAdoption.ratings =
-        [ (.evidence, .disputedBy ["Westminster XVI.5, XVI.6", "Calvin, on Colossians 3:24"])
-        , (.tradition, .disputedBy ["Westminster XVI.5, XVI.6", "Calvin, on Colossians 3:24"])
-        , (.scriptural, .disputedBy ["Westminster XVI.5, XVI.6", "Calvin, on Colossians 3:24"])
-        ] := by
+open Testimony.Semantics in
+/-- **Aquinas reads the gift of Romans 6:23 as what Paul sets it against.** Paul
+writes "the payoff (ὀψώνιον) of sin is death, but (δέ) the gift (χάρισμα) of God
+is eternal life", and the build finds the "but" between the two words in the
+Greek. Aquinas's step from his account of merit concludes that the gift is also
+a payoff for work. The check names that as reading a word as what its author, in
+the same verse, sets it against, and finds it in the step's conclusion and in no
+other claim of the step. So his reading of the verse is rated `refuted`, from the
+Greek and not from anyone's say-so. The Vulgate he read keeps the same contrast,
+*stipendia ... gratia autem*, so the Latin does not excuse the reading. -/
+theorem aquinas_reads_the_gift_as_a_payoff :
+    (HasMeanings.means Claim.giftOfLifeIsAlsoAPayoff).againstContrast = true ∧
+      (HasMeanings.means Claim.giftOfLifeIsNoPayoff).againstContrast = false ∧
+      (HasMeanings.means Claim.romans6_23GiftIsEternalLife).againstContrast = false ∧
+      (aquinasPriceLine.asMove?.map Move.againstContrasts) =
+        some [.isAlso .charisma Meanings.SolaFide.romansGift .opsonion
+          Meanings.SolaFide.romansPayoff] := by
   decide +kernel
 
-#print axioms the_reward_stays_disputed
+/-- **Calvin's step and his reading of Romans 6:23 stand against Aquinas, and
+Trent's premise stays disputed.** Aquinas's objection to Calvin's step grants
+its texts and argues merit from Romans 8:17 and John 4:14. But merit, as he
+defines it, is a price paid for work, so his position makes the gift of Romans
+6:23 also a payoff, and the verse sets the gift against the payoff. His position
+cannot be held with the verse, so his objection fails every check that needs it
+consistent, under every standard, and Calvin's step stands at its cited
+`wellSupported`. His objection to Calvin's reading of the verse fails the same
+way, and that reading stands at `wellSupported` too. Trent's premise that the
+reward is rendered to merits is still `disputed`, by Westminster and by Calvin:
+the Catholic side of the *Joint Declaration* takes "meritorious" to mean only
+that a reward is promised, which makes no gift a payoff, so the verse alone does
+not settle Trent's word as it settles Aquinas's definition. -/
+@[headline]
+theorem calvin_step_stands_against_aquinas :
+    adoptionStep.ratings =
+        [ (.evidence, .stands .wellSupported), (.tradition, .stands .wellSupported)
+        , (.scriptural, .stands .wellSupported) ] ∧
+      giftPremise.ratings =
+        [ (.evidence, .stands .wellSupported), (.tradition, .stands .wellSupported)
+        , (.scriptural, .stands .wellSupported) ] ∧
+      meritPremiseWithAdoption.ratings =
+        [ (.evidence, .disputedBy ["Westminster XVI.5, XVI.6",
+            "Calvin, on Colossians 3:24 and Romans 6:23"])
+        , (.tradition, .disputedBy ["Westminster XVI.5, XVI.6",
+            "Calvin, on Colossians 3:24 and Romans 6:23"])
+        , (.scriptural, .disputedBy ["Westminster XVI.5, XVI.6",
+            "Calvin, on Colossians 3:24 and Romans 6:23"]) ] := by
+  decide +kernel
+
+#print axioms calvin_step_stands_against_aquinas
 
 /-! ### The debate heard under each standard -/
 

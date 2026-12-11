@@ -51,6 +51,9 @@ open Testimony Testimony.Semantics Testimony.Semantics.Notation
 /-- Romans 3:28. -/
 @[nolint defsWithUnderscore] abbrev rom3_28 : PassageRange := vs .romans 3 28
 
+/-- Romans 6:23. -/
+@[nolint defsWithUnderscore] abbrev rom6_23 : PassageRange := vs .romans 6 23
+
 /-- James 2:24. -/
 @[nolint defsWithUnderscore] abbrev jas2_24 : PassageRange := vs .james 2 24
 
@@ -383,6 +386,47 @@ theorem misreading_and_reversal_cases :
       fromTheMiddle.againstUsages = [] ∧
       meansMadeMover.reversals = [(wd .agape gal5_6, wd .pistis gal5_6)] ∧
       moverKept.reversals = [] ∧ fromTheMiddle.reversals = [] := by
+  decide
+
+/-! ### A word read as what its author sets it against -/
+
+open Testimony.Corpus.Greek in
+greek_word romansWages from ROM 6 23 "ὀψώνιον"
+
+open Testimony.Corpus.Greek in
+greek_word romansGift from ROM 6 23 "χάρισμα"
+
+open Testimony.Corpus.Greek in
+greek_word romansLife from ROM 6 23 "ζωή"
+
+/-- That the gift of Romans 6:23 is also a payoff, ὀψώνιον, the word the verse
+sets against it. -/
+abbrev giftAsWages : Statement := .isAlso .charisma romansGift .opsonion romansWages
+
+/-- That the gift is eternal life: what the verse itself says it is. -/
+abbrev giftAsLife : Statement := .isAlso .charisma romansGift .zoe romansLife
+
+/-- From the verse's own words, that the gift is also a payoff. -/
+def giftReadAsWages : Move := argues [.occurs .charisma rom6_23] giftAsWages
+
+/-- From the verse's own words, that the gift is eternal life. -/
+def giftReadAsLife : Move := argues [.occurs .charisma rom6_23] giftAsLife
+
+/-- From the verse's own words, that the gift is not a payoff: the denial of the
+reading the check charges, which reads the contrast as the verse sets it. -/
+def giftNotWages : Move := argues [.occurs .charisma rom6_23] (.denied giftAsWages)
+
+/-- **A word is not read as the very thing its author sets it against.** At
+Romans 6:23 Paul writes "the payoff (ὀψώνιον) of sin is death, but (δέ) the gift
+(χάρισμα) of God is eternal life". A move concluding that the gift is also a
+payoff reads it as what the verse sets it against, and is found; one concluding
+that the gift is eternal life is not, because the verse says so itself; and one
+concluding that the gift is not a payoff is not, because a denial reads the
+contrast as Paul sets it. -/
+theorem against_contrast_cases :
+    romansWages.text = "ὀψώνια" ∧ romansGift.text = "χάρισμα" ∧
+      giftReadAsWages.againstContrasts = [giftAsWages] ∧
+      giftReadAsLife.againstContrasts = [] ∧ giftNotWages.againstContrasts = [] := by
   decide
 
 end Testimony.Checks.FallacyCases

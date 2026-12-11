@@ -67,6 +67,7 @@ def tridentineReading : Valuation Claim := fun a =>
   | .justificationByFaithAlone => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent's premises do not lead to sola fide.** They lead to the denial of its
@@ -179,6 +180,7 @@ def neitherLexicalReading : Valuation Claim := fun a =>
   | .salvationThroughFaith => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Sola fide fails to follow only when every strand loses its disputed
@@ -220,6 +222,7 @@ def neitherPistisNorSozoReading : Valuation Claim := fun a =>
   | .salvationThroughFaith => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Within Paul's strand, "faith in Christ" is needed.** Deny that Galatians 2:16
@@ -269,6 +272,7 @@ def apocalypticReading : Valuation Claim := fun a =>
   | .salvationThroughFaith => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The apocalyptic reading does not lead to sola fide.** It does not reach the
@@ -354,6 +358,7 @@ def sandersReading : Valuation Claim := fun a =>
   | .salvationThroughFaith => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **On Sanders' account, Paul alone does not.** Grant Sanders his account of
@@ -378,6 +383,7 @@ def jamesUnharmonisedReading : Valuation Claim := fun a =>
   | .salvationNotByWorks => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The argument depends on answering James.** Remove the two premises that
@@ -446,6 +452,7 @@ def newPerspectiveOwnReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The New Perspective's premises can all be true together. -/
@@ -459,6 +466,7 @@ def subjectiveGenitiveReading : Valuation Claim := fun a =>
   | .pistisChristouObjective => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- That position can be held without contradiction, so
@@ -473,6 +481,7 @@ def lawObservantLukeReading : Valuation Claim := fun a =>
   | .acts15YokeIsLawAsCondition => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- That position can be held without contradiction, so
@@ -490,6 +499,7 @@ def criticalAuthorshipReading : Valuation Claim := fun a =>
   | .secondPeterIsPetrine => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- That position can be held without contradiction, so
@@ -540,6 +550,7 @@ def finnishReading : Valuation Claim := fun a =>
   | .justificationIsForensicOnly => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- That position can be held without contradiction, so
@@ -562,6 +573,7 @@ def criticsReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- That position can be held without contradiction, so

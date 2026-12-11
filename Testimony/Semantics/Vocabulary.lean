@@ -180,6 +180,17 @@ inductive Lexeme
   /-- μετανοέω, repent: the verb of Matthew 4:17's "Repent" (μετανοεῖτε), which
   the Vulgate renders *poenitentiam agite*. -/
   | metanoeo
+  /-- χάρις, grace, favour freely given: Romans 4:4's "credited due to grace"
+  (κατὰ χάριν) and 11:6's "if it is by grace". -/
+  | charis
+  /-- χάρισμα, a gift: Romans 6:23's "the gift of God is eternal life". -/
+  | charisma
+  /-- ὀψώνιον, wages, a soldier's pay: Romans 6:23's "the payoff of sin". -/
+  | opsonion
+  /-- ὀφείλημα, what is owed, an obligation: Romans 4:4's "due to obligation". -/
+  | opheilema
+  /-- ζωή, life: Romans 6:23's "the gift of God is eternal life". -/
+  | zoe
 deriving DecidableEq, Repr
 
 /-- What a word can mean: a fixed inventory of senses, each named for what it

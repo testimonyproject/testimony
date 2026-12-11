@@ -635,6 +635,20 @@ so as much as one that argues from it. -/
 def againstUsages (m : Move) : List Statement :=
   (m.statements.flatMap Statement.unusualWorkers).eraseDups
 
+/-! ### Reading a word as what its author sets it against -/
+
+/-- **The readings a move argues from or concludes that make a word the very
+thing its author sets it against**: each statement of the move that says a word
+at a place is also another word, where the same verse sets the two against each
+other (`Statement.againstContrast`, over the contrasts read from the Greek in
+`Testimony.Corpus.Greek.contrasts`). Paul writes at Romans 6:23 that "the payoff
+(ὀψώνιον) of sin is death, but the gift (χάρισμα) of God is eternal life"; a
+reading that makes that gift also a payoff imports into the verse a sense its own
+words exclude, which is the fault the equivocation check finds across two
+premises, found here inside one verse. The conclusion counts as a premise does. -/
+def againstContrasts (m : Move) : List Statement :=
+  (m.statements.flatMap Statement.contrastedReadings).eraseDups
+
 /-! ### Reversed cause and effect -/
 
 /-- **Where the move turns a mover into the moved**: each pair of terms the

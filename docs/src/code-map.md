@@ -84,6 +84,7 @@ docstring is the manual; read that before the code.
 | How does a side say we know? | `Testimony/Logic/Epistemology.lean` |
 | Which reading of a variant does a claim take? | `Testimony/Variants.lean`, `Testimony/Variants/Units.lean` |
 | What does the Greek or Hebrew say at this verse? | `Testimony/Corpus/Greek.lean`, `Testimony/Corpus/Hebrew.lean` |
+| Which words does a verse set against each other? | `Testimony/Corpus/Greek.lean` (`greek_contrast`, `contrasts`) |
 | How is a page item rendered in words? | `Testimony/Logic/Page.lean`, then `Markdown.lean` or `Latex.lean` |
 | Why did the page leave a declaration out? | `Testimony/Tools/Pages.lean` |
 

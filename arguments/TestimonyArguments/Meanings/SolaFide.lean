@@ -55,6 +55,15 @@ open TestimonyArguments.SolaFide (Claim)
 
 open Testimony.Corpus.Greek in
 greek_word galatiansWorking from GAL 5 6 "ἐνεργέω"
+
+open Testimony.Corpus.Greek in
+greek_word romansPayoff from ROM 6 23 "ὀψώνιον"
+
+open Testimony.Corpus.Greek in
+greek_word romansGift from ROM 6 23 "χάρισμα"
+
+open Testimony.Corpus.Greek in
+greek_word romansLife from ROM 6 23 "ζωή"
 /-- Romans 11:6. -/
 @[nolint defsWithUnderscore] abbrev rom11_6 : PassageRange := vs .romans 11 6
 /-- Romans 4:6–8. -/
@@ -378,6 +387,9 @@ def means : Claim → Statement
     .opaque "Where Paul speaks of inheritance, works are never named; law only against promise"
   | .john4_14FountainToEternalLife =>
     .opaque "The water Christ gives becomes a fountain springing up to eternal life (John 4:14)"
+  | .romans6_23GiftIsEternalLife => .isAlso .charisma romansGift .zoe romansLife
+  | .giftOfLifeIsAlsoAPayoff => .isAlso .charisma romansGift .opsonion romansPayoff
+  | .giftOfLifeIsNoPayoff => .denied (.isAlso .charisma romansGift .opsonion romansPayoff)
   | .justificationHasDegrees =>
     .opaque "Justification has degrees: the justified are still further justified"
   | .deut25_1JudgesAcquitOrCondemn =>
@@ -578,6 +590,7 @@ def all : List Claim :=
   , .rewardRenderedToMerits, .firstPeter2_5AcceptableThroughChrist
   , .inheritanceBySonship, .colossians3_24InheritanceTheReward
   , .paulsInheritanceVersesNameNoWorks, .john4_14FountainToEternalLife
+  , .romans6_23GiftIsEternalLife, .giftOfLifeIsAlsoAPayoff, .giftOfLifeIsNoPayoff
   , .justificationHasDegrees, .deut25_1JudgesAcquitOrCondemn, .verdictAdmitsNoDegrees
   , .gen15_6AbramBelieved, .gen15_17GodAlonePasses, .romans4_10BeforeCircumcision
   , .gen15CovenantIsGodsOathAlone, .abrahamCountedRighteousWithoutWorks
@@ -625,7 +638,7 @@ instance meanings : HasMeanings Claim where
   means := means
   complete := all_complete
 
-/-- **A hundred and fifty-two of the two hundred and four are analysed.** The
+/-- **A hundred and fifty-five of the two hundred and seven are analysed.** The
 fifty-two that are not each wait on something the grammar of meanings cannot yet
 say: one person or one event as the subject of a claim (Abraham believing, the
 thief promised paradise, the tax collector going home justified), a degree or a
@@ -643,7 +656,7 @@ regeneration, or the desire thereof" is read as one alternative held necessary
 read as the verse says it, believing enough for eternal life and refusing the Son
 inconsistent with it, and the Reformed reading of the obedience Matthew 7:21 asks
 is read as sanctification, the fruit of faith. -/
-theorem coverage_now : HasMeanings.coverage (α := Claim) = (152, 204) := by decide +kernel
+theorem coverage_now : HasMeanings.coverage (α := Claim) = (155, 207) := by decide +kernel
 
 /-- **The disputed readings, found from the meanings alone**: δικαιόω ("justify") in Paul;
 the believing of John 6:29; doing the will in Matthew 7; keeping the
@@ -673,6 +686,7 @@ def exclusionList : List (Claim × Claim) :=
     , (.justificationIsForensicOnly, .justificationIncludesSanctification)
     , (.rev22_11BeJustifiedStill, .rev22_11GreekDoRighteousness)
     , (.sir18_22BeJustifiedToDeath, .sir18_22GreekIsAVow)
+    , (.giftOfLifeIsAlsoAPayoff, .giftOfLifeIsNoPayoff)
     , (.energoumeneIsPassive, .energoumeneIsMiddle)
     , (.loveMovesFaith, .faithWorksThroughLove) ]
 
@@ -707,6 +721,8 @@ credibility check holds `a → ¬b` for each, as background
   meanings were read, before, only for denials of a whole claim.
 - Trent's Latin Revelation 22:11 and Sirach 18:22 exclude the Greek of each,
   which says the word is not there.
+- Aquinas's reading that the gift of Romans 6:23 is also a payoff excludes
+  Calvin's that it is not: the one denies the other in so many words.
 - That ἐνεργουμένη ("working" or "made operative") in Galatians 5:6 is passive excludes that it is
   middle: a word has one voice (`Testimony.Ontology.Voice.oneVoice`).
 - That love moves faith in Galatians 5:6 excludes that faith works through love
@@ -731,8 +747,8 @@ Disputes hold them too, so every named reading a dispute is checked against
 respects them: where a reading is otherwise silent on a pair, it denies the
 claim its world does not hold — Paul's verb as renewal, the Latin of the two
 verses, James's word as Paul's, baptism as the instrument, justification as
-renewal, the passive of Galatians 5:6, love as what moves faith — and holds the
-other. -/
+renewal, the gift of Romans 6:23 as a payoff, the passive of Galatians 5:6, love
+as what moves faith — and holds the other. -/
 instance joins : HasJoins Claim where
   exclusions := exclusionList
   exclusions_pinned := exclusionList_eq
@@ -753,6 +769,7 @@ argument's packages unfold to this list, so a named reading must satisfy it. -/
       , p .justificationIsForensicOnly ➝ notP .justificationIncludesSanctification
       , p .rev22_11BeJustifiedStill ➝ notP .rev22_11GreekDoRighteousness
       , p .sir18_22BeJustifiedToDeath ➝ notP .sir18_22GreekIsAVow
+      , p .giftOfLifeIsAlsoAPayoff ➝ notP .giftOfLifeIsNoPayoff
       , p .energoumeneIsPassive ➝ notP .energoumeneIsMiddle
       , p .loveMovesFaith ➝ notP .faithWorksThroughLove
       , p .augustineReadsJustifyAsMakeRighteous ➝ p .latinWestReadJustifyAsAChange

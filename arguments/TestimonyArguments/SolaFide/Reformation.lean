@@ -1167,6 +1167,7 @@ def reformersReading : Valuation Claim := fun a =>
   | .sir18_22BeJustifiedToDeath => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The Reformers' positions stand together, and the Regensburg article with
@@ -1197,6 +1198,7 @@ def romeAndRegensburgReading : Valuation Claim := fun a =>
   | .sir18_22BeJustifiedToDeath => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The Catholic positions stand together, and the Regensburg article with

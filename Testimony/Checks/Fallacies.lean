@@ -152,6 +152,13 @@ def fallacyReport (α : Type) [HasMeanings α] [HasSources α] [Repr α] [Decida
   let unusual := moves.filterMap fun (n, m) =>
     if m.againstUsages.isEmpty then none else
       some (n ++ ": " ++ "; ".intercalate (m.againstUsages.map showWorker))
+  let showContrast : Statement → String
+    | .isAlso _ t _ u => t.text ++ " as also " ++ u.text ++
+        s!" ({t.book.abbrev} {t.chapter}:{t.verse})"
+    | _ => "a word as another"
+  let contrasted := moves.filterMap fun (n, m) =>
+    if m.againstContrasts.isEmpty then none else
+      some (n ++ ": " ++ "; ".intercalate (m.againstContrasts.map showContrast))
   let showFinding : Finding α → String
     | .equivocates ws => "equivocation on " ++ ", ".intercalate (ws.map atomName)
     | .fromSilence ts => s!"argument from the silence of {ts.length} text(s) alone"
@@ -166,6 +173,8 @@ def fallacyReport (α : Type) [HasMeanings α] [HasSources α] [Repr α] [Decida
     | .againstUsage rs => "reading against usage: " ++ "; ".intercalate (rs.map fun
         | .worksBy _ t a => a ++ " at work in " ++ t.text
         | _ => "a word")
+    | .againstContrast rs => "against the verse's contrast: " ++
+        "; ".intercalate (rs.map showContrast)
     | .reversesCause ps => "reversal of " ++ "; ".intercalate (ps.map showPair)
     | .univocal rs => "univocality on " ++ "; ".intercalate (rs.map fun (w, cs) =>
         atomName w ++ ", against " ++ names cs)
@@ -241,11 +250,14 @@ def fallacyReport (α : Type) [HasMeanings α] [HasSources α] [Repr α] [Decida
       (m.equivocates.map fun _ => "the encoding gives a word two senses") ++
       (m.misreadings.map fun _ => "the encoding misreads the Greek") ++
       (m.againstUsages.map fun _ => "the encoding reads a word against its usage") ++
+      (m.againstContrasts.map fun _ =>
+        "the encoding reads a word as what its author sets it against") ++
       shiftsOf m ++ fromElsewhere m
     if needs.isEmpty then none else some (n ++ ": " ++ ", ".intercalate needs)
   let encodingFaults := (scriptural.filter fun (_, _, m) =>
     !m.equivocates.isEmpty || !m.fromSilenceAlone.isEmpty || !m.misreadings.isEmpty ||
-      !m.againstUsages.isEmpty || !m.reversals.isEmpty).length
+      !m.againstUsages.isEmpty || !m.againstContrasts.isEmpty ||
+      !m.reversals.isEmpty).length
   let part (title : String) (xs : List String) : List String :=
     if xs.isEmpty then [] else ("  " ++ title ++ ":") :: xs.map ("    " ++ ·)
   let head := [HasMeanings.argument α,
@@ -260,6 +272,7 @@ def fallacyReport (α : Type) [HasMeanings α] [HasSources α] [Repr α] [Decida
     part "argue from silence alone" silent ++
     part "argue from a reading of the Greek its spelling rules out" misreading ++
     part "name as at work in a verb what its author never does" unusual ++
+    part "read a word as what its author, in the same verse, sets it against" contrasted ++
     part "conclude that a thing moves what, by their premises, moves it" reversing ++
     part "rest on one another in a circle" onCircle ++
     part "answer a view the argument's record says its holder does not hold" strawMen ++

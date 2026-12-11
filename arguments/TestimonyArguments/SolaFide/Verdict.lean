@@ -213,6 +213,7 @@ def verdictOnDegreesReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Trent's reading, granting the courtroom texts and that a verdict has no
@@ -222,6 +223,7 @@ def trentOnDegreesReading : Valuation Claim := fun a =>
   | .justificationIsForensicOnly => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-! ### Results -/

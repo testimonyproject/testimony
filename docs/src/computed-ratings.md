@@ -236,6 +236,9 @@ a verdict and a rating cannot disagree about which standard they assume.
 | Paul's δικαιόω ("justify") is not renewal (`lexicalLine`) | Trent, with Augustine | credible | credible | grants the verdict ("not only reputed", ch. 7) and argues renewal from Augustine |
 | A verdict on a finished work is no renewal | Trent, read as what God does | not credible | not credible | holds the definition as a premise |
 | Faith suffices (`luke18Line`) | Trent, ch. 7, canon 9 | not credible | credible | its one ground, the definition, rests on Trent |
+| The reward is of inheritance and gift (`calvinAdoptionLine`) | Aquinas, I-II q.114 a.1, a.3 | not credible | not credible | his merit makes the gift of Romans 6:23 a payoff, which the verse refutes |
+| The gift of Romans 6:23 is no payoff (Calvin) | Aquinas, I-II q.114 a.1, a.3 | not credible | not credible | the same |
+| The reward is rendered to merits (Trent, ch. 16) | Calvin, Colossians 3:24 and Romans 6:23 | credible | credible | argued from texts and his reading of them |
 
 Each row is rendered on the generated page with ✔ or ✘ under each standard, and with the
 claims a standard does not admit named. Disagreements are marked as disagreements.
@@ -337,7 +340,9 @@ struck by the text and not by a reader's say-so. The refuted claim is taken out 
 dissent's premises, with every step drawn from it, and every check runs on what is left. A
 dissent that needed the claim to deny the step no longer denies it, and is not credible under
 any standard; one whose denial stands on other evidence stays credible, and the page shows what
-was struck.
+was struck. The text's own reading is also held beside what is left (`Dissent.texts`), so a
+position cannot escape the text by concluding the refuted claim instead of asserting it: a
+position whose own steps reach it again is inconsistent with the text, and not credible either.
 
 The first case is Miller's dissent from the laws of the Greek Pentateuch
 (`TestimonyArguments.BornOfAVirgin.Dispute.Miller`). He gives two uses of παρθένος ("virgin" or
@@ -346,7 +351,12 @@ calls the woman νύμφην, a bride; that claim is struck. The other is Genesi
 calls Dinah a παρθένος ("virgin" or "young woman") in the verse after Shechem lies with her. That
 reading stands. His denial needs more than it: his premise that the noun describes Dinah as she then
 was, which is his reading of the verse, not the text (`miller_rests_on_the_noun`). Had Joel 1:8 been
-all his evidence, the dissent would not count (`miller_on_joel_alone_does_not_count`). What the rule
+all his evidence, the dissent would not count (`miller_on_joel_alone_does_not_count`).
+Aquinas's dissent from Calvin on the reward is the case of a claim reached by a step. He defines a
+reward as given for work "as a price for it", so his position concludes that the gift of eternal
+life in Romans 6:23 is also a payoff, which the verse refutes; with the verse's reading held, his
+position is inconsistent, and Calvin's step stands
+(`TestimonyArguments.SolaFide.calvin_step_stands_against_aquinas`). What the rule
 does not do is weigh the evidence that stands: Genesis 34:3 is answered by an argument, the status
 reading, and an argument strikes nothing. It is weighed, in a dispute, and the next section says
 what follows.
@@ -355,32 +365,37 @@ A claim may also be refuted outright, where Scripture's own words rule it out. O
 reading of the Greek that the word's spelling rules out: a passive reading of an active form,
 say. Such a claim's meaning says which word of the text it reads and in what voice
 (`Statement.parses`), and the library holds which voices the word's spelling allows, so it
-compares the two itself. The other is a reading that names as the one at work in a verb what
-its author never names there. The library holds every use of ἐνεργέω ("work"), "to work", in the
+compares the two itself. Another is a reading that names as the one at work in a verb what its
+author never names there. The library holds every use of ἐνεργέω ("work"), "to work", in the
 letters that bear Paul's name, with who does the work in each (`Statement.againstUsage`), so
-that comparison is its own too. A claim either rules out is cited `refuted`, a rating no
-reader gives and the lowest a premise can have, and the build fails wherever a citation and
-the comparison differ (`#check_readers`). In a dispute such a claim ranks below every
-reader's rating, and so does a step that concludes it. Where the spelling allows two voices,
-as the present middle and passive are spelled alike, the spelling refutes nothing: the passive
-reading of ἐνεργουμένη ("working" or "made operative") in Galatians 5:6 is rated as readers rate it,
-`disputed`. What Bellarmine concludes from it, that love is the one at work, Paul's usage refutes
-(`TestimonyArguments.SolaFide.faiths_means_prevails`).
+that comparison is its own too. The third is a reading that makes a word the very thing the same
+verse sets it against, as a reading of Romans 6:23 that makes "the gift" (χάρισμα) also "the
+payoff" (ὀψώνιον) that the verse's "but" (δέ) sets it apart from; the library reads such
+contrasts from the Greek (`Statement.againstContrast`). A claim any of them rules out is cited
+`refuted`, a rating no reader gives and the lowest a premise can have, and the build fails
+wherever a citation and the comparison differ (`#check_readers`). In a dispute such a claim
+ranks below every reader's rating, and so does a step that concludes it. Where the spelling
+allows two voices, as the present middle and passive are spelled alike, the spelling refutes
+nothing: the passive reading of ἐνεργουμένη ("working" or "made operative") in Galatians 5:6 is
+rated as readers rate it, `disputed`. What Bellarmine concludes from it, that love is the one at
+work, Paul's usage refutes (`TestimonyArguments.SolaFide.faiths_means_prevails`).
 
-A reader's step is held to what its reasoning does, and its refutation is computed, never
-cited: no step may be cited `refuted`. The fallacy checks ([Fallacies](./fallacies.md)) find
-some faults from the text and the step's own terms alone: a word read in two senses where the
-step needs one, an argument from a text's silence with no expectation to carry it, a cause made
-the effect of its own effect, and a conclusion that names as at work in a verb what its author
-never names there. A reader's step that commits one must be one a dispute already weighs at
-`refuted` by computation, as it weighs every step that concludes a claim the text refutes, and
-`#check_readers` fails the build on a step with such a fault that nothing computes so
-(`lineWeighedRefuted`). A step that only argues from a claim the text rules out is not refuted
-for it, since the claim already is. A straw man and a univocal reading do not refute a step
-either. Each shows what the step leaves unanswered, a view its holder did not hold or a reading
-of a word it did not meet, and not that the step fails, so each stays a charge on the page.
-Today two steps commit such a fault, the Rheims note's and Bellarmine's on Galatians 5:6, which
-conclude that love is the one at work in ἐνεργουμένη, and a dispute weighs both at `refuted`.
+A reader's step is held to what its reasoning does, and its refutation is computed, never cited:
+no step may be cited `refuted`. The fallacy checks ([Fallacies](./fallacies.md)) find some
+faults from the text and the step's own terms alone: a word read in two senses where the step
+needs one, an argument from a text's silence with no expectation to carry it, a cause made the
+effect of its own effect, a conclusion that names as at work in a verb what its author never
+names there, and a conclusion that makes a word what its verse sets it against. A reader's step
+that commits one must be one a dispute already weighs at `refuted` by computation, as it weighs
+every step that concludes a claim the text refutes, and `#check_readers` fails the build on a
+step with such a fault that nothing computes so (`lineWeighedRefuted`). A step that only argues
+from a claim the text rules out is not refuted for it, since the claim already is. A straw man
+and a univocal reading do not refute a step either. Each shows what the step leaves unanswered,
+a view its holder did not hold or a reading of a word it did not meet, and not that the step
+fails, so each stays a charge on the page. Today three steps commit such a fault: the Rheims
+note's and Bellarmine's on Galatians 5:6, which conclude that love is the one at work in
+ἐνεργουμένη, and Aquinas's from merit to Romans 6:23, which concludes that the gift is also a
+payoff. A dispute weighs each at `refuted`.
 
 ## Dissents overruled in a dispute
 
