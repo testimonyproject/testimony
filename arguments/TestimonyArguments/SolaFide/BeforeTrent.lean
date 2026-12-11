@@ -238,6 +238,7 @@ def faithAloneWithRenewalReading : Valuation Claim := fun a =>
   | .sir18_22BeJustifiedToDeath => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Before Trent, faith alone stood with Augustine.** One reading satisfies the

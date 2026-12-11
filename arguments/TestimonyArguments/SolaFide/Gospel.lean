@@ -74,6 +74,7 @@ def galatianGospelReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Paul's gospel, read this way, denies Trent's definition.** From Galatians
@@ -117,6 +118,7 @@ def jointDeclarationReading : Valuation Claim := fun a =>
   | .justificationByFaithAlone => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent can accept every text of the gospel line.** Nothing Trent holds denies

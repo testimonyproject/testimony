@@ -284,6 +284,7 @@ def howellReading : Valuation Claim := fun a =>
   | .james2_24Compatible => False
   | .jamesFaithIsNotReformedFaith => False
   | .justificationByFaithAlone => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The move's premises can all be true. -/

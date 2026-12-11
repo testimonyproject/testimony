@@ -662,6 +662,7 @@ def reformedJamesReading : Valuation Claim := fun a =>
   | .rewardRenderedToMerits => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent's reading of James.** Every text as Trent reads it: James's "justified"
@@ -672,6 +673,7 @@ def tridentineJamesReading : Valuation Claim := fun a =>
   | .worksAreFruitNotGround => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The argument from James's word reaches its conclusion. -/

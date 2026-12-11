@@ -135,7 +135,7 @@ the claim the Greek refutes taken out, and his step from it, the premises the
 checks weigh are, formula for formula, the premises of the position
 he holds in the dispute over the Septuagint's word (`millerCase`). -/
 theorem miller_struck_is_his_case_from_genesis :
-    millerOnLawsAssessment.dissent.premises = millerCase.premises := by
+    millerOnLawsAssessment.dissent.standing = millerCase.premises := by
   rfl
 
 /-- **Miller survives on Genesis 34:3, and turns on the standard.** Struck of

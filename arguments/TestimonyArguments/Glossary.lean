@@ -431,6 +431,26 @@ def glossary : List Gloss :=
   , gloss "μισθός"
       [ cite "wage" lsb (.sectionRef "Romans 4:4")
       , cite "pay" netBible (.sectionRef "Romans 4:4") ]
+  , gloss "χάρισμα"
+      [ cite "gift" netBible (.sectionRef "Romans 6:23") ]
+  , gloss "ὀψώνιον"
+      [ cite "payoff" netBible (.sectionRef "Romans 6:23")
+      , cite "wages" lsb (.sectionRef "Romans 6:23") ]
+  , gloss "ὀψώνια"
+      [ cite "payoff" netBible (.sectionRef "Romans 6:23")
+      , cite "wages" lsb (.sectionRef "Romans 6:23") ]
+  , gloss "ὀφείλημα"
+      [ cite "obligation" netBible (.sectionRef "Romans 4:4") ]
+  , gloss "ἀλλά"
+      [ cite "but" netBible (.sectionRef "Romans 4:4") ]
+  , gloss "οὐκέτι"
+      [ cite "no longer" netBible (.sectionRef "Romans 11:6") ]
+  , gloss "δέ"
+      [ cite "but" netBible (.sectionRef "Romans 6:23") ]
+  , gloss "οὐκ ἄξια"
+      [ cite "cannot even be compared" netBible (.sectionRef "Romans 8:18") ]
+  , gloss "ζωή"
+      [ cite "life" netBible (.sectionRef "Romans 6:23") ]
   , gloss "κληρονομία"
       [ cite "inheritance" netBible (.sectionRef "Colossians 3:24") ]
   , gloss "κληρονόμος"

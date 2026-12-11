@@ -11,7 +11,7 @@ either can leave the sentence standing over nothing.
 
 A **rebuttal** says it in a form the build checks. It names the reading, as the
 argument's own claim with its recorded meaning; who reads it so; and the reason
-it is wrong, which is one of three kinds:
+it is wrong, which is one of four kinds:
 
 - **another claim, whose meaning rules the reading out**: the reason is a claim
   of the argument, with its own meaning and its own citation, and the two
@@ -20,9 +20,12 @@ it is wrong, which is one of three kinds:
 - **the author's own usage of a word**: the reading names, as the one at work in
   a verb, what the author never names as at work in it, wherever the spelling of
   another use makes it active (`Statement.againstUsage`, read from the Greek
-  text at build); or
+  text at build);
 - **the spelling of a word**: the reading puts a Greek word in a voice its
-  spelling rules out (`Statement.misreads`).
+  spelling rules out (`Statement.misreads`); or
+- **the verse's own contrast**: the reading makes a word the very thing the same
+  verse sets it against, as "the gift" of Romans 6:23 read as also "the payoff"
+  (`Statement.againstContrast`, the contrast read from the Greek at build).
 
 The build fails unless the reason does what the rebuttal says it does. Whether
 the reason is *true* is another question, and this module does not answer it:
@@ -44,6 +47,9 @@ inductive Grounds (α : Type)
   /-- The spelling: the reading puts a Greek word in a voice its spelling rules
   out. -/
   | misreadsTheGreek
+  /-- The verse's own contrast: the reading makes a word the very thing the same
+  verse sets it against. -/
+  | againstContrast
 deriving DecidableEq, Repr
 
 namespace Grounds
@@ -52,7 +58,8 @@ variable {α : Type} [HasMeanings α]
 
 /-- **Whether the reason does what it is said to do** to the reading `a`: the
 reason's meaning excludes the reading's, under the shared ontology; or the
-reading is against the author's usage; or it misreads the Greek. -/
+reading is against the author's usage; or it misreads the Greek; or it makes a
+word what the same verse sets it against. -/
 def rules (g : Grounds α) (a : α) : Bool :=
   match g with
   | .excludedBy r =>
@@ -60,6 +67,7 @@ def rules (g : Grounds α) (a : α) : Bool :=
       (HasMeanings.means r)
   | .againstUsage => (HasMeanings.means a).againstUsage
   | .misreadsTheGreek => (HasMeanings.means a).misreads
+  | .againstContrast => (HasMeanings.means a).againstContrast
 
 omit [HasMeanings α] in
 /-- The claim given as the reason, if the reason is a claim. -/
@@ -74,12 +82,14 @@ def why : Grounds α → String
   | .againstUsage => "it names, as at work in the verb, what the author never names as at work \
       in it wherever the spelling of another use makes the verb active"
   | .misreadsTheGreek => "it puts the Greek word in a voice its spelling rules out"
+  | .againstContrast => "it makes the word the very thing the same verse sets it against"
 
 /-- The reason in a few words, for a report. -/
 def describe [Repr α] : Grounds α → String
   | .excludedBy r => "excluded by " ++ ((reprStr r).splitOn ".").getLast!
   | .againstUsage => "against the author's usage"
   | .misreadsTheGreek => "a voice the spelling rules out"
+  | .againstContrast => "against the verse's own contrast"
 
 end Grounds
 
@@ -122,6 +132,14 @@ theorem againstUsage {r : Rebuttal α} (h : r.grounds = .againstUsage) :
 in a voice its spelling rules out. -/
 theorem misreads {r : Rebuttal α} (h : r.grounds = .misreadsTheGreek) :
     (HasMeanings.means r.reading).misreads = true := by
+  have := r.rules
+  rw [h] at this
+  exact this
+
+/-- **What a rebuttal from the verse's contrast proves**: the reading makes a
+word the thing the same verse sets it against. -/
+theorem againstContrast {r : Rebuttal α} (h : r.grounds = .againstContrast) :
+    (HasMeanings.means r.reading).againstContrast = true := by
   have := r.rules
   rw [h] at this
   exact this

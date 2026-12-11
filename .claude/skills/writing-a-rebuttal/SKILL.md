@@ -1,6 +1,6 @@
 ---
 name: writing-a-rebuttal
-description: Use when a Testimony page says, or should say, that a reader's reading of a text is wrong and why — "Bellarmine reads love as moving faith; that is against Paul's usage" — to state it as a Rebuttal the build checks, rather than as prose. Covers the reading as a recorded meaning, the three kinds of reason, what the check proves and what stays a rating, and how the page says it.
+description: Use when a Testimony page says, or should say, that a reader's reading of a text is wrong and why — "Bellarmine reads love as moving faith; that is against Paul's usage" — to state it as a Rebuttal the build checks, rather than as prose. Covers the reading as a recorded meaning, the four kinds of reason, what the check proves and what stays a rating, and how the page says it.
 ---
 
 # Writing a rebuttal
@@ -28,6 +28,7 @@ words, before writing the rebuttal.
 | another claim, with its own meaning and citation | `.excludedBy r` | the two meanings exclude each other under the shared ontology's definitions |
 | the author's own use of the word | `.againstUsage` | the reading names as at work in a verb what the author never names as at work in it, read from the Greek at build (`reading-the-original`) |
 | the spelling of the word | `.misreadsTheGreek` | the reading puts a word in a voice its spelling rules out |
+| the verse's own contrast | `.againstContrast` | the reading makes a word the thing the same verse sets it against ("but", ἀλλά or δέ, between them), read from the Greek at build (`greek_contrast`) |
 
 If none fits, the reason is not yet something the library can check: say so in prose, with its
 source, and do not declare a rebuttal. If the reason is a claim whose meaning does not exclude the

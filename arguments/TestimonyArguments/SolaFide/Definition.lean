@@ -121,6 +121,7 @@ def lexicalReading : Valuation Claim := fun a =>
   | .paulsJustifyDenotesRenewal => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Paul's "justify" (δικαιόω) does not mean the renewal of the inward person.**
@@ -468,6 +469,7 @@ def trentOnPaulsWordReading : Valuation Claim := fun a =>
   | .dikaioIsForensic => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent, taken as a claim about Paul's word, can be held without
@@ -536,6 +538,7 @@ def answeringTheGreekReading : Valuation Claim := fun a =>
   | .godsVerdictIsEffective => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The argument from Paul's word still concludes what it concludes. -/
@@ -563,6 +566,7 @@ def trentGrantsTheWordReading : Valuation Claim := fun a =>
   | .paulsJustifyDenotesRenewal => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent, taken as a claim about what God does, can be held without

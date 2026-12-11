@@ -243,18 +243,32 @@ def struck (d : Dissent α) : List α :=
   (d.refuted.filter fun r => r.isReading && d.position.assertedAtoms.contains r.claim).map
     (·.claim)
 
+/-- **What the texts' own readings hold against a dissent**: the denial of each
+claim a reading of a text refutes (`Refutation.isReading`). A position may not
+escape a text by concluding what it refutes instead of asserting it: the claim
+is denied whether the position asserts it or reaches it by a step. -/
+def texts (d : Dissent α) : List (Formula α) :=
+  (d.refuted.filter Refutation.isReading).map fun r => .imp (.atom r.claim) .falsum
+
 variable [DecidableEq α] in
-/-- **The premises the checks weigh**: the position's, with every struck claim
+/-- **The position's premises the texts leave standing**: every struck claim
 taken out, and every step drawn from one, and every step that makes up a word's
-sense. A dissent counts only on evidence the
-texts leave standing. A denial of a struck claim is not drawn from it, and
-stays. -/
-def premises (d : Dissent α) : List (Formula α) :=
+sense. A denial of a struck claim is not drawn from it, and stays. A step that
+concludes a struck claim stays too: it is the position's commitment, not its
+evidence, and the texts' reading weighs against it (`texts`). -/
+def standing (d : Dissent α) : List (Formula α) :=
   d.position.premises.filter fun φ => !d.madeUp.any (Formula.same φ) && match φ with
     | .atom a => !d.struck.contains a
     | .imp (.atom _) .falsum => true
     | .imp b _ => !(atomsOf b).any d.struck.contains
     | _ => true
+
+variable [DecidableEq α] in
+/-- **The premises the checks weigh**: the position's premises the texts leave
+standing (`standing`), with the texts' own readings held beside them (`texts`). A
+dissent counts only on evidence the texts leave standing, and is held together
+with what they say. -/
+def premises (d : Dissent α) : List (Formula α) := d.standing ++ d.texts
 
 variable [DecidableEq α] in
 /-- The claims the position still asserts outright, once the struck are taken
@@ -601,9 +615,9 @@ structure Overruled [DecidableEq α] [HasPostulates α] (register : List (Assess
   /-- The party that is the dissent. -/
   party : Party
   /-- The party argues from the dissent's premises, with what the texts refute
-  struck. -/
+  struck (`Dissent.standing`). -/
   isTheDissent :
-    ∃ a, register[dissent]? = some a ∧ (dispute.node party).premises = a.dissent.premises
+    ∃ a, register[dissent]? = some a ∧ (dispute.node party).premises = a.dissent.standing
   /-- The dispute weighs the step at its floor: every citation of the step's
   support in it, at whatever confidence (`Source.sameCitation`), is rated
   `disputed`. -/

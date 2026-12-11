@@ -52,6 +52,9 @@ inductive Finding (α : Type)
   at work in a verb what its author never names as at work in it
   (`Move.againstUsages`). -/
   | againstUsage (readings : List Statement)
+  /-- The step argues from or concludes these readings, each making a word at a
+  place the very thing the same verse sets it against (`Move.againstContrasts`). -/
+  | againstContrast (readings : List Statement)
   /-- The step concludes that the first of each pair moves the second, where its
   premises say the second moves the first (`Move.reversals`). -/
   | reversesCause (pairs : List (Term × Term))
@@ -76,6 +79,7 @@ def kind : Finding α → String
   | .strawMan _ => "straw man"
   | .misreadsOriginal _ => "misreading of the original"
   | .againstUsage _ => "reading against the author's usage"
+  | .againstContrast _ => "reading a word as what its author sets it against"
   | .reversesCause _ => "reversal of cause and effect"
   | .conditionalOn _ => "a word's sense kept, unstated"
   | .univocal _ => "univocality"
@@ -87,6 +91,7 @@ def sameKind : Finding α → Finding α → Bool
   | .strawMan _, .strawMan _ => true
   | .misreadsOriginal _, .misreadsOriginal _ => true
   | .againstUsage _, .againstUsage _ => true
+  | .againstContrast _, .againstContrast _ => true
   | .reversesCause _, .reversesCause _ => true
   | .conditionalOn _, .conditionalOn _ => true
   | .univocal _, .univocal _ => true
@@ -99,6 +104,7 @@ def isEmpty : Finding α → Bool
   | .strawMan as => as.isEmpty
   | .misreadsOriginal rs => rs.isEmpty
   | .againstUsage rs => rs.isEmpty
+  | .againstContrast rs => rs.isEmpty
   | .reversesCause ps => ps.isEmpty
   | .conditionalOn ws => ws.isEmpty
   | .univocal rs => rs.isEmpty
@@ -131,19 +137,22 @@ def found (record : Voice → List α) (readings : List α) (m : Move) :
   | .strawMan _ => .strawMan (m.strawMen record)
   | .misreadsOriginal _ => .misreadsOriginal m.misreadings
   | .againstUsage _ => .againstUsage m.againstUsages
+  | .againstContrast _ => .againstContrast m.againstContrasts
   | .reversesCause _ => .reversesCause m.reversals
   | .conditionalOn _ => .conditionalOn m.conditionalOn
   | .univocal _ => .univocal (m.univocal readings)
 
 /-- **The faults the checks find in a move**: equivocation, arguing from silence
 alone, answering a straw man, misreading the original, reading against the
-author's usage, reversing cause and effect and reading a word univocally against
+author's usage, reading a word as what its author sets it against, reversing cause
+and effect and reading a word univocally against
 a reading left unanswered, each with its witness, those found only. A step of the
 library's own that commits any of them fails the build. -/
 def faults (record : Voice → List α) (readings : List α) (m : Move) : List (Finding α) :=
   [ .equivocates m.equivocates, .fromSilence m.fromSilenceAlone
   , .strawMan (m.strawMen record), .misreadsOriginal m.misreadings
-  , .againstUsage m.againstUsages, .reversesCause m.reversals
+  , .againstUsage m.againstUsages, .againstContrast m.againstContrasts
+  , .reversesCause m.reversals
   , .univocal (m.univocal readings) ].filter (!·.isEmpty)
 
 /-- **Every way a move's declarations fail to match what the checks find**:

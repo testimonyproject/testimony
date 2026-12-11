@@ -347,6 +347,7 @@ def romeOnJesusWordsReading : Valuation Claim := fun a =>
   | .matthew19LawExposesInability => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Calvin's reading of Jesus' words. In Matthew 7 the doing includes believing and
@@ -359,6 +360,7 @@ def calvinOnJesusWordsReading : Valuation Claim := fun a =>
   | .matthew19CommandmentsAreTheWayToLife => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-! ### What each position holds -/
@@ -584,6 +586,7 @@ def lukeWithRomeOnMatthewReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Luke's two sayings can be held together with Rome's readings of Matthew. -/

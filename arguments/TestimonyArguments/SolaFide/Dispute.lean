@@ -471,6 +471,7 @@ def reformedDistinctionReading : Valuation Claim := fun a =>
   | .worksMeritIncreaseOfJustification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent's objection depends on its definition of justification.** Keep all of
@@ -573,6 +574,7 @@ def chrysostomReading : Valuation Claim := fun a =>
   | .matthew19LawExposesInability => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Chrysostom contradicts no text of Paul's.** His position can be held
@@ -797,6 +799,7 @@ def criticsJervellReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Trent's position together with Sanders' and Jervell's. With Trent, it denies
@@ -816,6 +819,7 @@ def trentSandersJervellReading : Valuation Claim := fun a =>
   | .justificationByFaithAlone => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- Trent's position together with the critics' and Jervell's. With Trent, it denies
@@ -835,6 +839,7 @@ def trentCriticsJervellReading : Valuation Claim := fun a =>
   | .justificationByFaithAlone => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The apocalyptic reading together with Sanders' and Jervell's. Justification is a
@@ -853,6 +858,7 @@ def apocalypticSandersJervellReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- The apocalyptic reading together with the critics' and Jervell's. Justification
@@ -871,6 +877,7 @@ def apocalypticCriticsJervellReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The apocalyptic reading does not defeat Luke's case.** It contradicts nothing
@@ -950,6 +957,7 @@ def apocalypticWithFaithReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **The apocalyptic reading can grant what the Reformed strands conclude.** Grace,
@@ -987,6 +995,7 @@ def lukeWithoutAloneReading : Valuation Claim := fun a =>
   | .justificationIncludesSanctification => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Luke's case can grant the apocalyptic conclusion.** Everything Luke's case
@@ -1020,6 +1029,7 @@ def trentWithoutDeliveranceReading : Valuation Claim := fun a =>
   | .justificationByFaithAlone => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent can grant Hays's reading of "faith of Christ".** Nothing Trent holds
@@ -1044,6 +1054,7 @@ def trentWithoutFaithAloneReading : Valuation Claim := fun a =>
   | .faithIsSufficient => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Trent grants the apocalyptic reading's conclusion**: justification is not by

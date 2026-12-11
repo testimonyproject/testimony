@@ -50,7 +50,7 @@ instance sources : Testimony.Semantics.HasSources TestimonyArguments.SolaFide.Cl
 /--
 info: the shared ontology, in every argument:
 Sola fide
-  joins: 8, with no definition: 5
+  joins: 9, with no definition: 6
   not a ground: held by 5, used of a text or voice by 14; derives nothing
   the only means: held by 4, used of a text or voice by 15; derives:
     justificationByFaithAlone excludes baptismIsInstrumentalCause
@@ -70,8 +70,9 @@ Sola fide
 /--
 info: the fallacy checks, over every argument's lines, each named with its reader:
 Sola fide
-  lines: 112, read: 74, Scripture's own: 0
+  lines: 113, read: 75, Scripture's own: 0
   commit what they declare, as declared:
+    aquinasPriceLine (Aquinas): against the verse's contrast: χάρισμα as also ὀψώνια (Rom 6:23)
     bellarmineFormedFaithLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     bellarminePassiveLine (Bellarmine): reading against usage: ἀγάπη at work in ἐνεργουμένη
     rheimsFormLine (English College at Rheims): reading against usage: ἀγάπη at work in ἐνεργουμένη
@@ -85,6 +86,8 @@ Sola fide
         the author's: θεός, εἷς, πνεῦμα, ἀγαπητός
     rheimsSoulLine (English College at Rheims): ἀγάπη at work in ἐνεργουμένη;
         the author's: θεός, εἷς, πνεῦμα, ἀγαπητός
+  read a word as what its author, in the same verse, sets it against:
+    aquinasPriceLine (Aquinas): χάρισμα as also ὀψώνια (Rom 6:23)
   attribute a view, against the argument's record:
     chemnitzAccretionLine (Chemnitz): gregoryTheGreat, borne out by gregoryHeldAFireBeforeJudgment
     hippoLine (Augustine): augustine, borne out by augustineGivesBothSenses;
@@ -114,9 +117,11 @@ Sola fide
 #check_fallacies under TestimonyArguments.SolaFide
 
 /--
-info: rebuttals, each checked against the reading it answers: 2
+info: rebuttals, each checked against the reading it answers: 4
+  giftReadAsAPayoff (Aquinas: giftOfLifeIsAlsoAPayoff, against the verse's own contrast)
   loveMovesFaithAgainstPaulsUsage (Bellarmine: loveMovesFaith, against the author's usage)
   loveMovesFaithExcludedByCalvin (Bellarmine: loveMovesFaith, excluded by faithWorksThroughLove)
+  payoffExcludedByCalvin (Aquinas: giftOfLifeIsAlsoAPayoff, excluded by giftOfLifeIsNoPayoff)
 -/
 #guard_msgs in
 #check_rebuttals under TestimonyArguments.SolaFide
@@ -130,14 +135,14 @@ info: rebuttals, each checked against the reading it answers: 2
 #check_postulates under TestimonyArguments.SolaFide
 
 /--
-info: every reading and step has a reader or is marked proposed: 140 packages, 112 lines
+info: every reading and step has a reader or is marked proposed: 140 packages, 113 lines
 -/
 #guard_msgs in
 #check_readers under TestimonyArguments.SolaFide
 
 /--
 info: every claim resting where the copies differ takes a reading, rated no higher:
-140 packages, 105 claims citing Scripture, 0 naming the edition they read
+140 packages, 107 claims citing Scripture, 0 naming the edition they read
 -/
 #guard_msgs in
 #check_readings under TestimonyArguments.SolaFide

@@ -175,6 +175,13 @@ inductive Statement
   the work, which the author's use of the verb elsewhere bears out or does not
   (`Statement.againstUsage`). -/
   | worksBy (w : Lexeme) (t : Testimony.Corpus.Greek.Token) (agent : String)
+  /-- **What the first word of the Greek names, where it stands, is also what the
+  second names, where it stands**: the gift of Romans 6:23 is also wages.
+  Interpretive: a reading that makes one word the thing another is, which the
+  verse bears out or, where it sets the two words against each other, rules out
+  (`Statement.againstContrast`). -/
+  | isAlso (w : Lexeme) (t : Testimony.Corpus.Greek.Token) (v : Lexeme)
+      (u : Testimony.Corpus.Greek.Token)
   /-- This word occurs in this passage and nowhere else in the New Testament.
   -/
   | occursOnlyIn (w : Lexeme) (p : PassageRange)
@@ -219,6 +226,7 @@ def words : Statement → List (Lexeme × Scope)
   | .glosses v w _ => [(w, .usage v)]
   | .occurs w p | .occursOnlyIn w p => [(w, .passage p)]
   | .parses w t _ | .worksBy w t _ => [(w, .passage t.verseOf)]
+  | .isAlso w t v u => [(w, .passage t.verseOf), (v, .passage u.verseOf)]
   | .denied s => s.words
   | .also s t | .expects s t => s.words ++ t.words
   | .wrote .. | .principle _ | .opaque _ => []
@@ -254,6 +262,23 @@ def unusualWorkers : Statement → List Statement
 
 /-- Whether a statement names any such worker (`Statement.unusualWorkers`). -/
 def againstUsage (s : Statement) : Bool := !s.unusualWorkers.isEmpty
+
+/-- **Where a statement reads a word as what its author sets it against**: each
+part of it that says what one word names, where it stands, is also what a second
+word names, where the verse sets the two against each other
+(`Testimony.Corpus.Greek.setAgainst`). "The gift of God is eternal life" is no
+such reading; "the gift is also wages" is, at Romans 6:23, where "the payoff"
+(ὀψώνια) of sin is set against "the gift" (χάρισμα) of God. Read through
+conjunctions; a denial of such a reading reads nothing against the text. -/
+def contrastedReadings : Statement → List Statement
+  | .isAlso w t v u =>
+    if Testimony.Corpus.Greek.setAgainst t u then [.isAlso w t v u] else []
+  | .also s t => s.contrastedReadings ++ t.contrastedReadings
+  | _ => []
+
+/-- Whether a statement reads a word as what its author sets it against
+(`Statement.contrastedReadings`). -/
+def againstContrast (s : Statement) : Bool := !s.contrastedReadings.isEmpty
 
 /-- The lexemes a statement turns on. -/
 def lexemes (s : Statement) : List Lexeme := s.words.map Prod.fst

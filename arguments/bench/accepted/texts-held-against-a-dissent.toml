@@ -1,0 +1,5 @@
+[[accept]]
+benchmark = "assessment: Miller against the laws"
+metric = "time"
+up_to = 0.15
+reason = "A dissent is now checked with the texts' own readings held beside its premises (Dissent.texts): the denial of each claim a reading of Scripture refutes, so a position cannot escape a refutation by concluding the refuted claim instead of asserting it. Miller's dissent carries one refutation (Joel 1:8), so each of its four satisfiability questions has one more clause. Measured at +7.5% in CI. Its findings are unchanged."

@@ -173,6 +173,7 @@ def paulsWordReading : Valuation Claim := fun a =>
   | .paulsJustifyDenotesRenewal => False
   | .energoumeneIsPassive => False
   | .loveMovesFaith => False
+  | .giftOfLifeIsAlsoAPayoff => False
   | _ => True
 
 /-- **Paul's word, by both roads, can be held without contradiction.** -/
