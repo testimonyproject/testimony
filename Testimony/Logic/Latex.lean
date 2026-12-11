@@ -988,10 +988,12 @@ and one who does can check that the two say the same. A long formula breaks
 into centred lines; its key, when its positions are written short, sits under
 it as a legend, after a gap, justified and set in from both margins. -/
 def stated [DecidableEq α] (n : Numbering α) (st : Page.Sym α) (doc : String) : String :=
-  "\\par\\bigskip{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
+  -- Twice a `\\bigskip` above the formula and below it (or below its key), so
+  -- a statement stands apart from the prose on either side.
+  "\\par\\vskip 2\\bigskipamount{\\centering\\leftskip=0.08\\textwidth plus 1fil" ++
     "\\rightskip=0.08\\textwidth plus 1fil\\parfillskip=0pt\\noindent\\(" ++
     symTex n st ++ "\\)\\par}" ++ statedKey st ++
-    "\\bigskip\\noindent " ++ prose doc ++ "\n"
+    "\\par\\vskip 2\\bigskipamount\\noindent " ++ prose doc ++ "\n"
 
 /-- Which of a package's premises are readings taken from the text alone
 (`AtomMeta.readsScriptureAlone`), as a note under its derivation; nothing when
