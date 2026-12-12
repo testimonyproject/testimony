@@ -60,6 +60,8 @@ is generated from the Lean source, not written by hand.
 
 📖 **[Read the documentation](https://testimonyproject.github.io/testimony/)**
 
+- [Hello world](docs/src/hello-world.md) — start here: the smallest argument
+  the library checks, read one block at a time, no code knowledge needed
 - [Rationale](docs/src/rationale.md) — why machine-check testimony
 - [Reading the logic](docs/src/reading-the-logic.md) — the notation, for readers who
   have not met it
@@ -72,6 +74,13 @@ is generated from the Lean source, not written by hand.
 - [Contributing](docs/src/contributing.md)
 
 ## Getting started
+
+New here? Read [Hello world](docs/src/hello-world.md) first. It walks through
+one small argument (where Matthew says the Messiah would be born) without asking
+you to install anything. [Contributing with Claude Code](docs/src/getting-started.md)
+shows how to add an argument of your own without writing code.
+
+To build it yourself:
 
 ```sh
 lake exe cache get   # fetch prebuilt Mathlib first — otherwise it builds from source
