@@ -1,9 +1,9 @@
 # Hello world: your first argument
 
-> **Who wrote this page.** Drafted by Claude, an AI assistant, at Dean Berris's
-> request, and not yet rewritten by him. The code below is not prose: it
-> compiles, and the build fails if the code on this page stops working. See
-> [Who wrote what](./authorship.md).
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. The code below is not
+> prose: it compiles, and the build fails if the code on this page stops working.
+> See [Who wrote what](./authorship.md).
 
 This page walks through the smallest argument the library can check, one piece
 at a time. It is written for someone who knows their Bible and has never seen a

@@ -1,5 +1,9 @@
 # Architecture
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Testimony models arguments in layers. The guiding rule: **formal validity and
 truth of premises are different things**, and the library's job is to keep that
 boundary visible at all times.

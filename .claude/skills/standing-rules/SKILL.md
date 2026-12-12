@@ -118,6 +118,10 @@ checklist at the end before the pull request.
     and which gates ran. Follow-up work is filed as an issue written so that someone else can
     take it over.
 24. **Read the generated page before the pull request**, not only the docstring.
+25. **Every page of the site says who wrote it.** A new page under `docs/src/` opens, under its
+    title, with the "Who wrote this page" note that `docs/src/authorship.md` sets out. Today it
+    is "drafted by Claude under Dean's direction, reviewed and copy-edited by him". *Enforced*:
+    lint rule L14.
 
 ## Before the pull request
 

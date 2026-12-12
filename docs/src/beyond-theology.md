@@ -1,5 +1,9 @@
 # Beyond theology: a case of your own
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 The library's arguments are about Scripture, but its machinery is not. A premise
 is a claim with a citation and a rating. A position is a package of premises
 with a conclusion. A dispute between positions is weighed by what each denies

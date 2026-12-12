@@ -1,14 +1,15 @@
 # Who wrote what
 
-> **Draft for Dean Berris's approval.** This page is a proposal, not yet
-> approved. It was drafted by Claude, an AI assistant.
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him.
 
-Much of the prose in this documentation was drafted by Claude, Anthropic's AI
-assistant, working with Dean Berris, who started the project and is its only
-maintainer. Dean has not yet rewritten it, and intends to once the foundations
-in Lean settle. Until then the prose reads as machine prose: long, even, and
-short on a human voice. A reader who finds that tiring is right, and this page
-exists so you know what you are reading.
+Every page on this site was drafted by Claude, Anthropic's AI assistant, under
+the direction of Dean Berris, who started the project and is its only
+maintainer. Dean directed and supervised the writing of every page, reviewed
+it, and copy-edited it. He did not write the first draft of any page, and he has not
+rewritten any page in his own words. So the prose may still read as machine
+prose: long, even, and short on a human voice. A reader who finds that tiring
+is right, and this page exists so you know what you are reading.
 
 ## What the machine checks, and what it does not
 
@@ -35,15 +36,16 @@ or biblical scholar, and it needs no Lean. See [Reading the logic](./reading-the
 
 ## How a page says who wrote it
 
-A page begins with a note naming its author, once that has been settled:
+Every hand-written page opens with a note under its title saying who wrote it,
+and the build fails on a page without one. Today every note says the same
+thing: drafted by Claude under Dean's direction, reviewed and copy-edited by
+him. When a person writes a page, or rewrites one in their own words, its note
+will say so.
 
-- **Written by Dean.** Human exposition.
-- **Drafted by Claude, rewritten by Dean.** The structure is Claude's; the words
-  are his.
-- **Drafted by Claude, not yet rewritten.** The state of most pages today.
-
-A page with no note has not yet been labelled. Read it as *drafted by Claude,
-not yet rewritten*, which is the safe assumption.
+The argument pages are generated from the docstrings in the Lean source, and
+their opening note says the same of those docstrings. The PDFs name the people
+behind each argument from its history in git, and add "Written with Claude
+Code" wherever Claude took part.
 
 ## Why this is written down
 

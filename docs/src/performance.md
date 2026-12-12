@@ -1,5 +1,9 @@
 # Performance: the engine, measured
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Every argument the library adds makes every later check dearer: a dispute's
 defeat table is one decision per ordered pair of parties, each decided in the
 kernel over the parties' premises and the argument's meaning postulates. So the

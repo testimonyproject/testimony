@@ -79,17 +79,24 @@ def printEdition (s : Site) (a : Argument) : String :=
 /-- The repository path an argument's sources live at. -/
 def source (s : Site) (a : Argument) : String := s.sourceRoot ++ sourcePath a.ns
 
+/-- Who wrote the prose of a generated page, for the note it opens with: the
+same note every hand-written page carries, said of the docstrings
+(`docs/src/authorship.md`). -/
+def authorshipNote : String :=
+  "The docstrings were drafted by Claude, an AI assistant, under Dean Berris's direction, " ++
+  "and reviewed and copy-edited by him ([who wrote what](../authorship.md))."
+
 /-- The note every generated page opens with, under its title.
 
 It says three things a reader meets in the first screen and would otherwise
-have to infer: that the prose is the source's own, what the numbering is, and
-what the two marks mean. -/
+have to infer: that the prose is the source's own and who wrote it, what the
+numbering is, and what the two marks mean. -/
 def preamble (s : Site) (a : Argument) : String :=
   "*This page is generated from [`" ++ s.source a ++ "`](https://github.com/" ++
   "testimonyproject/testimony/blob/main/" ++ s.source a ++ "). Every heading and " ++
   "paragraph below is a docstring in those files; every formula is rendered from the " ++
   "encoding they check. If the page and the source disagree, the page is the one that " ++
-  "is wrong, and regenerating it is the fix.*\n\n" ++
+  "is wrong, and regenerating it is the fix. " ++ authorshipNote ++ "*\n\n" ++
   "Atoms are numbered propositional variables, numbered once for the whole page, so " ++
   "the same variable means the same claim in every position below. " ++
   "[Reading the logic](../reading-the-logic.md) is the short version of what the " ++
@@ -253,7 +260,7 @@ def chapteredPreamble (s : Site) (a : Argument) : String :=
   "testimonyproject/testimony/blob/main/" ++ s.source a ++ "). Every heading and " ++
   "paragraph is a docstring in those files; every formula is rendered from the " ++
   "encoding they check. If a chapter and the source disagree, the chapter is the one " ++
-  "that is wrong, and regenerating it is the fix.*\n\n" ++
+  "that is wrong, and regenerating it is the fix. " ++ authorshipNote ++ "*\n\n" ++
   "Claims are numbered once for the whole argument, so P₁ means the same claim in " ++
   "every chapter; the numbered list is in " ++ legendAt ++ ". " ++
   "[Reading the logic](../reading-the-logic.md) is the short version of what the " ++

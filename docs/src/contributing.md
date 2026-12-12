@@ -1,5 +1,9 @@
 # Contributing
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Two kinds of expertise make this project work, and **you only need one of
 them**.
 

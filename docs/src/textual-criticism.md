@@ -1,5 +1,9 @@
 # Which text a claim rests on (design)
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 > **A design note, with its first phase built.** It scopes checking claims against the text:
 > making the library say, for every claim that rests on the wording of a verse, which text it
 > read, where the manuscripts differ, and how secure the reading is. The first phase, variation

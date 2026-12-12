@@ -1,5 +1,9 @@
 # Contributing with Claude Code
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 This page is for anyone who wants to add to Testimony and has never written a
 program: a pastor with an argument they make every Easter, a Bible-study leader
 who wants to see whether a reading holds up, a student who has met an objection

@@ -1,5 +1,9 @@
 # Encoding arguments
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 > This page assumes you are writing an encoding. If you are here to *review*
 > one — which is the contribution this project most needs, and needs no Lean —
 > start with [Reading the logic](./reading-the-logic.md) instead.

@@ -1,5 +1,9 @@
 # Meanings and articles (draft)
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 > **A design note, with a working draft.** Nothing here changes what any argument proves. The
 > modules it describes sit outside the arguments, and no argument's verdict reads them.
 

@@ -1,5 +1,9 @@
 # Citations
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Every claim in this library carries a citation, and the citation is a typed
 value rather than a string. The point is that a reader can *check* it.
 

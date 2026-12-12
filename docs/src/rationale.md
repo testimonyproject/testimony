@@ -1,5 +1,9 @@
 # Rationale
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 ## The problem with arguing in prose
 
 Christian arguments from Scripture are old, well developed, and almost always

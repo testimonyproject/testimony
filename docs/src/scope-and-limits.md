@@ -1,5 +1,9 @@
 # Scope and limits
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 This chapter states what the library does not do. It is here near the front,
 before the claims, on purpose.
 
