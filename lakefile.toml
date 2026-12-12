@@ -1,6 +1,15 @@
 name = "testimony"
 version = "0.1.0"
 defaultTargets = ["Testimony"]
+# Read by Reservoir (reservoir.lean-lang.org), the Lean package index. Its
+# keyword filter uses this list in place of the repository's GitHub topics, so
+# a package that leaves it empty cannot be found by keyword at all.
+description = "Christian arguments from Scripture, written out premise by premise and checked by machine."
+homepage = "https://testimonyproject.info"
+keywords = [
+  "theology", "christianity", "bible", "biblical-studies", "apologetics",
+  "digital-humanities", "formal-verification", "formalization",
+]
 # Batteries ships the environment-linter driver; `lake lint` runs it.
 lintDriver = "batteries/runLinter"
 
