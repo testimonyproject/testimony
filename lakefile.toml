@@ -6,6 +6,9 @@ defaultTargets = ["Testimony"]
 # a package that leaves it empty cannot be found by keyword at all.
 description = "Christian arguments from Scripture, written out premise by premise and checked by machine."
 homepage = "https://testimonyproject.info"
+# Code is Apache-2.0, prose and data CC-BY-4.0 (see README, "License").
+license = "Apache-2.0 AND CC-BY-4.0"
+licenseFiles = ["LICENSE", "LICENSE-CC-BY-4.0"]
 keywords = [
   "theology", "christianity", "bible", "biblical-studies", "apologetics",
   "digital-humanities", "formal-verification", "formalization",
