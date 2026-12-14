@@ -236,7 +236,7 @@ theorem reformers_part_from_each_rival :
 /-- **Trent and Vatican I share common ground.** Row 10 passes both: tradition
 is a source of revelation alongside Scripture, the magisterium interprets it
 infallibly, and Scripture is not the sole rule. Rome holds both councils, and
-the Second Vatican Council puts them together: "sacred tradition, sacred
+the Second Vatican Council puts them together: "sacred tradition, Sacred
 Scripture and the teaching authority of the Church … are so linked and joined
 together that one cannot stand without the others" (*Dei Verbum* 10). -/
 theorem trent_and_vatican_share_ground :
