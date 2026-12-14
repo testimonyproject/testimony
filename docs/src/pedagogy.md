@@ -1,5 +1,9 @@
 # How a page teaches
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Every page of this library is read by three people at once. A logician wants to see that each step
 follows and that nothing is assumed in silence. A theologian wants each position stated as its
 holders would state it, with the place they state it. And a Christian with an English Bible, who has

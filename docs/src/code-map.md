@@ -1,5 +1,9 @@
 # Code map
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Where to look for each kind of work, and what to leave unread. The library is large: the sola
 fide argument alone is eighteen thousand lines, and the works the arguments cite are six
 thousand more. Most tasks touch five or six files. This page names them, so that a contributor
@@ -114,7 +118,7 @@ the check.
 | `#check_refutations` | `establish` succeeds on a package the argument refutes | the package, or the refutation |
 | `#check_coverage` | a check missed a namespace | `Checks.lean` |
 | `#check_postulates` | a package cannot hold together with its meanings | the package, or a meaning that says too much |
-| `L1`–`L13` | `scripts/testimony_lint.py`; each finding names its rule | the line it names |
+| `L1`–`L14` | `scripts/testimony_lint.py`; each finding names its rule | the line it names |
 
 ## What is generated, and from where
 

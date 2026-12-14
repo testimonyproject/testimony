@@ -1,5 +1,9 @@
 # Checking an argument for fallacies
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 In a debate the charge comes fast. "That's an equivocation." "You're begging the question."
 "That's an argument from silence." Each names a real way an argument can fail, and each is
 often said of an argument that does not fail that way. A Catholic quotes James 2:24, "a person

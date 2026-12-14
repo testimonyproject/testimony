@@ -1,5 +1,9 @@
 # How each side says we know (draft)
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 > **A design note, with its first phase built.** Nothing here changes a verdict or a rating.
 > It names the rules the ratings were already computed under, gives each its holders, and
 > checks whether each side keeps the rule it professes.

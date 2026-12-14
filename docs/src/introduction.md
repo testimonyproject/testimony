@@ -11,6 +11,10 @@ checked by machine.**
   </div>
 </div>
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Testimony is two things.
 
 1. **A guide for people reading an English Bible**, written in language precise

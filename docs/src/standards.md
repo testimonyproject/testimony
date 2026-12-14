@@ -1,5 +1,9 @@
 # Standards the library aligns to
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 The library's machinery was built for its own arguments, but the problems it
 solves are old ones, and other fields have standards for them. Where a standard
 fits, the library aligns to it, so that a reader who knows the standard can read

@@ -1,5 +1,9 @@
 # Writing for the reader
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Every argument page on this site is generated from docstrings in the Lean
 source. So the people who write Lean here are also writing the pages, and this
 is the standard that prose is held to.

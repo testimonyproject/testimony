@@ -1,5 +1,9 @@
 # Style guide
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Conventions, and the command that enforces each one. A rule that lives only in
 prose is a rule that gets broken by someone in a hurry, human or agent, and
 nobody notices for months.
@@ -360,6 +364,7 @@ linter.
 | L11 | A package with a positive `Establishes` result is shown satisfiable |
 | L12 | Hand-written markdown is at most 100 columns |
 | L13 | A Greek or Hebrew word a reader sees has one of its glossary renderings beside it |
+| L14 | Every hand-written page of the site opens with a note on who wrote it |
 
 Run its own tests with `python3 scripts/test_testimony_lint.py`.
 

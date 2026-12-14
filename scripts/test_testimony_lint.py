@@ -729,6 +729,23 @@ class RuleTests(unittest.TestCase):
             [], L.lint_markdown_glosses("docs/src/arguments/x.md", "ἐνεργουμένη\n", self.GLOSSARY)
         )
 
+    def test_L14_page_without_a_note(self):
+        found = L.lint_authorship("docs/src/x.md", "# X\n\nProse.\n")
+        self.assertEqual(["L14"], [f.rule for f in found])
+
+    def test_L14_note_under_the_title_passes(self):
+        text = "# X\n\n> **Who wrote this page.** Drafted by Claude.\n\nProse.\n"
+        self.assertEqual([], L.lint_authorship("docs/src/x.md", text))
+
+    def test_L14_note_after_the_first_section_fails(self):
+        text = "# X\n\n## A\n\n> **Who wrote this page.** Drafted by Claude.\n"
+        self.assertEqual(["L14"], [f.rule for f in L.lint_authorship("docs/src/x.md", text)])
+
+    def test_L14_ignores_generated_pages_and_other_markdown(self):
+        for path in ("docs/src/arguments/x.md", "docs/src/roadmap.md", "README.md",
+                     ".claude/skills/x/SKILL.md"):
+            self.assertEqual([], L.lint_authorship(path, "# X\n"))
+
     def test_clean_file_has_no_findings(self):
         text = "/-- A thing. -/\ndef x : Nat := 1\n"
         self.assertEqual([], self.lint(text))

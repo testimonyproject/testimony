@@ -16,7 +16,8 @@ library, because deciding that a name does not exist means having read every
 declaration. L12 is about the prose too, but about its shape rather than its
 claims: hand-written markdown is held to the same 100 columns as Lean. L13 is
 about the reader of that prose: a Greek or Hebrew word reaches them only with
-English beside it.
+English beside it. L14 tells that reader who wrote what they are reading: every
+hand-written page of the site opens with a note saying so.
 
 Usage:
     python3 scripts/testimony_lint.py            # every package, and the prose docs
@@ -169,6 +170,7 @@ RULE_TEXT = {
     "L11": "a package with an Establishes result must be shown satisfiable",
     "L12": f"hand-written markdown: lines at most {MAX_LINE} columns",
     "L13": "a Greek or Hebrew word needs its English beside it, from the glossary",
+    "L14": "a page of the site must open with a note on who wrote it",
 }
 
 # L12. A generated block inside a hand-written page: `statusgen` writes the
@@ -1022,6 +1024,33 @@ def lint_markdown(path: str, text: str) -> list[Finding]:
     return findings
 
 
+# L14. The note a page of the site opens with, and where it must stand.
+AUTHORSHIP_NOTE = "**Who wrote this page.**"
+SITE_PAGE_RE = re.compile(r"^docs/src/[^/]+\.md$")
+
+
+def lint_authorship(path: str, text: str) -> list[Finding]:
+    """L14: every hand-written page of the site says who wrote it.
+
+    A project whose purpose is that nothing is hidden should not hide whether a
+    person or a language model chose a page's words, so each page opens with a
+    note saying which (`docs/src/authorship.md` sets out the wording). The note
+    must stand before the page's first section, where a reader meets it on the
+    first screen; a note further down is one most readers never see.
+
+    Only the site's own pages are held to it, `docs/src/*.md`. Generated pages
+    are exempt, as for L9 and L12: the argument pages carry the note in the
+    preamble `argdoc` writes, and the roadmap, maturity, bibliography and
+    summary are tables a generator owns.
+    """
+    if not SITE_PAGE_RE.match(path) or is_generated_doc(path):
+        return []
+    lead = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0]
+    if AUTHORSHIP_NOTE in lead:
+        return []
+    return [Finding("L14", path, 1, RULE_TEXT["L14"])]
+
+
 def markdown_files(root: Path) -> list[Path]:
     """The hand-written markdown L12 reads, in a stable order."""
     found: list[Path] = []
@@ -1114,6 +1143,7 @@ def main(argv: list[str]) -> int:
         page = p.read_text(encoding="utf-8")
         findings += lint_markdown(_rel(p), page)
         findings += lint_markdown_glosses(_rel(p), page, glossary)
+        findings += lint_authorship(_rel(p), page)
 
     findings.sort(key=lambda f: (f.path, f.line, f.rule))
     for f in findings:

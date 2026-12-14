@@ -1,5 +1,9 @@
 # The Greek text as data
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 Most claims about a verse in this library are made in English and cited to
 whoever makes them. Some are claims about what the original text *contains*:
 that a noun has no article, that a word stands before its verb, that a verse has

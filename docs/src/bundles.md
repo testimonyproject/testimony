@@ -1,5 +1,9 @@
 # Telling an exchange
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 An argument's page sets out each line of reason on its own. A reader also asks how the lines
 meet. Who answers whom? Where do two readings stand off, neither giving way? Which reply leaves
 the objection standing? Written as prose alone, every "this answers Howell" is a claim that

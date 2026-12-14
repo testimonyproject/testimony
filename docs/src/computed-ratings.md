@@ -1,5 +1,9 @@
 # Computed ratings (design)
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 **Status: phase one is built.** `Testimony.Logic.Credibility` implements the checks, the ratings and
 the hearings below. `TestimonyArguments.SolaFide.Ratings` applies them to two steps of the Reformed
 reading of James, and `TestimonyArguments.Articles.Howell2003` to Howell's move. The remaining steps

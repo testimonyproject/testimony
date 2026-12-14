@@ -1,5 +1,9 @@
 # Reading the logic
 
+> **Who wrote this page.** Drafted by Claude, an AI assistant, under Dean
+> Berris's direction, and reviewed and copy-edited by him. See
+> [Who wrote what](./authorship.md).
+
 [Contributing](./contributing.md) says you can review an encoding without knowing
 Lean, and that the review this project most needs is the one only a theologian or
 biblical scholar can do: *does this formal statement faithfully represent the

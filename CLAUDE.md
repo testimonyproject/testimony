@@ -174,7 +174,7 @@ lake build TestimonyTools            # ... and the tools the generators are buil
 lake lint                            # tier 2: Batteries environment linters
 lake exe axiom-audit                 # tier 3: trust base
 scripts/kernel-replay.sh             # tier 3, continued: kernel replay of every module
-python3 scripts/testimony_lint.py    # tier 4: project rules L1-L13
+python3 scripts/testimony_lint.py    # tier 4: project rules L1-L14
 python3 scripts/test_testimony_lint.py   # after touching the linter
 scripts/generate-docs.sh             # every generated page, bibliography and .tex (not committed)
 mdbook build docs                    # docs site, after generating
