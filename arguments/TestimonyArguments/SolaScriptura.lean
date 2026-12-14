@@ -10,6 +10,7 @@ import TestimonyArguments.SolaScriptura.Acts15
 import TestimonyArguments.SolaScriptura.MosesSeat
 import TestimonyArguments.SolaScriptura.Dispute
 import TestimonyArguments.SolaScriptura.Hearings
+import TestimonyArguments.SolaScriptura.WhereTheyPart
 
 /-!
 # TestimonyArguments.SolaScriptura — Sola scriptura: the claim, and the positions on tradition
@@ -59,6 +60,13 @@ than by its critic, it reaches the conclusion too (`tradition0_establishes`).
 
 ## The questions the later chapters take
 
+- **Where exactly do the positions part?** Each position's rule is set as a test
+  over four claims: that Scripture is the sole infallible rule, that tradition
+  is a second source, that the magisterium is infallible, and that the mind of
+  the Church is. On the rule of faith, Tradition 0 and Tradition I are the same
+  position. Each is apart from Trent, Vatican I and the Orthodox, and Trent is
+  apart from the Orthodox, while Trent and Vatican I share ground
+  ("Where the positions part, row by row").
 - **Does sola scriptura refute itself, and who decides the canon?** Three
   objections are heard: that Scripture does not teach the principle, that the
   Church had to identify Scripture, and that the one who chooses an authority
@@ -114,6 +122,7 @@ listed in the appendix, "The claims and their sources".
 | `Sources.lean` | `cite`, with each position cited from a source that holds it |
 | `Lines.lean` | the inference steps, the lines, and the replies as substituted grounds |
 | `Packages.lean` | the positions, the objections, and the variants the results refute |
+| `WhereTheyPart.lean` | the five positions as tests over four claims, and how each pair stands |
 | `Results.lean` | every `@[headline]` result on the positions and objections |
 | `Canon.lean` | the reply from Scripture's tests to the canon objection, weighed against it |
 | `Mark7.lean` | Mark 7 and the tradition Trent receives: the packages, the dilemma |

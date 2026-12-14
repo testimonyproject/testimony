@@ -136,14 +136,16 @@ def canonicalWitnessChapters : List Chapter :=
     , legend := true } ]
 
 /-- Sola scriptura, set as chapters: the claim and the positions on tradition;
-the three objections and the answers to them; Mark 7, and the same principle
-from Jesus and Paul; Mark 7 weighed between Rome and the Reformers; the council
-at Jerusalem and Moses' seat, each read both ways; and the claims, as an
-appendix. -/
+where the positions part, row by row; the three objections and the answers to
+them; Mark 7, and the same principle from Jesus and Paul; Mark 7 weighed between
+Rome and the Reformers; the council at Jerusalem and Moses' seat, each read both
+ways; and the claims, as an appendix. -/
 def solaScripturaChapters : List Chapter :=
   [ { slug := "sola-scriptura"
     , title := "Sola scriptura: the claim, and the positions on tradition"
     , modules := [`TestimonyArguments.SolaScriptura] }
+  , { slug := "where-they-part", title := "Where the positions part, row by row"
+    , modules := [`TestimonyArguments.SolaScriptura.WhereTheyPart] }
   , { slug := "objections", title := "Three objections, and the answers to them"
     , modules := [ `TestimonyArguments.SolaScriptura.Lines
                  , `TestimonyArguments.SolaScriptura.Packages

@@ -9,6 +9,7 @@ import Testimony.Checks.Postulates
 import Testimony.Checks.Readers
 import Testimony.Checks.Readings
 import Testimony.Checks.Refutations
+import Testimony.Checks.Standings
 
 /-!
 # TestimonyArguments.Checks.SolaScriptura — the library's checks, over one argument
@@ -97,5 +98,72 @@ mark7Dispute.finite:
 -/
 #guard_msgs in
 #check_conditions under TestimonyArguments.SolaScriptura
+
+/--
+info: every table of positions, and how each pair stands:
+ruleOfFaith, settled by rule_of_faith_settled:
+Tradition 0 allows:
+  8
+Tradition I allows:
+  8
+Trent allows:
+  9, 10, 11, 12
+Vatican I allows:
+  9, 10, 13, 14
+Orthodox allows:
+  13, 15
+Tradition 0 is the same as Tradition I.
+only Tradition 0:
+  none
+only Tradition I:
+  none
+Tradition 0 is apart from Trent.
+only Tradition 0:
+  8
+only Trent:
+  9, 10, 11, 12
+Tradition 0 is apart from Vatican I.
+only Tradition 0:
+  8
+only Vatican I:
+  9, 10, 13, 14
+Tradition 0 is apart from Orthodox.
+only Tradition 0:
+  8
+only Orthodox:
+  13, 15
+Tradition I is apart from Trent.
+only Tradition I:
+  8
+only Trent:
+  9, 10, 11, 12
+Tradition I is apart from Vatican I.
+only Tradition I:
+  8
+only Vatican I:
+  9, 10, 13, 14
+Tradition I is apart from Orthodox.
+only Tradition I:
+  8
+only Orthodox:
+  13, 15
+Trent is overlapping with Vatican I.
+only Trent:
+  11, 12
+only Vatican I:
+  13, 14
+Trent is apart from Orthodox.
+only Trent:
+  9, 10, 11, 12
+only Orthodox:
+  13, 15
+Vatican I is overlapping with Orthodox.
+only Vatican I:
+  9, 10, 14
+only Orthodox:
+  15
+-/
+#guard_msgs in
+#check_standings under TestimonyArguments.SolaScriptura
 
 end TestimonyArguments.Checks.SolaScriptura
